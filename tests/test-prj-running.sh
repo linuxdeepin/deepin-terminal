@@ -30,8 +30,11 @@ mkdir -p report
 #统计代码覆盖率并生成html报告
 # lcov 2.x 采集时会严格校验 gcda 行号一致性，CI 上偶发
 # "ERROR: (inconsistent) mismatched end line" 直接中断整个脚本，
-# 导致用例全部通过仍拿不到覆盖率报告；lcov >= 2 时忽略该类错误
-# 继续采集（lcov 1.x 不支持 --ignore-errors，保持原行为）。
+# 导致用例全部通过仍拿不到覆盖率报告；lcov >= 2 时忽略该类错误。
+# 注意：extract/remove/genhtml 阶段会再次做一致性校验（如
+# "function is not hit but line is hit"），同样会中断脚本，
+# 因此每一步 lcov/genhtml 都需要带上 --ignore-errors
+# （lcov 1.x 不支持 --ignore-errors，保持原行为）。
 LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
 LCOV_IGN=""
 if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
@@ -39,11 +42,11 @@ if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
 fi
 lcov $LCOV_IGN -d $workdir -c -o ./coverage.info
 
-lcov --extract ./coverage.info '*/src/*' -o ./coverage.info
+lcov $LCOV_IGN --extract ./coverage.info '*/src/*' -o ./coverage.info
 
-lcov --remove ./coverage.info '*/tests/*' -o ./coverage.info
+lcov $LCOV_IGN --remove ./coverage.info '*/tests/*' -o ./coverage.info
 
-genhtml -o ./html ./coverage.info
+genhtml $LCOV_IGN -o ./html ./coverage.info
 
 mv ./html/index.html ./html/cov_deepin-terminal.html
 #对asan、ut、代码覆盖率结果收集至指定文件夹
