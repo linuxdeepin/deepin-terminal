@@ -1,3 +1,15 @@
+deepin-terminal (6.5.43) unstable; urgency=medium
+
+  * fix: prevent apps launched in terminal from changing its theme
+  * fix: make IME candidate window follow the terminal cursor
+  * test: fix flaky UT_MainWindow_Test.sleep timing assertion
+  * fix(test): ignore lcov inconsistent line errors during coverage capture
+  * fix(test): ignore lcov inconsistent errors in extract/remove/genhtml too
+  * feat: support treeland layer-shell for quake terminal
+  * test: add unit tests for treeland layer-shell integration
+
+ -- Liu Zhangjian <liuzhangjian@uniontech.com>  Tue, 01 Dec 2026 19:46:42 +0800
+
 deepin-terminal (6.5.42) unstable; urgency=medium
 
   * [skip CI] Translate deepin-terminal.ts in ru
