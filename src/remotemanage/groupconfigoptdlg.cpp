@@ -64,6 +64,8 @@ GroupConfigOptDlg::GroupConfigOptDlg(const QString &groupName, QWidget *parent)
     // 对话框按钮
     DPushButton *pCancelButton = new DPushButton(tr("Cancel"));
     DSuggestButton *pAddSaveButton = new DSuggestButton(groupName.isEmpty() ? tr("Add") : tr("Save"));
+    pAddSaveButton->setObjectName("RemoteGroupConfigAddSaveButton");
+    pAddSaveButton->setAccessibleName("RemoteGroupConfigAddSaveButton");
     pAddSaveButton->setDefault(true);
     connect(pAddSaveButton, &DSuggestButton::clicked, this, [this] {
         if (m_groupNameEdit->text().trimmed().isEmpty()) {
