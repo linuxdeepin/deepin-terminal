@@ -226,7 +226,7 @@
     <message>
         <location filename="../src/views/listview.cpp" line="873"/>
         <source>Cancel Server Group</source>
-        <translation>Avbryt servergrupp</translation>
+        <translation>Avbryt servergruppering</translation>
     </message>
     <message>
         <location filename="../src/views/listview.cpp" line="882"/>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1752"/>
         <source>Type path to download file</source>
-        <translation>Skriv in sökväg för att ladda ner fil</translation>
+        <translation>Ange sökvägen där filen ska hämtas</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="2049"/>
@@ -281,7 +281,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="17"/>
         <source>Copy on select</source>
-        <translation>Kopiera på val</translation>
+        <translation>Kopiera vid markering</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="19"/>
@@ -648,7 +648,7 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="1298"/>
         <source>Output has been suspended by pressing Ctrl+S. Pressing Ctrl+Q to resume.</source>
-        <translation>Utdata har stoppats genom att trycka på Ctrl+S. Tryck på Ctrl+Q för att återuppta.</translation>
+        <translation>Utdata har pausats med Ctrl+S. Tryck på Ctrl+Q för att fortsätta.</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="95"/>
@@ -764,7 +764,7 @@
         <location filename="../src/common/utils.cpp" line="136"/>
         <location filename="../src/main/mainwindow.cpp" line="1768"/>
         <source>Select a directory to save the file</source>
-        <translation>Välj en katalog för att spara filen</translation>
+        <translation>Välj en katalog där filen ska sparas</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="230"/>
