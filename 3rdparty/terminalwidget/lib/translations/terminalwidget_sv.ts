@@ -77,7 +77,7 @@
     <message>
         <location filename="../SearchBar.cpp" line="40"/>
         <source>Match case</source>
-        <translation>Matcha versaler/gemener</translation>
+        <translation>Matcha stora och små bokstäver</translation>
     </message>
     <message>
         <location filename="../SearchBar.cpp" line="46"/>
