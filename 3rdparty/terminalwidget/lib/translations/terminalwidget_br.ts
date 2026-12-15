@@ -1,18 +1,20 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="br">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="br">
 <context>
     <name>Konsole::TerminalDisplay</name>
     <message>
-        <location filename="../TerminalDisplay.cpp" line="1279"/>
+        <location filename="../TerminalDisplay.cpp" line="1281"/>
         <source>Size: XXX x XXX</source>
         <translation>Ment: XXX x XXX</translation>
     </message>
     <message>
-        <location filename="../TerminalDisplay.cpp" line="1291"/>
+        <location filename="../TerminalDisplay.cpp" line="1299"/>
         <source>Size: %1 x %2</source>
         <translation>Ment: %1 x %2</translation>
     </message>
     <message>
-        <location filename="../TerminalDisplay.cpp" line="3178"/>
+        <location filename="../TerminalDisplay.cpp" line="3607"/>
         <source>&lt;qt&gt;Output has been &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;suspended&lt;/a&gt; by pressing Ctrl+S.  Press &lt;b&gt;Ctrl+Q&lt;/b&gt; to resume.&lt;/qt&gt;</source>
         <translation>&lt;qt&gt;An ezvont a zo bet &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;paouezet&lt;/a&gt; en ur bouezañ Ktrl+S.  Pouezit war &lt;b&gt;Ktrl+Q&lt;/b&gt; evit kregiñ e-barzh en-dro, eta.&lt;/qt&gt;</translation>
     </message>
@@ -20,7 +22,7 @@
 <context>
     <name>Konsole::Vt102Emulation</name>
     <message>
-        <location filename="../Vt102Emulation.cpp" line="1105"/>
+        <location filename="../Vt102Emulation.cpp" line="1118"/>
         <source>No keyboard translator available.  The information needed to convert key presses into characters to send to the terminal is missing.</source>
         <translation>N&apos;eus troer hegerz ebet. An titour ret evit koñvertisañ ar boutonioù pouezet en arouezennoù da gas d&apos;an terminal a vank.</translation>
     </message>
@@ -28,33 +30,33 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../ColorScheme.cpp" line="278"/>
         <location filename="../ColorScheme.cpp" line="293"/>
+        <location filename="../ColorScheme.cpp" line="308"/>
         <source>Un-named Color Scheme</source>
         <translation>Chema livioù hep anv</translation>
     </message>
     <message>
-        <location filename="../ColorScheme.cpp" line="464"/>
+        <location filename="../ColorScheme.cpp" line="479"/>
         <source>Accessible Color Scheme</source>
         <translation>Chema livioù hegerz</translation>
     </message>
     <message>
-        <location filename="../Filter.cpp" line="538"/>
+        <location filename="../Filter.cpp" line="571"/>
         <source>Open link</source>
         <translation>Digeriñ al liamm</translation>
     </message>
     <message>
-        <location filename="../Filter.cpp" line="539"/>
+        <location filename="../Filter.cpp" line="572"/>
         <source>Copy link</source>
         <translation>Eilañ al liamm</translation>
     </message>
     <message>
-        <location filename="../Filter.cpp" line="543"/>
+        <location filename="../Filter.cpp" line="574"/>
         <source>Send email to...</source>
         <translation>Kas ur postel da...</translation>
     </message>
     <message>
-        <location filename="../Filter.cpp" line="544"/>
+        <location filename="../Filter.cpp" line="575"/>
         <source>Copy email address</source>
         <translation>Eilañ ar chomlec&apos;h postel</translation>
     </message>
@@ -62,12 +64,12 @@
 <context>
     <name>QTermWidget</name>
     <message>
-        <location filename="../qtermwidget.cpp" line="451"/>
+        <location filename="../qtermwidget.cpp" line="657"/>
         <source>Color Scheme Error</source>
         <translation>Fazi gant ar chema livioù</translation>
     </message>
     <message>
-        <location filename="../qtermwidget.cpp" line="452"/>
+        <location filename="../qtermwidget.cpp" line="657"/>
         <source>Cannot load color scheme: %1</source>
         <translation>N&apos;heller ket kargañ chema al livioù: %1</translation>
     </message>
