@@ -414,7 +414,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
         <location filename="../src/settings/settings_translation.cpp" line="65"/>
         <source>Display shortcuts</source>
-        <translation>Visa genvägar</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
@@ -551,7 +551,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="153"/>
         <source>The HTTP file server used for transmitting debugging information resources</source>
-        <translation>HTTP-filservern som används för att överföra resurser med felsökningsinformation</translation>
+        <translation>HTTP-filserver för överföring av resurser med felsökningsinformation</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
