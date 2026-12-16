@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/customcommand/customcommandpanel.cpp" line="202"/>
         <source>No commands yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Nema komandi još</translation>
     </message>
 </context>
 <context>
@@ -150,12 +150,12 @@
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="351"/>
         <source>Prompt PS1:</source>
-        <translation type="unfinished"></translation>
+        <translation>Prompt PS1:</translation>
     </message>
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="355"/>
         <source>Prompt PS2:</source>
-        <translation type="unfinished"></translation>
+        <translation>Prompt PS2:</translation>
     </message>
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="425"/>
@@ -261,34 +261,34 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="1164"/>
         <source>Could not find &quot;%1&quot;, starting &quot;%2&quot; instead. Please check your shell profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nisam pronašao "%1", pokretanje "%2" umjesto. Provjerite svoj profil šelle.</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1170"/>
         <source>Could not open &quot;%1&quot;, unable to run it</source>
-        <translation type="unfinished"></translation>
+        <translation>Nisam mogao otvoriti "%1", nemoguće ga pokrenuti</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1172"/>
         <source>Could not find &quot;%1&quot;, unable to run it</source>
-        <translation type="unfinished"></translation>
+        <translation>Nisam pronašao "%1", nemoguće ga pokrenuti</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1202"/>
         <source>Output has been suspended by pressing Ctrl+S. Pressing Ctrl+Q to resume.</source>
-        <translation type="unfinished"></translation>
+        <translation>Izlaz je bio zaustavljen pritiskom na Ctrl+S. Pritisak na Ctrl+Q za nastavak.</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="118"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="111"/>
         <source>Tab title format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format naslova kartice</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="120"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="113"/>
         <source>Remote tab title format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format naslova daljinske kartice</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1729"/>
@@ -308,7 +308,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1709"/>
         <location filename="../src/views/tabbar.cpp" line="500"/>
         <source>Close other tabs</source>
-        <translation type="unfinished"></translation>
+        <translation>Zatvori druge kartice</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="18"/>
@@ -328,17 +328,17 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="24"/>
         <source>Scroll on keystroke</source>
-        <translation type="unfinished"></translation>
+        <translation>Scroll na pritisku tipke</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="26"/>
         <source>Scroll on output</source>
-        <translation type="unfinished"></translation>
+        <translation>Scroll na izlazu</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="28"/>
         <source>Hide Quake window after losing focus</source>
-        <translation type="unfinished"></translation>
+        <translation>Sakrij Quake prozor nakon gubitka fokusa</translation>
     </message>
     <message>
         <location filename="../src/main/service.cpp" line="153"/>
@@ -349,7 +349,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="32"/>
         <source>Use on starting</source>
-        <translation type="unfinished"></translation>
+        <translation>Koristi se pri pokretanju</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="34"/>
@@ -627,23 +627,23 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="140"/>
         <source>Disable flow control using Ctrl+S, Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Onemogući upravljanje tokom pomoću Ctrl+S, Ctrl+Q</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="142"/>
         <source>Shell profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Shell profil</translation>
     </message>
     <message>
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="392"/>
         <location filename="../src/remotemanage/serverconfigoptdlg.cpp" line="577"/>
         <source>The name should be no more than 32 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Ime treba biti najviše 32 znaka</translation>
     </message>
     <message>
         <location filename="../src/remotemanage/serverconfigoptdlg.cpp" line="643"/>
         <source>Select the private key file</source>
-        <translation type="unfinished"></translation>
+        <translation>Odaberite privatni ključ datoteku</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="123"/>
@@ -655,7 +655,7 @@
     <message>
         <location filename="../src/main/terminalapplication.cpp" line="25"/>
         <source>Terminal is an advanced terminal emulator with workspace, multiple windows, remote management, quake mode and other features.</source>
-        <translation type="unfinished"></translation>
+        <translation>Terminal je napredni emulator terminala s radnim prostorom, više prozora, daljinskim upravljanjem, quake modom i drugim značajkama.</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1661"/>
@@ -665,7 +665,7 @@
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1681"/>
         <source>Switch focus to &quot;+&quot; icon</source>
-        <translation type="unfinished"></translation>
+        <translation>Prebaciti fokus na simbol "+"</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1710"/>
@@ -695,7 +695,7 @@
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="633"/>
         <location filename="../src/main/service.cpp" line="405"/>
         <source>please set another one.</source>
-        <translation type="unfinished"></translation>
+        <translation>molim vas postavite drugu.</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="163"/>
@@ -707,13 +707,13 @@
         <location filename="../src/common/utils.cpp" line="164"/>
         <location filename="../src/common/utils.cpp" line="198"/>
         <source>There is still a process running in this terminal. Closing the terminal will kill it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Postoji još proces koji radi u ovom terminalu. Zatvaranje terminala će ga ubiti.</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="168"/>
         <location filename="../src/common/utils.cpp" line="202"/>
         <source>There are still %1 processes running in this terminal. Closing the terminal will kill all of them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Još uvijek %1 procesa radi u ovom terminalu. Zatvaranje terminala ubiti će sve njih.</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="173"/>
@@ -725,7 +725,7 @@
         <location filename="../src/common/utils.cpp" line="174"/>
         <location filename="../src/common/utils.cpp" line="194"/>
         <source>There are still processes running in this window. Closing the window will kill all of them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Još uvijek procesi rade u ovom prozoru. Zatvaranje prozora ubiti će sve njih.</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="211"/>
@@ -764,7 +764,7 @@
     <message>
         <location filename="../src/common/utils.cpp" line="316"/>
         <source>Set the window mode on starting</source>
-        <translation type="unfinished"></translation>
+        <translation>Postavite način prozora pri pokretanju</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="319"/>
@@ -774,17 +774,17 @@
     <message>
         <location filename="../src/common/utils.cpp" line="322"/>
         <source>Run script string in the terminal</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokrenite skriptu niz u terminalu</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="325"/>
         <source>Run in quake mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokreni u quake modu</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="328"/>
         <source>Keep terminal open when command finishes</source>
-        <translation type="unfinished"></translation>
+        <translation>Održavaj terminal otvoren kada naredba završi</translation>
     </message>
 </context>
 <context>
@@ -797,7 +797,7 @@
     <message>
         <location filename="../src/remotemanage/remotemanagementpanel.cpp" line="194"/>
         <source>No servers yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Nema poslužitelja još</translation>
     </message>
 </context>
 <context>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/remotemanage/remotemanagementplugn.cpp" line="203"/>
         <source>Make sure that rz and sz commands have been installed in the server before right clicking to upload and download files.</source>
-        <translation type="unfinished"></translation>
+        <translation>Provjerite da su rz i sz naredbe instalirane na poslužitelju prije nego što pritisnete desni klik za preuzimanje i prenos datoteka.</translation>
     </message>
 </context>
 <context>
@@ -1028,39 +1028,39 @@
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
         <source>remote host: %h</source>
-        <translation type="unfinished"></translation>
+        <translation>udaljeni host: %h</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="75"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="87"/>
         <source>session number: %#</source>
-        <translation type="unfinished"></translation>
+        <translation>broj sesije: %#</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="75"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="89"/>
         <source>title set by shell: %w</source>
-        <translation type="unfinished"></translation>
+        <translation>naslov postavljen šelom: %w</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="86"/>
         <source>program name: %n</source>
-        <translation type="unfinished"></translation>
+        <translation>ime programa: %n</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="86"/>
         <source>current directory (short): %d</source>
-        <translation type="unfinished"></translation>
+        <translation>trenutni direktorij (kratko): %d</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="87"/>
         <source>current directory (long): %D</source>
-        <translation type="unfinished"></translation>
+        <translation>trenutni direktorij (dug): %D</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="88"/>
         <source>local host: %h</source>
-        <translation type="unfinished"></translation>
+        <translation>lokalni host: %h</translation>
     </message>
 </context>
 <context>

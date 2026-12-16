@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/customcommand/customcommandpanel.cpp" line="202"/>
         <source>No commands yet</source>
-        <translation type="unfinished"></translation>
+        <translation>명령어가 아직 없습니다</translation>
     </message>
 </context>
 <context>
@@ -140,7 +140,7 @@
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="326"/>
         <source>Fore color:</source>
-        <translation type="unfinished"></translation>
+        <translation>전경 색상:</translation>
     </message>
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="333"/>
@@ -276,7 +276,7 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="1202"/>
         <source>Output has been suspended by pressing Ctrl+S. Pressing Ctrl+Q to resume.</source>
-        <translation type="unfinished"></translation>
+        <translation>출력은 Ctrl+S를 누르면 일시 중단되고, Ctrl+Q를 누르면 재개됩니다.</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="118"/>
@@ -632,7 +632,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="142"/>
         <source>Shell profile</source>
-        <translation type="unfinished"></translation>
+        <translation>쉘 프로파일</translation>
     </message>
     <message>
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="392"/>
@@ -797,7 +797,7 @@
     <message>
         <location filename="../src/remotemanage/remotemanagementpanel.cpp" line="194"/>
         <source>No servers yet</source>
-        <translation type="unfinished"></translation>
+        <translation>서버가 아직 없습니다</translation>
     </message>
 </context>
 <context>
@@ -1018,17 +1018,17 @@
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="88"/>
         <source>username: %u</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 이름: %u</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
         <source>username@: %U</source>
-        <translation type="unfinished"></translation>
+        <translation>사용자 이름@: %U</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
         <source>remote host: %h</source>
-        <translation type="unfinished"></translation>
+        <translation>원격 호스트: %h</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="75"/>
@@ -1040,27 +1040,27 @@
         <location filename="../src/views/tabrenamewidget.cpp" line="75"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="89"/>
         <source>title set by shell: %w</source>
-        <translation type="unfinished"></translation>
+        <translation>쉘로 설정된 제목: %w</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="86"/>
         <source>program name: %n</source>
-        <translation>프로그램 이름:% n</translation>
+        <translation>프로그램 이름: %n</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="86"/>
         <source>current directory (short): %d</source>
-        <translation>현재 디렉토리(short): %D</translation>
+        <translation>현재 디렉토리(짧게): %d</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="87"/>
         <source>current directory (long): %D</source>
-        <translation>현재 디렉토리(long): %D</translation>
+        <translation>현재 디렉토리(길게): %D</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="88"/>
         <source>local host: %h</source>
-        <translation type="unfinished"></translation>
+        <translation>로컬 호스트: %h</translation>
     </message>
 </context>
 <context>

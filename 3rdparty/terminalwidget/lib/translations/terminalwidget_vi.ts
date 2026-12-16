@@ -71,7 +71,7 @@
     <message>
         <location filename="../qtermwidget.cpp" line="657"/>
         <source>Cannot load color scheme: %1</source>
-        <translation>Không thể tải chủ đề màu sắc</translation>
+        <translation>Không thể tải chủ đề màu sắc: %1</translation>
     </message>
 </context>
 <context>

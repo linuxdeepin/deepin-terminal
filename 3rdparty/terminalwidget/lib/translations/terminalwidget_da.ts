@@ -53,12 +53,12 @@
     <message>
         <location filename="../Filter.cpp" line="574"/>
         <source>Send email to...</source>
-        <translation type="unfinished"></translation>
+        <translation>Send e-mail til...</translation>
     </message>
     <message>
         <location filename="../Filter.cpp" line="575"/>
         <source>Copy email address</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopiér e-mailadresse</translation>
     </message>
 </context>
 <context>
