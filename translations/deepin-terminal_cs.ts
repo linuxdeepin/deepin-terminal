@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/customcommand/customcommandpanel.cpp" line="202"/>
         <source>No commands yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádné příkazy ještě</translation>
     </message>
 </context>
 <context>
@@ -797,7 +797,7 @@
     <message>
         <location filename="../src/remotemanage/remotemanagementpanel.cpp" line="194"/>
         <source>No servers yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Žádné servery ještě</translation>
     </message>
 </context>
 <context>
@@ -1055,7 +1055,7 @@
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="87"/>
         <source>current directory (long): %D</source>
-        <translation>stávající složka (dlouze): %d</translation>
+        <translation>stávající složka (dlouze): %D</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="88"/>

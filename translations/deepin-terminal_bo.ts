@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/customcommand/customcommandpanel.cpp" line="202"/>
         <source>No commands yet</source>
-        <translation type="unfinished"></translation>
+        <translation>བཀའ་ཚིག་ད་དུང་མེད།</translation>
     </message>
 </context>
 <context>
@@ -797,7 +797,7 @@
     <message>
         <location filename="../src/remotemanage/remotemanagementpanel.cpp" line="194"/>
         <source>No servers yet</source>
-        <translation type="unfinished"></translation>
+        <translation>ཞབས་ཞུ་ཆས་ད་དུང་མེད།</translation>
     </message>
 </context>
 <context>
@@ -1023,7 +1023,7 @@
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
         <source>username@: %U</source>
-        <translation>སྤྱོད་མཁན་མིང་། @ %u</translation>
+        <translation>སྤྱོད་མཁན་མིང་། @ %U</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
@@ -1060,7 +1060,7 @@
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="88"/>
         <source>local host: %h</source>
-        <translation>རང་སའི་རྩིས་འཁོར་ཨ་མ།</translation>
+        <translation>རང་སའི་རྩིས་འཁོར། %h</translation>
     </message>
 </context>
 <context>

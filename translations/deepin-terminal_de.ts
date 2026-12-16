@@ -150,12 +150,12 @@
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="351"/>
         <source>Prompt PS1:</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingabeaufforderung PS1:</translation>
     </message>
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="355"/>
         <source>Prompt PS2:</source>
-        <translation type="unfinished"></translation>
+        <translation>Eingabeaufforderung PS2:</translation>
     </message>
     <message>
         <location filename="../src/views/customthemesettingdialog.cpp" line="425"/>
@@ -261,17 +261,17 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="1164"/>
         <source>Could not find &quot;%1&quot;, starting &quot;%2&quot; instead. Please check your shell profile.</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" konnte nicht gefunden werden, starte stattdessen "%2". Bitte überprüfen Sie Ihr Shell-Profil.</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1170"/>
         <source>Could not open &quot;%1&quot;, unable to run it</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" konnte nicht geöffnet werden, kann nicht ausgeführt werden</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1172"/>
         <source>Could not find &quot;%1&quot;, unable to run it</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" konnte nicht gefunden werden, kann nicht ausgeführt werden</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1202"/>
@@ -288,7 +288,7 @@
         <location filename="../src/settings/settings_translation.cpp" line="120"/>
         <location filename="../src/views/tabrenamewidget.cpp" line="113"/>
         <source>Remote tab title format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format des Titels entfernter Tabs</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1729"/>
@@ -665,7 +665,7 @@
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1681"/>
         <source>Switch focus to &quot;+&quot; icon</source>
-        <translation type="unfinished"></translation>
+        <translation>Fokus auf "+"-Symbol wechseln</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1710"/>
@@ -1028,7 +1028,7 @@
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="74"/>
         <source>remote host: %h</source>
-        <translation type="unfinished"></translation>
+        <translation>entfernter Host: %h</translation>
     </message>
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="75"/>
@@ -1060,7 +1060,7 @@
     <message>
         <location filename="../src/views/tabrenamewidget.cpp" line="88"/>
         <source>local host: %h</source>
-        <translation type="unfinished"></translation>
+        <translation>lokaler Host: %h</translation>
     </message>
 </context>
 <context>

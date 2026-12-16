@@ -16,7 +16,7 @@
     <message>
         <location filename="../TerminalDisplay.cpp" line="3607"/>
         <source>&lt;qt&gt;Output has been &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;suspended&lt;/a&gt; by pressing Ctrl+S.  Press &lt;b&gt;Ctrl+Q&lt;/b&gt; to resume.&lt;/qt&gt;</source>
-        <translation>&lt;qt&gt;Ctrl+S कुंजी संयोजन दबाने के कारण आउटपुट &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;स्थगित&lt;/a&gt; किया गया। पुनः जारी रखने हेतु &lt;b&gt;Ctrl+Q&lt;/qt&gt; दबाएँ।</translation>
+        <translation>&lt;qt&gt;Ctrl+S कुंजी संयोजन दबाने के कारण आउटपुट &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;स्थगित&lt;/a&gt; किया गया। पुनः जारी रखने हेतु &lt;b&gt;Ctrl+Q&lt;/b&gt; दबाएँ।&lt;/qt&gt;</translation>
     </message>
 </context>
 <context>

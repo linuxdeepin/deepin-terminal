@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/customcommand/customcommandpanel.cpp" line="202"/>
         <source>No commands yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Ei vielä komentoja</translation>
     </message>
 </context>
 <context>
@@ -797,7 +797,7 @@
     <message>
         <location filename="../src/remotemanage/remotemanagementpanel.cpp" line="194"/>
         <source>No servers yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Ei vielä palvelimia</translation>
     </message>
 </context>
 <context>
