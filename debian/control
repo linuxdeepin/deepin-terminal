@@ -13,7 +13,7 @@ Build-Depends:
  qt6-base-private-dev,
  qt6-wayland-dev,
  qt6-wayland-private-dev,
- qt6-wayland-dev-tools,
+ qt6-base-dev-tools (>= 6.10.2~) | qt6-wayland-dev-tools,
  wayland-protocols,
  libwayland-dev,
  libwayland-bin,
