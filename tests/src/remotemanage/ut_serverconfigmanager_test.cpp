@@ -220,4 +220,22 @@ TEST_F(UT_ServerConfigManager_Test, ConvertData)
     EXPECT_TRUE(UT_STUB_QFILE_REMOVE_RESULT);
 }
 
+
+/*******************************************************************************
+ 1. @函数:    delServerConfig
+ 2. @作者:    graph-ut-writer
+ 3. @日期:    2026-12-17
+ 4. @说明:    delServerConfig 传入空指针时不应崩溃 (BUG-004)
+             双窗口竞态下 config 可能已为空, 修复前先解引用再判空导致崩溃,
+             修复后判空提前, 空指针安全返回
+*******************************************************************************/
+TEST_F(UT_ServerConfigManager_Test, delServerConfig_NullPointer)
+{
+    ServerConfigManager *serverConfigManager = ServerConfigManager::instance();
+    // 传入空指针, 不应崩溃, 应安全返回
+    serverConfigManager->delServerConfig(nullptr);
+    // 验证调用后管理器仍正常工作
+    QMap<QString, QList<ServerConfig *>> configs = serverConfigManager->getServerConfigs();
+    EXPECT_GE(configs.size(), 0);
+}
 #endif

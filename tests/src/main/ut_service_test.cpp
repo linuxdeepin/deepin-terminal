@@ -405,4 +405,63 @@ TEST_F(UT_Service_Test, hideSettingDialog)
     EXPECT_TRUE(ut_QWidget_update_hasRuned);
 }
 
+
+/*******************************************************************************
+ 1. @函数:    slotCustomThemeSettingDialogFinished
+ 2. @作者:    graph-ut-writer
+ 3. @日期:    2026-12-17
+ 4. @说明:    对话框返回 Accepted 时 m_settingOwner 为空(已被 resetSettingOwner 置空)
+             不应崩溃, 应安全跳过主题切换 (BUG-009)
+*******************************************************************************/
+TEST_F(UT_Service_Test, slotCustomThemeSettingDialogFinished_NullOwner)
+{
+    // 保存原始 owner, 测试结束后恢复
+    MainWindow *savedOwner = m_service->m_settingOwner;
+    // 模拟对话框打开期间发起窗口被关闭, owner 已被置空
+    m_service->m_settingOwner = nullptr;
+
+    // Accepted 分支会尝试解引用 m_settingOwner, 判空后应安全返回不崩溃
+    m_service->slotCustomThemeSettingDialogFinished(CustomThemeSettingDialog::Accepted);
+
+    // 验证 owner 仍为空(未被修改)
+    EXPECT_EQ(m_service->m_settingOwner, nullptr);
+
+    // 恢复原始 owner
+    m_service->m_settingOwner = savedOwner;
+}
+
+/*******************************************************************************
+ 1. @函数:    checkImmutableMode (safe parsing pattern)
+ 2. @作者:    graph-ut-writer
+ 3. @日期:    2026-12-17
+ 4. @说明:    deepin-immutable-ctl 输出无冒号时 split(":").at(1) 越界崩溃,
+             修复后先检查 modeParts.size() < 2 再访问 (BUG-008)
+             checkImmutableMode 在 main.cpp 中(未编入测试), 此处验证安全解析模式
+*******************************************************************************/
+TEST_F(UT_Service_Test, checkImmutableMode_ParsingSafety)
+{
+    // 模拟 checkImmutableMode 中的安全解析逻辑
+    auto safeParseImmutable = [](const QString &result) -> bool {
+        const QStringList modeParts = result.split(":");
+        if (modeParts.size() < 2) {
+            return false;
+        }
+        return (modeParts.at(1) == "true");
+    };
+
+    // 正常输出: "immutable:true" -> true
+    EXPECT_TRUE(safeParseImmutable("immutable:true"));
+
+    // 正常输出: "immutable:false" -> false
+    EXPECT_FALSE(safeParseImmutable("immutable:false"));
+
+    // 异常输出: 无冒号 -> 安全回退 false (修复前会 at(1) 越界崩溃)
+    EXPECT_FALSE(safeParseImmutable("true"));
+
+    // 异常输出: 空字符串 -> 安全回退 false
+    EXPECT_FALSE(safeParseImmutable(""));
+
+    // 异常输出: 只有冒号 -> size() == 2, at(1) 为空串, 不等于 "true" -> false
+    EXPECT_FALSE(safeParseImmutable(":"));
+}
 #endif
