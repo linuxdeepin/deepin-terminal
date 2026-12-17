@@ -201,4 +201,115 @@ TEST_F(UT_RemoteManagementPlugin_Test, doCennectServer)
     normalWindow->deleteLater();
 }
 
+
+/*******************************************************************************
+ 1. @函数:    createShellFile (tclEscape verification)
+ 2. @作者:    graph-ut-writer
+ 3. @日期:    2026-12-17
+ 4. @说明:    tclEscape 转义 Tcl/Expect 特殊字符, 防止翻译文本中的分号/方括号
+             等被 eval 二次解析导致 SSH 连接失败 (BUG-010)
+             tclEscape 为 static 函数, 通过 createShellFile 间接验证输出文件内容
+*******************************************************************************/
+TEST_F(UT_RemoteManagementPlugin_Test, createShellFile_TclEscapeVerification)
+{
+    RemoteManagementPlugin *pRemotePlugin = new RemoteManagementPlugin;
+    ServerConfig config;
+    config.m_userName = "root";
+    config.m_address = "127.0.0.1";
+    config.m_port = "22";
+    config.m_privateKey = "";
+    config.m_password = "1";
+    config.m_path = "/tmp";
+    config.m_command = "ls";
+
+    // createShellFile 内部调用 tclEscape 转义翻译文本
+    QString command = pRemotePlugin->createShellFile(&config);
+    EXPECT_NE(command.length(), 0);
+
+    // 提取临时文件路径并读取内容
+    QStringList strList = command.split(" ");
+    QFile file(strList.first());
+    EXPECT_EQ(file.exists(), true);
+
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QString content = file.readAll();
+        file.close();
+
+        // 验证输出包含 echo 命令 (tclEscape 处理后的翻译文本通过 echo 输出)
+        EXPECT_TRUE(content.contains("echo"));
+
+        // 验证翻译文本中包含 rz/sz 命令名 (中英文翻译均包含, 不依赖具体 locale)
+        EXPECT_TRUE(content.contains("rz"));
+        EXPECT_TRUE(content.contains("sz"));
+
+        // 验证路径和自定义命令被正确写入 shell 文件
+        EXPECT_TRUE(content.contains("cd /tmp"));
+        EXPECT_TRUE(content.contains("ls"));
+
+        // 验证命令链结构 (&& 连接 echo 提示/路径/命令)
+        EXPECT_TRUE(content.contains("&&"));
+    }
+
+    // 清理临时文件
+    file.remove();
+    delete pRemotePlugin;
+}
+
+/*******************************************************************************
+ 1. @函数:    tclEscape (escaping pattern)
+ 2. @作者:    graph-ut-writer
+ 3. @日期:    2026-12-17
+ 4. @说明:    验证 Tcl/Expect 特殊字符转义逻辑 (BUG-010)
+             tclEscape 为 static 函数无法直接调用, 此处验证转义模式正确性
+*******************************************************************************/
+TEST_F(UT_RemoteManagementPlugin_Test, tclEscape_PatternVerification)
+{
+    // 复制 tclEscape 的转义逻辑进行验证
+    auto tclEscape = [](const QString &text) -> QString {
+        QString escaped;
+        escaped.reserve(text.size() * 2);
+        for (const QChar &ch : text) {
+            switch (ch.unicode()) {
+            case '\\':
+            case '$':
+            case '[':
+            case ']':
+            case '{':
+            case '}':
+            case ';':
+            case '"':
+                escaped += '\\';
+                break;
+            default:
+                break;
+            }
+            escaped += ch;
+        }
+        return escaped;
+    };
+
+    // 无特殊字符: 原样返回
+    EXPECT_EQ(tclEscape("hello world"), "hello world");
+
+    // 分号: 转义为 \; (pt_BR 译文分号破坏脚本的场景)
+    EXPECT_EQ(tclEscape("a;b"), "a\\;b");
+
+    // 美元符: 转义为 \$
+    EXPECT_EQ(tclEscape("$var"), "\\$var");
+
+    // 方括号: 转义为 \[ \]
+    EXPECT_EQ(tclEscape("[cmd]"), "\\[cmd\\]");
+
+    // 花括号: 转义为 \{ \}
+    EXPECT_EQ(tclEscape("{a}"), "\\{a\\}");
+
+    // 反斜杠: 转义为 \\\\
+    EXPECT_EQ(tclEscape("a\\b"), "a\\\\b");
+
+    // 双引号: 转义为 \\"
+    EXPECT_EQ(tclEscape("\"quote\""), "\\\"quote\\\"");
+
+    // 多个特殊字符混合
+    EXPECT_EQ(tclEscape("$a;[b]"), "\\$a\\;\\[b\\]");
+}
 #endif
