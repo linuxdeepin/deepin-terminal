@@ -55,7 +55,13 @@ bool checkImmutableMode() {
     // 获取命令输出
     QByteArray output = process.readAllStandardOutput();
     QString result = QString::fromUtf8(output.trimmed());
-    if (result.split(":").at(1) == "true") {
+    // 输出格式异常(无冒号)时安全回退, 避免 split().at(1) 越界访问
+    const QStringList modeParts = result.split(":");
+    if (modeParts.size() < 2) {
+        qWarning() << "Unexpected deepin-immutable-ctl output:" << result;
+        return false;
+    }
+    if (modeParts.at(1) == "true") {
         qInfo() << "System is in immutable mode.";
         return true;
     } else {

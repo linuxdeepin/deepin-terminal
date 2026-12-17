@@ -615,6 +615,12 @@ void Service::slotCustomThemeSettingDialogFinished(int result)
     qCDebug(mainprocess)<< "Enter Service::slotCustomThemeSettingDialogFinished with result:" << result;
     if (CustomThemeSettingDialog::Accepted == result) {
         qCDebug(mainprocess)<< "Branch: dialog accepted, switching theme";
+        // 发起窗口可能在对话框打开期间被关闭(resetSettingOwner 置空),
+        // 此时对话框仍独立存在, 必须判空避免空指针解引用
+        if (nullptr == m_settingOwner) {
+            qCWarning(mainprocess) << "setting owner is null, skip switching custom theme";
+            return;
+        }
         m_settingOwner->switchThemeAction(m_settingOwner->themeCustomAction, Settings::instance()->m_configCustomThemePath);
         return;
     }

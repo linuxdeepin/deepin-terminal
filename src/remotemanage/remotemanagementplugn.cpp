@@ -8,11 +8,37 @@
 #include "utils.h"
 #include "service.h"
 #include "termwidget.h"
+#include "serverconfigmanager.h"
 
 #include <QTextCodec>
 #include <QDebug>
 
 Q_DECLARE_LOGGING_CATEGORY(remotemanage)
+
+// 转义 Tcl/Expect 特殊字符(eval 会二次解析)
+static QString tclEscape(const QString &text)
+{
+    QString escaped;
+    escaped.reserve(text.size() * 2);
+    for (const QChar &ch : text) {
+        switch (ch.unicode()) {
+        case '\\':
+        case '$':
+        case '[':
+        case ']':
+        case '{':
+        case '}':
+        case ';':
+        case '"':
+            escaped += '\\';
+            break;
+        default:
+            break;
+        }
+        escaped += ch;
+    }
+    return escaped;
+}
 
 RemoteManagementPlugin::RemoteManagementPlugin(QObject *parent) : MainWindowPluginInterface(parent)
 {
@@ -149,10 +175,25 @@ void RemoteManagementPlugin::doCennectServer(ServerConfig *curServer)
         m_mainWindow->currentActivatedTerminal()->inputRemotePassword(curServer->m_password);
         QTimer::singleShot(100, this, [ = ]() {
             qCDebug(remotemanage) << "Lambda: QTimer::singleShot callback for connection check";
+            // 等待期间服务器可能已在另一窗口被删除, curServer 会成为悬空指针,
+            // 先确认配置仍由管理器持有再访问(同线程内检查与使用之间无事件循环)
+            bool serverAlive = false;
+            const auto &configs = ServerConfigManager::instance()->getServerConfigs();
+            for (auto it = configs.constBegin(); it != configs.constEnd(); ++it) {
+                if (it.value().contains(curServer)) {
+                    serverAlive = true;
+                    break;
+                }
+            }
+            if (!serverAlive) {
+                qCWarning(remotemanage) << "server config was deleted before connection check, skip";
+                return;
+            }
             TermWidget *term = m_mainWindow->currentActivatedTerminal();
             if (!term) {
                 // 若term为空
                 qCInfo(remotemanage) << "current terminal is null";
+                return;
             }
             // 判断是否连接服务器
             if (!term->isInRemoteServer()) {
@@ -236,7 +277,9 @@ QString RemoteManagementPlugin::createShellFile(ServerConfig *curServer)
     QString path = curServer->m_path;
     QString command = curServer->m_command;
     // 添加远程提示
-    QString remote_command = "echo " + tr("Make sure that rz and sz commands have been installed in the server before right clicking to upload and download files.") + " && ";
+    // 翻译文本会拼进 Tcl/Expect 脚本并被 eval 重新解析, 分号/方括号/美元符等
+    // 必须转义, 否则如 pt_BR 译文中的分号会被当作命令分隔符导致连接失败
+    QString remote_command = "echo " + tclEscape(tr("Make sure that rz and sz commands have been installed in the server before right clicking to upload and download files.")) + " && ";
     if (!path.isNull() && !path.isEmpty()) {
         qCDebug(remotemanage) << "path is not empty, adding cd command";
         remote_command = remote_command + "cd " + path + " && ";
