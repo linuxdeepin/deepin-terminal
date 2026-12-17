@@ -382,12 +382,12 @@ void ServerConfigManager::delServerGroupConfig(const QString &key)
 
 void ServerConfigManager::delServerConfig(ServerConfig *config)
 {
-    qCDebug(remotemanage) << "Enter delServerConfig, server:" << config->m_serverName;
-    // 防止重复删除
+    // 防止重复删除(判空必须在解引用之前, 双窗口竞态下 config 可能已为空)
     if (nullptr == config) {
         qCDebug(remotemanage) << "config is null, returning";
         return;
     }
+    qCDebug(remotemanage) << "Enter delServerConfig, server:" << config->m_serverName;
     // 读写配置文件
     QDir customCommandBasePath(QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation));
     if (!customCommandBasePath.exists()) {
