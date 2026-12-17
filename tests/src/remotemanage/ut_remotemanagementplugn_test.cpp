@@ -235,12 +235,19 @@ TEST_F(UT_RemoteManagementPlugin_Test, createShellFile_TclEscapeVerification)
         QString content = file.readAll();
         file.close();
 
-        // 验证输出包含 echo 命令和翻译文本
+        // 验证输出包含 echo 命令 (tclEscape 处理后的翻译文本通过 echo 输出)
         EXPECT_TRUE(content.contains("echo"));
 
-        // 验证翻译文本被正确处理(tclEscape 在无特殊字符时应原样输出)
-        // 英文环境下 tr() 返回原文, 无 Tcl 特殊字符, tclEscape 不改变文本
-        EXPECT_TRUE(content.contains("Make sure that rz and sz"));
+        // 验证翻译文本中包含 rz/sz 命令名 (中英文翻译均包含, 不依赖具体 locale)
+        EXPECT_TRUE(content.contains("rz"));
+        EXPECT_TRUE(content.contains("sz"));
+
+        // 验证路径和自定义命令被正确写入 shell 文件
+        EXPECT_TRUE(content.contains("cd /tmp"));
+        EXPECT_TRUE(content.contains("ls"));
+
+        // 验证命令链结构 (&& 连接 echo 提示/路径/命令)
+        EXPECT_TRUE(content.contains("&&"));
     }
 
     // 清理临时文件
