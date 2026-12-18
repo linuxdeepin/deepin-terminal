@@ -14,7 +14,7 @@
     <message>
         <location filename="../TerminalDisplay.cpp" line="3178"/>
         <source>&lt;qt&gt;Output has been &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;suspended&lt;/a&gt; by pressing Ctrl+S.  Press &lt;b&gt;Ctrl+Q&lt;/b&gt; to resume.&lt;/qt&gt;</source>
-        <translation>&lt;qt&gt;Utdata har &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;pausats&lt;/a&gt; genom att Ctrl+S trycktes. Tryck på &lt;b&gt;Ctrl+Q&lt;/b&gt; för att återuppta.&lt;/qt&gt;</translation>
+        <translation>&lt;qt&gt;Utdata har &lt;a href=&quot;http://en.wikipedia.org/wiki/Flow_control&quot;&gt;pausats&lt;/a&gt; med Ctrl+S. Tryck på &lt;b&gt;Ctrl+Q&lt;/b&gt; för att fortsätta.&lt;/qt&gt;</translation>
     </message>
 </context>
 <context>
@@ -77,7 +77,7 @@
     <message>
         <location filename="../SearchBar.cpp" line="40"/>
         <source>Match case</source>
-        <translation>Matcha versaler/gemener</translation>
+        <translation>Matcha stora och små bokstäver</translation>
     </message>
     <message>
         <location filename="../SearchBar.cpp" line="46"/>
