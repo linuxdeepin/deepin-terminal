@@ -14,7 +14,7 @@
     <message>
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="101"/>
         <source>Shortcuts:</source>
-        <translation>Genvägar:</translation>
+        <translation>Kortkommandon:</translation>
     </message>
     <message>
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="112"/>
