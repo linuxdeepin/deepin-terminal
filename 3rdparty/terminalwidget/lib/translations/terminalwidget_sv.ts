@@ -64,7 +64,7 @@
     <message>
         <location filename="../qtermwidget.cpp" line="451"/>
         <source>Color Scheme Error</source>
-        <translation>Färgsschemafel</translation>
+        <translation>Fel i färgschemat</translation>
     </message>
     <message>
         <location filename="../qtermwidget.cpp" line="452"/>
@@ -77,7 +77,7 @@
     <message>
         <location filename="../SearchBar.cpp" line="40"/>
         <source>Match case</source>
-        <translation>Matcha stora och små bokstäver</translation>
+        <translation>Skilj på stora och små bokstäver</translation>
     </message>
     <message>
         <location filename="../SearchBar.cpp" line="46"/>
