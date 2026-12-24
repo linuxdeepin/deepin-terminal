@@ -1,3 +1,30 @@
+deepin-terminal (6.6.0) unstable; urgency=medium
+
+  * feat(terminalwidget): add self-dev DTerminalWidget skeleton with compile-time backend switch
+  * feat(terminalwidget): add self-dev data layer (util/history/filter/screen)
+  * feat(terminalwidget): add self-dev VT parser and keyboard translator
+  * feat(terminalwidget): add self-dev pty/session/encoding modules
+  * feat(terminalwidget): add self-dev view/colorscheme/search modules
+  * feat(terminalwidget): wire self-dev facade into full terminal pipeline
+  * fix(terminalwidget): break size-sync recursion and strip duplicate program argument
+  * feat(terminalwidget): complete remaining view implementations and compat contract
+  * docs(terminalwidget): annotate DTerminalDriver as a pure interface with audit trail
+  * fix(terminalwidget): restore fish prompt redraw, initial focus and bottom-row rendering
+  * fix(terminalwidget): align cursor blink, Tab key and close confirmation with 3rdparty
+  * fix(terminalwidget): show shell path in tab title instead of fixed "Terminal"
+  * fix(terminalwidget): align link interaction and input behavior with 3rdparty
+  * chore(terminalwidget): standardize comments
+  * refactor: code optimization
+  * fix(terminalwidget): install data resources and resolve paths at runtime
+  * fix(terminalwidget): restore theme switching when running from build tree
+  * refactor(terminalwidget): prefer system data dirs with source fallback
+  * fix(terminalwidget): selection alignment, zoom anchoring and misc fixes
+  * test(terminalwidget): 终端单元测试迁移到自研实现
+  * chore(translations): update translations after terminalwidget port
+  * chore(terminalwidget): remove obsolete 3rdparty sources
+
+ -- liuzhangjian <liuzhangjian@uniontech.com>  Thu, 24 Dec 2026 14:54:17 +0800
+
 deepin-terminal (6.5.42) unstable; urgency=medium
 
   * [skip CI] Translate deepin-terminal.ts in ru
