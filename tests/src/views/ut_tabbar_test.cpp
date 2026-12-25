@@ -542,5 +542,130 @@ TEST_F(UT_Tabbar_Test, createWindowFromTermPage)
     w->deleteLater();
 }
 
+TEST_F(UT_Tabbar_Test, setTabStatusMapAndAnimationFlag)
+{
+    TabBar tabbar;
+    tabbar.resize(800, 50);
+    tabbar.show();
+
+    //设置标签状态图与关闭动画开关
+    QMap<QString, TabTextColorStatus> statusMap;
+    statusMap.insert("ut_tab_id", TabTextColorStatus_Changed);
+    tabbar.setTabStatusMap(statusMap);
+    EXPECT_EQ(tabbar.m_tabStatusMap.size(), 1);
+
+    tabbar.setEnableCloseTabAnimation(true);
+    EXPECT_EQ(tabbar.isEnableCloseTabAnimation(), true);
+    tabbar.setEnableCloseTabAnimation(false);
+    EXPECT_EQ(tabbar.isEnableCloseTabAnimation(), false);
+}
+
+TEST_F(UT_Tabbar_Test, handleTabBarClickedSignal)
+{
+    TabBar tabbar;
+    tabbar.resize(800, 50);
+    tabbar.show();
+
+    QSignalSpy spy(&tabbar, SIGNAL(tabBarClicked(int, QString)));
+    tabbar.handleTabBarClicked(0);
+    EXPECT_EQ(spy.count(), 1);
+}
+
+TEST_F(UT_Tabbar_Test, onCloseTabActionTriggeredSignal)
+{
+    NormalWindow *w = new NormalWindow(TermProperties("/"));
+    TabBar *tabbar = w->m_tabbar;
+    w->show();
+
+    QSignalSpy spy(tabbar, SIGNAL(tabCloseRequested(int)));
+    tabbar->m_rightClickTab = 0;
+    tabbar->onCloseTabActionTriggered();
+    EXPECT_EQ(spy.count(), 1);
+
+    w->deleteLater();
+}
+
+TEST_F(UT_Tabbar_Test, tabMimeData)
+{
+    NormalWindow *w = new NormalWindow(TermProperties("/"));
+    TabBar *tabbar = w->m_tabbar;
+    w->resize(800, 600);
+    w->show();
+    ASSERT_TRUE(w->currentPage());
+
+    //无数据：不可插入、空指针直接返回
+    QMimeData emptyMime;
+    EXPECT_EQ(tabbar->canInsertFromMimeData(0, &emptyMime), false);
+    tabbar->insertFromMimeDataOnDragEnter(0, nullptr);
+    tabbar->insertFromMimeData(0, nullptr);
+
+    //构造标签拖拽数据：可插入，并完成"拖入新建标签"流程
+    QMimeData *mimeData = tabbar->createMimeDataFromTab(0, QStyleOptionTab());
+    ASSERT_TRUE(mimeData);
+    EXPECT_EQ(tabbar->canInsertFromMimeData(0, mimeData), true);
+    int oldCount = tabbar->count();
+    tabbar->insertFromMimeDataOnDragEnter(0, mimeData);
+    tabbar->insertFromMimeData(0, mimeData);
+    //拖入会新增标签
+    EXPECT_GE(tabbar->count(), oldCount);
+
+    delete mimeData;
+    w->deleteLater();
+}
+
+TEST_F(UT_Tabbar_Test, handleTabDropedOnSelf)
+{
+    NormalWindow *w = new NormalWindow(TermProperties("/"));
+    TabBar *tabbar = w->m_tabbar;
+    w->resize(800, 600);
+    w->show();
+
+    //拖拽目标仍为本标签栏，无需新建窗口
+    tabbar->handleTabDroped(0, Qt::MoveAction, tabbar);
+    w->deleteLater();
+}
+
+TEST_F(UT_Tabbar_Test, termTabStyleDrawing)
+{
+    //直接驱动 TermTabStyle 各绘制/度量接口（离屏渲染无需真实窗口管理器）
+    TermTabStyle style;
+
+    QStyleOption sizeOpt;
+    sizeOpt.rect = QRect(0, 0, 100, 30);
+    QSize size = style.sizeFromContents(QStyle::CT_TabBarTab, &sizeOpt, QSize(60, 24), nullptr);
+    EXPECT_FALSE(size.isEmpty());
+
+    int metric = style.pixelMetric(QStyle::PM_TabBarTabHSpace, &sizeOpt, nullptr);
+    EXPECT_GE(metric, 0);
+
+    //drawControl：tab 文本绘制（含变色/选中/悬停分支）
+    QStyleOptionTab tabOpt;
+    tabOpt.rect = QRect(0, 0, 120, 30);
+    tabOpt.text = "ut_tab";
+    tabOpt.state = QStyle::State_Selected;
+    tabOpt.styleObject = nullptr;
+
+    QMap<QString, TabTextColorStatus> statusMap;
+    statusMap.insert("ut_tab_id", TabTextColorStatus_Changed);
+    style.setTabStatusMap(statusMap);
+    style.setTabTextColor(QColor(255, 0, 0));
+
+    QImage img(140, 36, QImage::Format_ARGB32_Premultiplied);
+    QPainter painter(&img);
+    style.drawControl(QStyle::CE_TabBarTabLabel, &tabOpt, &painter, nullptr);
+    tabOpt.state = QStyle::State_MouseOver;
+    style.drawControl(QStyle::CE_TabBarTabLabel, &tabOpt, &painter, nullptr);
+    tabOpt.state = QStyle::State_None;
+    style.drawControl(QStyle::CE_TabBarTabLabel, &tabOpt, &painter, nullptr);
+    //非标签元素与无法转换的选项走默认绘制分支
+    style.drawControl(QStyle::CE_PushButton, &sizeOpt, &painter, nullptr);
+    QStyleOption plainOpt;
+    style.drawControl(QStyle::CE_TabBarTabLabel, &plainOpt, &painter, nullptr);
+    //drawPrimitive 转发基类
+    style.drawPrimitive(QStyle::PE_FrameTabBarBase, &tabOpt, &painter, nullptr);
+    painter.end();
+    EXPECT_TRUE(true);
+}
+
 
 #endif

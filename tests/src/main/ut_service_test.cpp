@@ -405,4 +405,36 @@ TEST_F(UT_Service_Test, hideSettingDialog)
     EXPECT_TRUE(ut_QWidget_update_hasRuned);
 }
 
+TEST_F(UT_Service_Test, showCustomThemeSettingDialogBranches)
+{
+    //新建分支：置空后走创建自定义主题弹窗流程（非阻塞 show，离屏可用）
+    if (m_service->m_customThemeSettingDialog) {
+        delete m_service->m_customThemeSettingDialog;
+        m_service->m_customThemeSettingDialog = nullptr;
+    }
+    NormalWindow *owner = new NormalWindow(TermProperties());
+    m_service->showCustomThemeSettingDialog(owner);
+    EXPECT_TRUE(m_service->m_customThemeSettingDialog != nullptr);
+
+    //已有弹窗 + 普通窗口分支（非雷神窗口去除置顶标记）
+    m_service->showCustomThemeSettingDialog(owner);
+    EXPECT_TRUE(m_service->m_customThemeSettingDialog != nullptr);
+    //立即析构，避免 deleteLater 干扰 Entry 等用例的窗口计数
+    delete owner;
+    owner = nullptr;
+}
+
+TEST_F(UT_Service_Test, slotSettingsDialogFinishedBranches)
+{
+    //设置弹窗结束后激活拥有者窗口（m_settingOwner 在 SetUp 已创建）
+    m_service->slotSettingsDialogFinished(QDialog::Accepted);
+    m_service->slotSettingsDialogFinished(QDialog::Rejected);
+    //拥有者为空时安全返回
+    MainWindow *savedOwner = m_service->m_settingOwner;
+    m_service->m_settingOwner = nullptr;
+    m_service->slotSettingsDialogFinished(0);
+    m_service->m_settingOwner = savedOwner;
+    EXPECT_TRUE(true);
+}
+
 #endif

@@ -112,4 +112,40 @@ TEST_F(UT_TerminalApplication_Test, notify)
     app->exec();
 }
 
+//用于handleQuitAction打桩：离屏环境无激活窗口，返回静态控件避免空指针
+static QWidget *ut_activeWindow_stub()
+{
+    static QWidget w;
+    return &w;
+}
+
+TEST_F(UT_TerminalApplication_Test, handleQuitAction)
+{
+    int argc = 0;
+    char **argv = nullptr;
+    //与既有用例保持一致：app 实例不析构（销毁 QApplication 会影响后续套件的控件构造）
+    TerminalApplication *app = new TerminalApplication(argc, argv);
+    Stub stub;
+    stub.set(ADDR(QApplication, activeWindow), ut_activeWindow_stub);
+
+    //退出动作：关闭激活窗口（离屏环境安全）
+    app->handleQuitAction();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_TerminalApplication_Test, pressSpace)
+{
+    int argc = 0;
+    char **argv = nullptr;
+    //app 实例不析构，避免影响后续套件
+    TerminalApplication *app = new TerminalApplication(argc, argv);
+
+    //模拟空格按下/松开事件；目标控件堆上分配且不析构，
+    //singleShot 回调可能晚于本用例结束才触发，栈对象会变成悬挂指针
+    QWidget *target = new QWidget;
+    app->pressSpace(target);
+    QTest::qWait(120);
+    EXPECT_TRUE(true);
+}
+
 #endif

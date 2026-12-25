@@ -201,4 +201,17 @@ TEST_F(UT_RemoteManagementPlugin_Test, doCennectServer)
     normalWindow->deleteLater();
 }
 
+TEST_F(UT_RemoteManagementPlugin_Test, titlebarMenuTriggered)
+{
+    //标题栏菜单 action：触发后切换到远程管理插件
+    RemoteManagementPlugin *pRemotePlugin = new RemoteManagementPlugin(m_normalWindow);
+    QAction *remoteAction = pRemotePlugin->titlebarMenu(m_normalWindow);
+    ASSERT_TRUE(remoteAction);
+
+    emit remoteAction->triggered(false);
+    EXPECT_TRUE(m_normalWindow->m_CurrentShowPlugin == MainWindow::PLUGIN_TYPE_REMOTEMANAGEMENT);
+
+    delete pRemotePlugin;
+}
+
 #endif
