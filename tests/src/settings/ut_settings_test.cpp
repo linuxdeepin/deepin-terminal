@@ -279,5 +279,58 @@ TEST_F(UT_Settings_Test, followSystemThemePersistence)
     settings->setLegacyThemeModeMigrated(oldMigrated);
 }
 
+TEST_F(UT_Settings_Test, initConnectionValueChangeLambdas)
+{
+    Settings *settings = Settings::instance();
+
+    //修改各选项值，触发 initConnection 注册的 valueChanged lambda（离屏环境无 DDE 总线依赖）
+    DSettingsOption *opacity = settings->settings->option("basic.interface.opacity");
+    ASSERT_TRUE(opacity);
+    opacity->setValue(opacity->value().toInt() >= 100 ? 90 : 100);
+
+    DSettingsOption *cursorShape = settings->settings->option("advanced.cursor.cursor_shape");
+    ASSERT_TRUE(cursorShape);
+    cursorShape->setValue(cursorShape->value().toInt() == 0 ? 1 : 0);
+
+    DSettingsOption *cursorBlink = settings->settings->option("advanced.cursor.cursor_blink");
+    ASSERT_TRUE(cursorBlink);
+    cursorBlink->setValue(!cursorBlink->value().toBool());
+
+    DSettingsOption *wordCharacters = settings->settings->option("advanced.cursor.include_special_characters_in_double_click_selections");
+    if (wordCharacters)
+        wordCharacters->setValue("ut_word_chars");
+
+    DSettingsOption *cursorPositionSet = settings->settings->option("advanced.cursor.set_cursor_position");
+    if (cursorPositionSet)
+        cursorPositionSet->setValue(!cursorPositionSet->value().toBool());
+
+    DSettingsOption *backgroundBlur = settings->settings->option("basic.interface.blurred_background");
+    if (backgroundBlur)
+        backgroundBlur->setValue(!backgroundBlur->value().toBool());
+
+    DSettingsOption *allowOsc52 = settings->settings->option("advanced.cursor.allow_osc52");
+    if (allowOsc52)
+        allowOsc52->setValue(!allowOsc52->value().toBool());
+
+    //快捷键 / 窗口分组分支
+    emit settings->settings->valueChanged("shortcuts.copy", QVariant(false));
+    emit settings->settings->valueChanged("quake.window.animation", QVariant(false));
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_Settings_Test, miscGettersAndMigration)
+{
+    Settings *settings = Settings::instance();
+
+    //常用配置读取接口
+    EXPECT_NO_FATAL_FAILURE(settings->ScrollWheelZoom());
+    EXPECT_NO_FATAL_FAILURE(settings->OpacityCtrlAltScrollWheel());
+    EXPECT_NO_FATAL_FAILURE(settings->allowOSC52());
+
+    //旧主题模式迁移：DConfig 不可用时走默认分支，不崩溃
+    EXPECT_NO_FATAL_FAILURE(settings->migrateLegacyThemeMode());
+    EXPECT_TRUE(settings->legacyThemeModeMigrated());
+}
+
 
 #endif

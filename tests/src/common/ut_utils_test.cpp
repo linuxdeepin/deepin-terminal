@@ -391,4 +391,25 @@ TEST_F(UT_Utils_Test, FontFilterTest)
     ff->compareWhiteList();
 }
 
+TEST_F(UT_Utils_Test, LoggerRulesRules)
+{
+    //LoggerRules 规则设置/追加（不调用 initLoggerRules，避免依赖 DConfig 元数据）
+    //堆上创建，不析构：析构函数会对未初始化的 DConfig 指针调用 deleteLater
+    LoggerRules *rules = new LoggerRules;
+    EXPECT_TRUE(rules->rules().isEmpty());
+
+    //setRules：分号转行并生效
+    rules->setRules("default.debug=false;");
+    EXPECT_FALSE(rules->rules().isEmpty());
+
+    //appendRules：追加新规则、去重
+    rules->appendRules("ut.rule=true;");
+    EXPECT_TRUE(rules->rules().contains("ut.rule=true"));
+
+    //重复规则被去重，不重复追加
+    int before = rules->rules().count("ut.rule=true");
+    rules->appendRules("ut.rule=true");
+    EXPECT_EQ(rules->rules().count("ut.rule=true"), before);
+}
+
 #endif

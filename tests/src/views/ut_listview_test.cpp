@@ -13,9 +13,13 @@
 #include "customcommandoptdlg.h"
 #include "serverconfigmanager.h"
 #include "service.h"
+#include "dbusmanager.h"
 #include "../stub.h"
 #include "ut_stub_defines.h"
 #include "serverconfigoptdlg.h"
+
+//dtk
+#include <DDialog>
 
 
 //Qt单元测试相关头文件
@@ -321,6 +325,202 @@ TEST_F(UT_ListView_Test, onServerConfigOptDlgFinished)
     EXPECT_TRUE(!ServerConfigManager::instance()->m_serverConfigDialogMap.contains(itemServerName));
 
     EXPECT_TRUE(listWidget.count() == 0);
+}
+
+//用于focusableIndexAndEvents打桩：键盘边界提示音走DBus，离屏/无总线环境直接跳过
+static void ut_DBusManager_callSystemSound(const QString & = QString())
+{
+}
+
+TEST_F(UT_ListView_Test, focusableIndexAndEvents)
+{
+    ListView listWidget(ListType_Custom, nullptr);
+    listWidget.resize(242, 600);
+    listWidget.show();
+
+    //键盘边界导航会触发系统提示音，打桩DBus调用适配离屏/无总线环境
+    UT_STUB_QDBUS_CALL_CREATE;
+    {
+        Stub stub;
+        stub.set(ADDR(DBusManager, callSystemSound), ut_DBusManager_callSystemSound);
+
+        //混合可聚焦项与标签项（列表头部可能自带固定标签，索引取相对位置）
+        listWidget.addItem(ItemFuncType_ItemLabel, "label_head");
+        listWidget.addItem(ItemFuncType_Item, "cmd_first");
+        listWidget.addItem(ItemFuncType_Item, "cmd_second");
+        listWidget.addItem(ItemFuncType_ItemLabel, "label_tail");
+
+        int first = listWidget.firstFocusableIndex();
+        int last = listWidget.lastFocusableIndex();
+        EXPECT_GE(first, 0);
+        EXPECT_GE(last, first);
+
+        //键盘导航：Up/Down/Home/End 与默认分支
+        QKeyEvent keyUp(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+        listWidget.keyPressEvent(&keyUp);
+        QKeyEvent keyDown(QEvent::KeyPress, Qt::Key_Down, Qt::NoModifier);
+        listWidget.keyPressEvent(&keyDown);
+        QKeyEvent keyHome(QEvent::KeyPress, Qt::Key_Home, Qt::NoModifier);
+        listWidget.keyPressEvent(&keyHome);
+        QKeyEvent keyEnd(QEvent::KeyPress, Qt::Key_End, Qt::NoModifier);
+        listWidget.keyPressEvent(&keyEnd);
+        QKeyEvent keyOther(QEvent::KeyPress, Qt::Key_A, Qt::NoModifier);
+        listWidget.keyPressEvent(&keyOther);
+    }
+
+    //焦点进入：Tab 与非 Tab 两种原因
+    QFocusEvent focusTab(QEvent::FocusIn, Qt::TabFocusReason);
+    listWidget.focusInEvent(&focusTab);
+    EXPECT_GE(listWidget.currentIndex(), 0);
+    QFocusEvent focusOther(QEvent::FocusIn, Qt::OtherFocusReason);
+    listWidget.focusInEvent(&focusOther);
+
+    //鼠标事件仅吞掉不处理，不崩溃
+    QMouseEvent mousePress(QEvent::MouseButtonPress, QPointF(10, 10), QPointF(10, 10),
+                           QPointF(10, 10), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    listWidget.mousePressEvent(&mousePress);
+    QMouseEvent mouseMove(QEvent::MouseMove, QPointF(12, 12), QPointF(12, 12),
+                          QPointF(12, 12), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+    listWidget.mouseMoveEvent(&mouseMove);
+
+    //点击列表项后丢失编辑焦点
+    int itemCount = listWidget.itemList().count();
+    ASSERT_GT(itemCount, 0);
+    ItemWidget *second = listWidget.itemList().at(itemCount - 2);
+    ASSERT_TRUE(second);
+    emit second->itemClicked(second->getFirstText());
+    listWidget.onFocusOut(Qt::OtherFocusReason);
+    EXPECT_EQ(listWidget.getFocusState(), false);
+}
+
+TEST_F(UT_ListView_Test, onItemAndGroupModify)
+{
+    ListView listWidget(ListType_Custom, nullptr);
+    listWidget.resize(242, 600);
+    listWidget.show();
+
+    //准备自定义命令数据
+    QAction *newAction = new QAction;
+    newAction->setText("ut_modify_cmd");
+    newAction->setData("echo modify");
+    newAction->setShortcut(QKeySequence("Ctrl+Shift+U"));
+    listWidget.addItem(ItemFuncType_Item, newAction->text(), newAction->shortcut().toString());
+    ShortcutManager::instance()->addCustomCommand(*newAction);
+
+    //编辑弹窗以非阻塞方式 show，离屏环境可正常走完流程
+    //注意：不主动 close 弹窗（Rejected 分支在无焦点项时会触发 m_itemList.at(-1) 断言），
+    //弹窗为 listWidget 子对象，随其析构回收
+    listWidget.onItemModify(newAction->text(), true);
+    ASSERT_TRUE(listWidget.m_pdlg);
+
+    //远程列表分支：需要有服务器数据
+    ServerConfig *config = generateNewServerConfig();
+    ListView remoteList(ListType_Remote, nullptr);
+    remoteList.addItem(ItemFuncType_Item, config->m_serverName);
+    remoteList.onItemModify(config->m_serverName, false);
+
+    //分组修改：有/无焦点两种情况
+    QSignalSpy spy(&remoteList, SIGNAL(groupModify(QString)));
+    remoteList.onGroupModify(config->m_group, true);
+    EXPECT_EQ(spy.count(), 1);
+    remoteList.onGroupModify(config->m_group, false);
+    EXPECT_EQ(spy.count(), 2);
+    EXPECT_EQ(remoteList.currentIndex(), -1);
+}
+
+TEST_F(UT_ListView_Test, deleteItemFlow)
+{
+    //远程列表删除服务器：deleteItem 弹出确认框（WA_DeleteOnClose，随列表析构回收）
+    ServerConfig *config = generateNewServerConfig();
+    ListView remoteList(ListType_Remote, nullptr);
+    remoteList.resize(242, 600);
+    remoteList.show();
+    remoteList.addItem(ItemFuncType_Item, config->m_serverName);
+
+    remoteList.deleteItem(config->m_serverName, ItemFuncType_Item);
+    DDialog *deleteDialog = remoteList.findChild<DDialog *>("RemoteDeleteDialog");
+    ASSERT_TRUE(deleteDialog);
+    //未确认删除前配置仍存在
+    EXPECT_TRUE(ServerConfigManager::instance()->getServerConfig(config->m_serverName) != nullptr);
+
+    //自定义命令类型的删除确认框文案分支
+    ListView customList(ListType_Custom, nullptr);
+    customList.deleteItem("ut_custom_cmd", ItemFuncType_Item);
+    EXPECT_TRUE(customList.findChild<DDialog *>("RemoteDeleteDialog") != nullptr);
+
+    //删除确认框关闭回调直接调用：取消分支
+    ListView cancelList(ListType_Remote, nullptr);
+    cancelList.onDeleteDialogFinished("ut_not_exist_server", ItemFuncType_Item);
+    EXPECT_TRUE(cancelList.count() == 0);
+}
+
+TEST_F(UT_ListView_Test, deleteCustomCommandFinished)
+{
+    ListView listWidget(ListType_Custom, nullptr);
+    listWidget.resize(242, 600);
+    listWidget.show();
+
+    QAction *newAction = new QAction;
+    newAction->setText("ut_del_cmd");
+    newAction->setData("echo del");
+    newAction->setShortcut(QKeySequence("Ctrl+Shift+D"));
+    listWidget.addItem(ItemFuncType_Item, newAction->text(), newAction->shortcut().toString());
+    ShortcutManager::instance()->addCustomCommand(*newAction);
+
+    CustomCommandData itemData;
+    itemData.m_cmdName = newAction->text();
+    itemData.m_cmdText = newAction->data().toString();
+    itemData.m_cmdShortcut = newAction->shortcut().toString();
+
+    Stub s;
+    s.set(ADDR(Service, setIsDialogShow), stub_setIsDialogShow);
+    listWidget.m_focusState = false;
+    listWidget.m_pdlg = new CustomCommandOptDlg(CustomCommandOptDlg::CCT_MODIFY, &itemData, nullptr);
+    //接受删除：删除命令并移除列表项
+    listWidget.onDeleteCustomCommandFinished(QDialog::Accepted);
+    EXPECT_TRUE(listWidget.count() == 0);
+
+    //取消删除：无副作用
+    listWidget.m_pdlg = new CustomCommandOptDlg(CustomCommandOptDlg::CCT_MODIFY, &itemData, nullptr);
+    listWidget.onDeleteCustomCommandFinished(QDialog::Rejected);
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_ListView_Test, deleteServerDialogFinished)
+{
+    //使用本用例专属的服务器名，避免与其它用例的固定名配置互相影响
+    auto makeConfig = [](const QString &name) {
+        ServerConfig *config = new ServerConfig();
+        config->m_serverName = name;
+        config->m_address = "192.168.10.77";
+        config->m_userName = "ut_delete_user";
+        config->m_password = "123456";
+        config->m_port = "";
+        config->m_group = "";
+        return config;
+    };
+
+    ServerConfig *config = makeConfig("ut_del_dlg_server");
+    QString serverName = config->m_serverName;
+    ServerConfigManager::instance()->saveServerConfig(config);
+    ListView listWidget(ListType_Remote, nullptr);
+
+    //清理此前用例遗留的弹窗记录，避免 closeAllDialog 打印悬挂指针
+    ServerConfigManager::instance()->m_serverConfigDialogMap.clear();
+
+    listWidget.m_configDialog = new ServerConfigOptDlg(ServerConfigOptDlg::SCT_MODIFY, config, &listWidget);
+    //接受：按服务器名删除
+    listWidget.onDeleteServerDialogFinished(DDialog::Accepted);
+    EXPECT_TRUE(ServerConfigManager::instance()->getServerConfig(serverName) == nullptr);
+
+    //拒绝：无删除动作
+    ServerConfig *config2 = makeConfig("ut_del_dlg_server2");
+    QString serverName2 = config2->m_serverName;
+    ServerConfigManager::instance()->saveServerConfig(config2);
+    listWidget.m_configDialog = new ServerConfigOptDlg(ServerConfigOptDlg::SCT_MODIFY, config2, &listWidget);
+    listWidget.onDeleteServerDialogFinished(DDialog::Rejected);
+    EXPECT_TRUE(ServerConfigManager::instance()->getServerConfig(serverName2) != nullptr);
+    ServerConfigManager::instance()->m_serverConfigDialogMap.clear();
 }
 
 #endif

@@ -5,6 +5,7 @@
 
 #include "ut_itemwidget_test.h"
 #include "itemwidget.h"
+#include "iconbutton.h"
 #include "ut_stub_defines.h"
 
 //Google GTest 相关头文件
@@ -361,6 +362,67 @@ TEST_F(UT_ItemWidget_Test, enterEvent)
     w.focusOutEvent(&event);
     EXPECT_TRUE(signalpy.count() == 1);
 
+}
+
+TEST_F(UT_ItemWidget_Test, setCheckedAndIsChecked)
+{
+    ItemWidget itemWidget(ItemFuncType::ItemFuncType_Item, nullptr);
+    itemWidget.resize(200, 50);
+    itemWidget.show();
+
+    //勾选状态切换
+    itemWidget.setChecked(true);
+    EXPECT_EQ(itemWidget.isChecked(), true);
+    itemWidget.setChecked(false);
+    EXPECT_EQ(itemWidget.isChecked(), false);
+}
+
+TEST_F(UT_ItemWidget_Test, compareOperators)
+{
+    ItemWidget itemA(ItemFuncType::ItemFuncType_Item, nullptr);
+    itemA.setText("aa", "");
+    ItemWidget itemB(ItemFuncType::ItemFuncType_Item, nullptr);
+    itemB.setText("bb", "");
+
+    //按既有实现语义：同类型时文本小于返回 true（operator> 与 operator< 互为取反）
+    EXPECT_TRUE(itemA > itemB);
+    EXPECT_FALSE(itemA < itemB);
+
+    //组类型与项类型比较：组类型枚举值更大
+    ItemWidget itemGroup(ItemFuncType::ItemFuncType_Group, nullptr);
+    itemGroup.setText("zz_group", "");
+    EXPECT_TRUE(itemGroup > itemA);
+    EXPECT_FALSE(itemGroup < itemA);
+}
+
+TEST_F(UT_ItemWidget_Test, onDeleteButtonClickedSignal)
+{
+    ItemWidget w(ItemFuncType::ItemFuncType_Item, nullptr);
+    w.resize(200, 50);
+    w.show();
+
+    QSignalSpy spy(&w, SIGNAL(itemDelete(QString, ItemFuncType)));
+    //移动源未清除时直接返回
+    w.m_moveSource = new QObject(&w);
+    w.onDeleteButtonClicked();
+    EXPECT_EQ(spy.count(), 0);
+
+    //正常删除：发出 itemDelete 信号
+    w.onDeleteButtonClicked();
+    EXPECT_EQ(spy.count(), 1);
+}
+
+TEST_F(UT_ItemWidget_Test, focusInEventShowsButtons)
+{
+    ItemWidget w(ItemFuncType::ItemFuncType_Item, nullptr);
+    w.resize(200, 50);
+    w.show();
+
+    //焦点进入后显示功能/删除按钮
+    QFocusEvent focusIn(QEvent::FocusIn, Qt::OtherFocusReason);
+    w.focusInEvent(&focusIn);
+    EXPECT_TRUE(w.m_funcButton->isVisible());
+    EXPECT_TRUE(w.m_deleteButton->isVisible());
 }
 
 #endif

@@ -765,7 +765,7 @@ inline void TermWidget::openUrl(QString strUrl)
     QDesktopServices::openUrl(QUrl(strUrl));
 }
 
-inline QString TermWidget::getFormatFileName(QString selectedText)
+QString TermWidget::getFormatFileName(QString selectedText)
 {
     qCDebug(views) << "Enter TermWidget::getFormatFileName:" << selectedText;
     QString fileName = selectedText.trimmed();
@@ -780,7 +780,7 @@ inline QString TermWidget::getFormatFileName(QString selectedText)
     return fileName;
 }
 
-inline QString TermWidget::getFilePath(QString fileName)
+QString TermWidget::getFilePath(QString fileName)
 {
     qCDebug(views) << "Enter TermWidget::getFilePath:" << fileName;
     //如果fileName本身已经是一个文件路径

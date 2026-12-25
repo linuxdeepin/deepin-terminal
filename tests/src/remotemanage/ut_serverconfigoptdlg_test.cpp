@@ -7,6 +7,7 @@
 #include "serverconfigoptdlg.h"
 #include "serverconfigmanager.h"
 #include "utils.h"
+#include "../stub.h"
 
 // DTK
 #include <DGuiApplicationHelper>
@@ -170,5 +171,94 @@ TEST_F(UT_ServerConfigOptDlg_Test, lambda)
     emit DGuiApplicationHelper::instance()->themeTypeChanged(DGuiApplicationHelper::LightType);
     signalpy1.wait(1000);
     EXPECT_TRUE(signalpy1.count() == 2);
+}
+
+//用于slotFileChooseDialog打桩，离屏环境不弹出真实文件对话框
+static int ut_QDialog_exec_rejected(QDialog *)
+{
+    return QDialog::Rejected;
+}
+
+TEST_F(UT_ServerConfigOptDlg_Test, slotAddSaveButtonClickedValidation)
+{
+    //逐级校验：服务器名/地址/端口/用户名为空时依次告警并返回，不产生配置
+    ServerConfigOptDlg serverCfgDlg(ServerConfigOptDlg::SCT_ADD, nullptr);
+    serverCfgDlg.show();
+
+    //全部为空：服务器名校验分支
+    serverCfgDlg.slotAddSaveButtonClicked();
+    EXPECT_EQ(serverCfgDlg.getServerName(), QString());
+
+    //名称超长校验分支
+    serverCfgDlg.m_serverName->setText(QString(MAX_NAME_LEN + 1, 'a'));
+    serverCfgDlg.slotAddSaveButtonClicked();
+
+    //名称合法但地址为空
+    serverCfgDlg.m_serverName->setText("ut_server");
+    serverCfgDlg.slotAddSaveButtonClicked();
+
+    //地址合法但端口为空
+    serverCfgDlg.m_address->setText("192.168.1.1");
+    serverCfgDlg.slotAddSaveButtonClicked();
+
+    //端口合法但用户名为空
+    serverCfgDlg.m_port->lineEdit()->setText("22");
+    serverCfgDlg.slotAddSaveButtonClicked();
+    EXPECT_EQ(serverCfgDlg.result(), QDialog::Rejected);
+}
+
+TEST_F(UT_ServerConfigOptDlg_Test, slotAddSaveButtonClickedSave)
+{
+    //合法数据：新增保存并 accept
+    ServerConfigOptDlg serverCfgDlg(ServerConfigOptDlg::SCT_ADD, nullptr);
+    serverCfgDlg.show();
+    serverCfgDlg.m_serverName->setText("ut_add_save_server");
+    serverCfgDlg.m_address->setText("192.168.1.2");
+    serverCfgDlg.m_port->lineEdit()->setText("22");
+    serverCfgDlg.m_userName->setText("ut_user");
+    serverCfgDlg.slotAddSaveButtonClicked();
+    EXPECT_EQ(serverCfgDlg.result(), QDialog::Accepted);
+    EXPECT_TRUE(ServerConfigManager::instance()->getServerConfig("ut_add_save_server") != nullptr);
+    ServerConfigManager::instance()->delServerConfig("ut_add_save_server");
+}
+
+TEST_F(UT_ServerConfigOptDlg_Test, slotAddSaveButtonClickedDuplicate)
+{
+    //重名检测分支：修改模式下改名与已有服务器重名
+    ServerConfig *exist = new ServerConfig();
+    exist->m_serverName = "ut_dup_server";
+    exist->m_address = "192.168.1.3";
+    exist->m_userName = "ut_user";
+    exist->m_port = "22";
+    ServerConfigManager::instance()->saveServerConfig(exist);
+
+    ServerConfig *cur = new ServerConfig();
+    cur->m_serverName = "ut_dup_server_old";
+    cur->m_address = "192.168.1.3";
+    cur->m_userName = "ut_user";
+    cur->m_port = "22";
+    ServerConfigManager::instance()->saveServerConfig(cur);
+
+    ServerConfigOptDlg serverCfgDlg(ServerConfigOptDlg::SCT_MODIFY, cur);
+    serverCfgDlg.show();
+    //改成已存在的名称，触发重名提示弹窗（非阻塞 show）
+    serverCfgDlg.m_serverName->setText("ut_dup_server");
+    serverCfgDlg.slotAddSaveButtonClicked();
+
+    ServerConfigManager::instance()->delServerConfig("ut_dup_server");
+    ServerConfigManager::instance()->delServerConfig("ut_dup_server_old");
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_ServerConfigOptDlg_Test, slotFileChooseDialogCancelled)
+{
+    //私钥文件选择弹窗：打桩 exec 返回取消，走取消分支
+    ServerConfigOptDlg serverCfgDlg(ServerConfigOptDlg::SCT_ADD, nullptr);
+    serverCfgDlg.show();
+    typedef int (*QDialog_exec_ptr)(QDialog *);
+    Stub stub;
+    stub.set((QDialog_exec_ptr)&QDialog::exec, ut_QDialog_exec_rejected);
+    serverCfgDlg.slotFileChooseDialog();
+    EXPECT_TRUE(serverCfgDlg.m_privateKey->text().isEmpty());
 }
 #endif

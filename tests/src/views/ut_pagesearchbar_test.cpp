@@ -128,4 +128,24 @@ TEST_F(UT_PageSearchBar_Test, keyPressEvent)
 
     EXPECT_TRUE(UT_STUB_QWIDGET_HASFOCUS_RESULT);
 }
+
+TEST_F(UT_PageSearchBar_Test, keyPressEventDirectCall)
+{
+    TermWidgetPage *termPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(termPage);
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    PageSearchBar *searchBar = termPage->m_findBar;
+    ASSERT_TRUE(searchBar);
+
+    UT_STUB_QWIDGET_HASFOCUS_CREATE;
+    //直接调用 keyPressEvent，覆盖 Enter 查找下一个、Shift+Enter 查找前一个与默认分支
+    QKeyEvent enterKey(QEvent::KeyPress, Qt::Key_Enter, Qt::NoModifier);
+    searchBar->keyPressEvent(&enterKey);
+    QKeyEvent shiftEnterKey(QEvent::KeyPress, Qt::Key_Return, Qt::ShiftModifier);
+    searchBar->keyPressEvent(&shiftEnterKey);
+    QKeyEvent otherKey(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
+    searchBar->keyPressEvent(&otherKey);
+    EXPECT_TRUE(UT_STUB_QWIDGET_HASFOCUS_RESULT);
+}
 #endif

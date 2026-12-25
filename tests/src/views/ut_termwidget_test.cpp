@@ -11,7 +11,12 @@
 #include "TerminalDisplay.h"
 #include "../stub.h"
 #include "tabbar.h"
+#include "settings.h"
 #include "ut_stub_defines.h"
+
+//dtk
+#include <DDesktopServices>
+#include <DSettingsOption>
 
 //Qt单元测试相关头文件
 #include <QTest>
@@ -21,6 +26,9 @@
 #include <QtConcurrent/QtConcurrent>
 #include <QHostInfo>
 #include <QProcess>
+#include <QClipboard>
+#include <QApplication>
+#include <QDesktopServices>
 
 UT_TermWidget_Test::UT_TermWidget_Test()
 {
@@ -997,6 +1005,123 @@ TEST_F(UT_TermWidget_Test, onDownloadFile)
     UT_STUB_QDIALOG_OPEN_CREATE;
     term->onDownloadFile();
     EXPECT_TRUE(UT_STUB_QDIALOG_OPEN_RESULT);
+}
+
+//用于onOpenFile/onOpenFileInFileManager打桩，离屏环境不真实拉起桌面服务
+static bool ut_QDesktopServices_openUrl_stub(const QUrl &)
+{
+    return true;
+}
+static bool ut_QDesktopServices_openUrl_runed = false;
+static bool ut_DDesktopServices_showFolder_stub(const QUrl &, const QString & = QString())
+{
+    ut_QDesktopServices_openUrl_runed = true;
+    return true;
+}
+
+TEST_F(UT_TermWidget_Test, onCopyAndPaste)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+
+    //复制/粘贴走剪贴板逻辑，离屏环境下剪贴板为内存实现
+    termWidget->onCopy();
+    termWidget->onPaste();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_TermWidget_Test, getFormatFileNameQuote)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+
+    //带引号的文件名去掉引号，普通文件名保持不变
+    EXPECT_EQ(termWidget->getFormatFileName(QString("'ut_file.txt'")), QString("ut_file.txt"));
+    EXPECT_EQ(termWidget->getFormatFileName(QString("\"ut_file.bin\"")), QString("ut_file.bin"));
+    EXPECT_EQ(termWidget->getFormatFileName(QString("ut_file.log")), QString("ut_file.log"));
+}
+
+TEST_F(UT_TermWidget_Test, getFilePath)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+
+    //绝对路径原样返回，相对路径拼接工作目录
+    EXPECT_EQ(termWidget->getFilePath(QString("/tmp/ut_abs_file")), QString("/tmp/ut_abs_file"));
+    QString relative = termWidget->getFilePath(QString("ut_rel_file"));
+    EXPECT_TRUE(relative.contains("ut_rel_file"));
+}
+
+TEST_F(UT_TermWidget_Test, onOpenFileAndFileManager)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+
+    //打桩桌面服务，离屏环境下不真实拉起文件管理器/浏览器
+    typedef bool (*DDesktopServices_showFolder_ptr)(const QUrl &, const QString &);
+    Stub stub;
+    stub.set(ADDR(QDesktopServices, openUrl), ut_QDesktopServices_openUrl_stub);
+    stub.set((DDesktopServices_showFolder_ptr)&DDesktopServices::showFolder, ut_DDesktopServices_showFolder_stub);
+
+    termWidget->onOpenFile();
+    //无选中内容时走打开工作目录分支
+    termWidget->onOpenFileInFileManager();
+    EXPECT_TRUE(ut_QDesktopServices_openUrl_runed);
+}
+
+TEST_F(UT_TermWidget_Test, onDropInUrls)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+
+    //本地终端场景：文件拖入直接发送文本
+    termWidget->onDropInUrls("/tmp/ut_drop_test.txt");
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_TermWidget_Test, handleOSC52Clipboard)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+
+    DCORE_USE_NAMESPACE
+    DSettingsOption *oscOption = Settings::instance()->settings->option("advanced.cursor.allow_osc52");
+    ASSERT_TRUE(oscOption);
+
+    //开关关闭：直接拦截，剪贴板保持原值
+    oscOption->setValue(false);
+    termWidget->handleOSC52Clipboard('c', "aGVsbG8=");
+    EXPECT_NE(QApplication::clipboard()->text(), QString("hello"));
+
+    //开关打开：合法 base64 写入剪贴板
+    oscOption->setValue(true);
+    termWidget->handleOSC52Clipboard('c', "aGVsbG8=");
+    EXPECT_EQ(QApplication::clipboard()->text(), QString("hello"));
+
+    //开关打开：空数据/非法 base64 分支（offscreen 剪贴板对空文本行为不保证，仅验证不崩溃）
+    termWidget->handleOSC52Clipboard('c', QString());
+    termWidget->handleOSC52Clipboard('c', QString("!!!not-base64!!!"));
+    EXPECT_TRUE(true);
 }
 
 #endif

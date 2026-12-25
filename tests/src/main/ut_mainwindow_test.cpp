@@ -33,6 +33,9 @@
 #include <QShortcut>
 #include <QRect>
 #include <QClipboard>
+#include <QTimer>
+#include <DDialog>
+#include <DFileDialog>
 
 
 UT_SwitchThemeMenu_Test::UT_SwitchThemeMenu_Test()
@@ -1725,5 +1728,182 @@ TEST_F(UT_MainWindow_Test, slotWorkAreaResized)
     mainWindow->deleteLater();
 }
 
+//用于slotNewWindowActionTriggered打桩，阻止定时器触发真实创建窗口流程
+static void ut_QTimer_start_noop(int)
+{
+}
+
+TEST_F(UT_MainWindow_Test, slotNewWindowActionTriggered)
+{
+    //打桩QTimer::start，避免50ms后真实创建新窗口影响其它用例
+    Stub stub;
+    stub.set((void (QTimer::*)(int))ADDR(QTimer, start), ut_QTimer_start_noop);
+    m_normalWindow->slotNewWindowActionTriggered();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, slotLastTermClosed)
+{
+    //不存在的identifier，closeTab应安全返回不崩溃
+    m_normalWindow->slotLastTermClosed("ut_no_such_identifier");
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, slotShortcutCloseOtherWorkspaces)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+    m_normalWindow->slotShortcutCloseOtherWorkspaces();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, slotShortcutDefaultSize)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+    m_normalWindow->slotShortcutDefaultSize();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, slotShortcutRenameTitle)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+    //重命名弹窗以非阻塞方式show，离屏环境可正常走完流程
+    m_normalWindow->slotShortcutRenameTitle();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, slotShortcutDisplayShortcuts)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    //快捷键预览进程在服务器上可能不存在，startDetached 失败也无副作用
+    m_normalWindow->slotShortcutDisplayShortcuts();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, titlebarFocusRing)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    //普通窗口建立焦点环，基类(雷神)返回空
+    EXPECT_FALSE(m_normalWindow->titlebarFocusRing().isEmpty());
+    EXPECT_TRUE(m_quakeWindow->titlebarFocusRing().isEmpty());
+}
+
+TEST_F(UT_MainWindow_Test, customCommandActionTriggered)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+
+    //打桩isActiveWindow，保证slotCustomCommandActionTriggered进入发送命令分支
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_widget_isActiveWindow);
+
+    QAction *action = new QAction(m_normalWindow);
+    action->setText("ut_custom_cmd");
+    action->setData("echo ut_custom_cmd");
+    m_normalWindow->addCustomCommandSlot(action);
+    emit action->triggered(true);
+
+    //移除自定义命令action
+    m_normalWindow->removeCustomCommandSlot(action);
+    EXPECT_FALSE(m_normalWindow->actions().contains(action));
+}
+
+TEST_F(UT_MainWindow_Test, remoteUploadFile)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+
+    Stub stub;
+    stub.set(ADDR(TermWidget, onTermIsIdle), ut_termwidget_onTermIsIdle);
+    //内部走 pressCtrlAt + sleep + sendText 流程，离屏环境可正常执行
+    m_normalWindow->remoteUploadFile("sz /tmp/ut_upload_test.txt");
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, executeDownloadFile)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+
+    Stub stub;
+    stub.set(ADDR(TermWidget, onTermIsIdle), ut_termwidget_onTermIsIdle);
+    m_normalWindow->executeDownloadFile();
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, uploadFileDialogFinished)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+
+    Stub stub;
+    stub.set(ADDR(TermWidget, onTermIsIdle), ut_termwidget_onTermIsIdle);
+
+    DFileDialog *dialog = new DFileDialog(m_normalWindow);
+    dialog->setFileMode(QFileDialog::ExistingFiles);
+    dialog->selectFile("/tmp/ut_upload_test.txt");
+    QObject::connect(dialog, &DFileDialog::finished, m_normalWindow, &MainWindow::onUploadFileDialogFinished);
+    //接受：走选中文件上传分支
+    emit dialog->finished(QDialog::Accepted);
+    //拒绝：走取消分支
+    emit dialog->finished(QDialog::Rejected);
+    delete dialog;
+}
+
+TEST_F(UT_MainWindow_Test, dialogSelectFinished)
+{
+    m_normalWindow->resize(800, 600);
+    m_normalWindow->show();
+    ASSERT_TRUE(m_normalWindow->currentPage());
+
+    Stub stub;
+    stub.set(ADDR(TermWidget, onTermIsIdle), ut_termwidget_onTermIsIdle);
+
+    DFileDialog *dialog = new DFileDialog(m_normalWindow);
+    dialog->setFileMode(QFileDialog::Directory);
+    dialog->selectFile("/tmp");
+    QObject::connect(dialog, &DFileDialog::finished, m_normalWindow, &MainWindow::slotDialogSelectFinished);
+    //接受：记录下载目录并发送下载命令
+    emit dialog->finished(QDialog::Accepted);
+    //拒绝：清空下载目录
+    emit dialog->finished(QDialog::Rejected);
+    delete dialog;
+}
+
+TEST_F(UT_MainWindow_Test, slotDDialogFinished)
+{
+    //通用关闭确认弹窗结束处理：取消(0)与确认(1)两种分支
+    DDialog *dialog = new DDialog(m_normalWindow);
+    dialog->setProperty("type", static_cast<int>(Utils::CloseType_Tab));
+    dialog->setProperty("focusCloseBtn", true);
+    QObject::connect(dialog, &DDialog::finished, m_normalWindow, &MainWindow::slotDDialogFinished);
+    emit dialog->finished(0);
+    emit dialog->finished(1);
+    delete dialog;
+    EXPECT_TRUE(true);
+}
+
+TEST_F(UT_MainWindow_Test, quakeWindowAuxiliary)
+{
+    //雷神窗口的辅助接口：全屏切换(空实现)、按高度还原、动画结束回调、快捷键预览锚点
+    QuakeWindow *quakeWindow = qobject_cast<QuakeWindow *>(m_quakeWindow);
+    ASSERT_TRUE(quakeWindow);
+    quakeWindow->switchFullscreen(true);
+    quakeWindow->onResizeWindow();
+    quakeWindow->onBottomToTopAnimationFinished();
+    QPoint previewPoint = quakeWindow->calculateShortcutsPreviewPoint();
+    EXPECT_FALSE(previewPoint.isNull());
+}
 
 #endif
