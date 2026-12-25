@@ -8,6 +8,10 @@
 #include "settings.h"
 #include "ut_stub_defines.h"
 
+//dtk
+#include <DSettingsOption>
+DCORE_USE_NAMESPACE
+
 #include <QSignalSpy>
 
 UT_Dbusmanager_Test::UT_Dbusmanager_Test()
@@ -198,7 +202,18 @@ TEST_F(UT_Dbusmanager_Test, setConsoleColorScheme)
 // shell 路径 getter/setter
 TEST_F(UT_Dbusmanager_Test, consoleShell)
 {
-    EXPECT_FALSE(m_pDbusManager->consoleShell().isEmpty());
+    //配置为空/$SHELL 时 shellPath 回退到环境变量 $SHELL，
+    //CI 节点可能未导出该变量导致断言偶发失败，显式配置后断言不依赖环境
+    DSettingsOption *shellOption = Settings::instance()->settings->option("advanced.shell.default_shell");
+    ASSERT_TRUE(shellOption);
+    const QString utShell = QStringLiteral("/bin/bash");
+    const QString oldShell = shellOption->value().toString();
+    shellOption->setValue(utShell);
+
+    EXPECT_EQ(m_pDbusManager->consoleShell(), utShell);
+
+    //还原配置，避免污染其它用例
+    shellOption->setValue(oldShell);
 }
 
 TEST_F(UT_Dbusmanager_Test, setConsoleShell)
