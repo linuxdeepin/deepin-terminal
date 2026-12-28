@@ -61,7 +61,7 @@
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="624"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="380"/>
@@ -348,7 +348,7 @@
         <location filename="../src/main/service.cpp" line="176"/>
         <location filename="../src/settings/settings_translation.cpp" line="41"/>
         <source>Opacity</source>
-        <translation>Opacitet</translation>
+        <translation>Ogenomskinlighet</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="43"/>
@@ -638,12 +638,12 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="1253"/>
         <source>Could not open &quot;%1&quot;, unable to run it</source>
-        <translation>Kunde inte öppna &quot;%1&quot;; det kan inte köras</translation>
+        <translation>Det gick inte att öppna ”%1” och köra det</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1255"/>
         <source>Could not find &quot;%1&quot;, unable to run it</source>
-        <translation>Kunde inte hitta &quot;%1&quot;; det kan inte köras</translation>
+        <translation>Det gick inte att hitta ”%1” och köra det</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1298"/>
@@ -752,7 +752,7 @@
         <location filename="../src/common/utils.cpp" line="192"/>
         <location filename="../src/common/utils.cpp" line="212"/>
         <source>Close this window?</source>
-        <translation>Stäng det här fönstret?</translation>
+        <translation>Vill du stänga det här fönstret?</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="193"/>
@@ -797,7 +797,7 @@
         <location filename="../src/common/utils.cpp" line="298"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="338"/>
@@ -1294,7 +1294,7 @@
         <location filename="../src/common/utils.cpp" line="265"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
 </context>
 </TS>
