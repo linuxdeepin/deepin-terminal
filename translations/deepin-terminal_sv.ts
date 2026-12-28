@@ -208,7 +208,7 @@
     <message>
         <location filename="../src/remotemanage/groupconfigoptdlg.cpp" line="69"/>
         <source>The name should be no more than 30 characters</source>
-        <translation>Namnet får högst innehålla 30 tecken</translation>
+        <translation>Namnet får innehålla högst 30 tecken</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1752"/>
         <source>Type path to download file</source>
-        <translation>Ange sökvägen där filen ska hämtas</translation>
+        <translation>Ange sökvägen där filen ska sparas</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="2049"/>
@@ -286,7 +286,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="19"/>
         <source>Cursor blink</source>
-        <translation>Markörblinkning</translation>
+        <translation>Blinkande markör</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="21"/>
@@ -565,7 +565,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
         <location filename="../src/settings/settings_translation.cpp" line="71"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1623"/>
@@ -833,7 +833,7 @@
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="387"/>
         <location filename="../src/remotemanage/serverconfigoptdlg.cpp" line="476"/>
         <source>The name should be no more than 32 characters</source>
-        <translation>Namnet får högst innehålla 32 tecken</translation>
+        <translation>Namnet får innehålla högst 32 tecken</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="142"/>
@@ -1083,7 +1083,7 @@
     <message>
         <location filename="../src/settings/settings.cpp" line="130"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/settings/settings.cpp" line="130"/>
