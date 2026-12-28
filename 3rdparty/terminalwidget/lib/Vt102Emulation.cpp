@@ -292,18 +292,30 @@ void Vt102Emulation::receiveChar(wchar_t cc)
   if (cc == DEL)
     return; //VT100: ignore.
 
-  // ==========  OSC52: Direct path for subsequent chunks ==========
-  // If OSC52 is in progress and past first chunk, directly accumulate
-  if (_osc52InProgress && cc != BEL) {
+  // ==========  OSC52: Direct path once the sequence has started ==========
+  if (_osc52InProgress) {
+      // OSC52 ends with either BEL or ST (ESC \)
+      if (cc == BEL || (prevCC == ESC && cc == '\\')) {
+          handleOSC52End();
+          resetTokenizer();
+          return;
+      }
+      // ESC followed by anything else: the OSC52 sequence was truncated.
+      // Drop it and process the new escape sequence, so that the terminal
+      // does not swallow all subsequent output.
+      if (prevCC == ESC) {
+          cancelOSC52();
+          receiveChar(ESC);
+          receiveChar(cc);
+          return;
+      }
+      // Possible start of ST, wait for the next char
+      if (cc == ESC) {
+          prevCC = cc;
+          return;
+      }
       addToCurrentToken(cc);
       // Chunk boundary check is handled inside addToCurrentToken()
-      return;
-  }
-  // ========== OSC52: Check for BEL end ==========
-  // CRITICAL: Remove Xpe check - BEL alone should end OSC52 sequence
-  if (cc == BEL && _osc52InProgress) {
-      handleOSC52End(cc);
-      resetTokenizer();
       return;
   }
   // =======================================================
@@ -1075,22 +1087,26 @@ void Vt102Emulation::startOSC52()
     qInfo() << "OSC52: Start, target=" << _osc52Target;
 }
 
-void Vt102Emulation::handleOSC52End(wchar_t cc)
+void Vt102Emulation::cancelOSC52()
 {
-    // cc should be BEL (7)
-    Q_ASSERT(cc == BEL);
-    Q_UNUSED(cc);
+    _osc52DataBuffer.clear();
+    _osc52InProgress = false;
+    _osc52IsFirstChunk = false;
+    resetTokenizer();
+}
 
+void Vt102Emulation::handleOSC52End()
+{
     // Extract base64 data from current tokenBuffer
     QString base64Data;
     if (_osc52IsFirstChunk) {
-        // Single chunk OSC52: skip header (7 chars), BEL was not added to buffer
+        // Single chunk OSC52: skip header (7 chars), terminator was not added to buffer
         if (tokenBufferPos > 7) {
             base64Data = QString::fromWCharArray(tokenBuffer + 7, tokenBufferPos - 7);
         }
     } else {
         // Multi-chunk OSC52 final chunk: tokenBuffer contains ONLY base64 data
-        // BEL was not added to buffer, no need to subtract
+        // Terminator was not added to buffer, no need to subtract
         if (tokenBufferPos > 0) {
             base64Data = QString::fromWCharArray(tokenBuffer, tokenBufferPos);
         }

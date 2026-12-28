@@ -5,10 +5,12 @@
 
 #include "ut_vt102emulation_test.h"
 
+#include "Screen.h"
 #include "Vt102Emulation.h"
 
 #include <QObject>
 #include <QString>
+#include <QStringList>
 
 #include <cstring>
 
@@ -194,6 +196,76 @@ TEST_F(UT_Vt102Emulation_Test, TestProcessToken_CSIGreater0Q_Dispatches)
 
     EXPECT_FALSE(captured.isEmpty());
     EXPECT_NE(captured.indexOf("deepin-terminal"), -1);
+}
+
+/*
+ * Feed raw data to Vt102Emulation and collect every OSC 52 clipboard request.
+ */
+static QStringList feedAndCaptureOsc52(Konsole::Vt102Emulation &emu, const QByteArray &data)
+{
+    QStringList requests;
+    QMetaObject::Connection conn =
+        QObject::connect(&emu, &Konsole::Emulation::osc52ClipboardRequest,
+            [&requests](char, const QString &base64Data) {
+                requests.append(base64Data);
+            });
+    for (char c : data)
+        emu.receiveChar(static_cast<wchar_t>(c));
+    QObject::disconnect(conn);
+    return requests;
+}
+
+/*
+ * OSC 52 terminated by BEL: request is emitted and following text is displayed.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestOsc52_BelTerminated)
+{
+    Konsole::Vt102Emulation emu;
+
+    EXPECT_EQ(feedAndCaptureOsc52(emu, "\033]52;c;aGVsbG8=\007abc"), QStringList("aGVsbG8="));
+    EXPECT_EQ(emu._currentScreen->getCursorX(), 3);
+}
+
+/*
+ * OSC 52 terminated by ST (ESC \), as sent by Neovim: must behave like BEL
+ * instead of swallowing all subsequent output.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestOsc52_StTerminated)
+{
+    Konsole::Vt102Emulation emu;
+
+    EXPECT_EQ(feedAndCaptureOsc52(emu, "\033]52;c;aGVsbG8=\033\\abc"), QStringList("aGVsbG8="));
+    EXPECT_EQ(emu._currentScreen->getCursorX(), 3);
+}
+
+/*
+ * ST must be recognized wherever it falls relative to the token buffer
+ * boundary, without losing or adding any payload byte.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestOsc52_StTerminatedMultiChunk)
+{
+    for (int size = 1; size <= 2 * MAX_TOKEN_LENGTH; ++size) {
+        Konsole::Vt102Emulation emu;
+        const QByteArray payload(size, 'A');
+
+        EXPECT_EQ(feedAndCaptureOsc52(emu, "\033]52;c;" + payload + "\033\\abc"),
+                  QStringList(QString::fromLatin1(payload))) << "payload size: " << size;
+        EXPECT_EQ(emu._currentScreen->getCursorX(), 3) << "payload size: " << size;
+    }
+}
+
+/*
+ * ESC not followed by '\' aborts the unterminated OSC 52: nothing is copied
+ * and the new escape sequence is processed normally.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestOsc52_AbortedByEscapeSequence)
+{
+    Konsole::Vt102Emulation emu;
+
+    EXPECT_TRUE(feedAndCaptureOsc52(emu, "\033]52;c;aGVs\033[5Cabc").isEmpty());
+    EXPECT_EQ(emu._currentScreen->getCursorX(), 8);
+
+    EXPECT_EQ(feedAndCaptureOsc52(emu, "\033]52;c;aGVsbG8=\033\\"), QStringList("aGVsbG8="));
 }
 
 #endif // UT_VT102EMULATION_TEST

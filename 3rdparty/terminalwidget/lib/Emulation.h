@@ -479,7 +479,7 @@ signals:
      * @brief OSC52 clipboard operation request
      *
      * Emitted when a terminal program sends OSC52 escape sequence.
-     * Format: ESC ] 52 ; target ; base64-data BEL
+     * Format: ESC ] 52 ; target ; base64-data (BEL | ST)
      *
      * @param target Clipboard target:
      *        - 'c' = CLIPBOARD (system clipboard, Ctrl+C/V)
