@@ -48,6 +48,42 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -pie")
 #安全编译参数
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fstack-protector-strong -D_FORTIFY_SOURCE=2 -z noexecstack -pie -fPIC -z lazy -Wl,-z,relro -Wl,-z,now")
 
+# Version parsing: prefer VERSION from packaging (-DVERSION=...), fallback to debian/changelog.
+# Three-layer validation: file existence + regex match + numeric validation.
+if(NOT DEFINED VERSION OR VERSION STREQUAL "")
+    set(_changelog_path "${CMAKE_CURRENT_SOURCE_DIR}/debian/changelog")
+    if(EXISTS "${_changelog_path}")
+        file(STRINGS "${_changelog_path}" _changelog_first_line LIMIT_COUNT 1)
+        string(REGEX MATCH "\\(([0-9]+)\\.([0-9]+)\\.([0-9]+)" _changelog_ver "${_changelog_first_line}")
+        if(_changelog_ver)
+            set(VERSION "${CMAKE_MATCH_1}.${CMAKE_MATCH_2}.${CMAKE_MATCH_3}")
+        endif()
+    endif()
+    if(NOT DEFINED VERSION OR VERSION STREQUAL "")
+        set(VERSION "0.0.0")
+        message(WARNING "Failed to determine version from debian/changelog, using 0.0.0")
+    endif()
+endif()
+string(REGEX MATCH "([0-9]+)\\.([0-9]+)\\.([0-9]+)" _ver_parts "${VERSION}")
+if(_ver_parts)
+    set(DEEPIN_TERMINAL_VERSION_MAJOR "${CMAKE_MATCH_1}")
+    set(DEEPIN_TERMINAL_VERSION_MINOR "${CMAKE_MATCH_2}")
+    set(DEEPIN_TERMINAL_VERSION_PATCH "${CMAKE_MATCH_3}")
+else()
+    message(WARNING "VERSION '${VERSION}' is not a valid numeric version, using 0.0.0")
+    set(DEEPIN_TERMINAL_VERSION_MAJOR "0")
+    set(DEEPIN_TERMINAL_VERSION_MINOR "0")
+    set(DEEPIN_TERMINAL_VERSION_PATCH "0")
+    set(VERSION "0.0.0")
+endif()
+set(DEEPIN_TERMINAL_VERSION "${VERSION}")
+add_definitions(
+    -DDEEPIN_TERMINAL_VERSION_MAJOR=${DEEPIN_TERMINAL_VERSION_MAJOR}
+    -DDEEPIN_TERMINAL_VERSION_MINOR=${DEEPIN_TERMINAL_VERSION_MINOR}
+    -DDEEPIN_TERMINAL_VERSION_PATCH=${DEEPIN_TERMINAL_VERSION_PATCH}
+    -DDEEPIN_TERMINAL_VERSION_STRING=\"${DEEPIN_TERMINAL_VERSION}\"
+)
+
 configure_file(src/environments.h.in environments.h @ONLY)
 
 #代码覆盖率开关

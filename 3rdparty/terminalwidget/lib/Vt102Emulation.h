@@ -160,6 +160,7 @@ private:
 
   void reportTerminalType();
   void reportSecondaryAttributes();
+  void reportXTVersion();
   void reportStatus();
   void reportAnswerBack();
   void reportCursorPosition();

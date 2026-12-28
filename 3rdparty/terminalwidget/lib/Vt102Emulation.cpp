@@ -935,6 +935,7 @@ void Vt102Emulation::processToken(int token, wchar_t p, int q)
     case TY_VT52('>'      ) :        resetMode      (MODE_AppKeyPad); break; //VT52
 
     case TY_CSI_PG('c'      ) :  reportSecondaryAttributes(          ); break; //VT100
+    case TY_CSI_PG('q'      ) :  reportXTVersion       (          ); break; //XTVERSION
 
     default:
         reportDecodingError();
@@ -977,19 +978,43 @@ void Vt102Emulation::reportTerminalType()
   // VT101:  ^[[?1;0c
   // VT102:  ^[[?6v
   if (getMode(MODE_Ansi))
-    sendString("\033[?1;2c"); // I'm a VT100
+    sendString("\033[?62;1;22c"); // VT220: 62=VT220 level, 1=132-column, 22=ANSI color
   else
     sendString("\033/Z"); // I'm a VT52
 }
 
 void Vt102Emulation::reportSecondaryAttributes()
 {
-  // Seconday device attribute response (Request was: ^[[>0c or ^[[>c)
-  if (getMode(MODE_Ansi))
-    sendString("\033[>0;115;0c"); // Why 115?  ;)
-  else
+  // Secondary device attribute response (Request was: ^[[>0c or ^[[>c)
+  // Pp=1 (VT220), Pv=MAJOR*1000+MINOR*100+PATCH, Pc=0 (no additional ROM)
+  if (getMode(MODE_Ansi)) {
+    const int sz = 40;
+    char tmp[sz];
+    const int pv = DEEPIN_TERMINAL_VERSION_MAJOR * 1000
+                 + DEEPIN_TERMINAL_VERSION_MINOR * 100
+                 + DEEPIN_TERMINAL_VERSION_PATCH;
+    const int r = snprintf(tmp, sz, "\033[>1;%d;0c", pv);
+    if (sz <= r) {
+      qWarning("Vt102Emulation::reportSecondaryAttributes: Buffer too small\n");
+    }
+    sendString(tmp);
+  } else
     sendString("\033/Z");         // FIXME I don't think VT52 knows about it but kept for
                                   // konsoles backward compatibility.
+}
+
+void Vt102Emulation::reportXTVersion()
+{
+  // XTVERSION response (Request was: CSI > q or CSI > 0 q)
+  // DCS frame: ESC P > | deepin-terminal <version> ESC backslash
+  const int sz = 80;
+  char tmp[sz];
+  const int r = snprintf(tmp, sz, "\033P>|deepin-terminal %s\033\\",
+                         DEEPIN_TERMINAL_VERSION_STRING);
+  if (sz <= r) {
+    qWarning("Vt102Emulation::reportXTVersion: Buffer too small\n");
+  }
+  sendString(tmp);
 }
 
 void Vt102Emulation::reportTerminalParms(int p)
