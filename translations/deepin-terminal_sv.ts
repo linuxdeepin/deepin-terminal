@@ -363,7 +363,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="47"/>
         <source>Scroll</source>
-        <translation>Skrolla</translation>
+        <translation>Rulla</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="49"/>
@@ -383,7 +383,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="55"/>
         <source>Shortcuts</source>
-        <translation>Kortkommandon</translation>
+        <translation>Snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1594"/>
@@ -414,7 +414,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
         <location filename="../src/settings/settings_translation.cpp" line="65"/>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
@@ -869,7 +869,7 @@
         <location filename="../src/views/listview.cpp" line="894"/>
         <source>Delete</source>
         <comment>button</comment>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/views/listview.cpp" line="500"/>
@@ -1112,14 +1112,14 @@
         <location filename="../src/settings/shortcutmanager.cpp" line="268"/>
         <location filename="../src/settings/shortcutmanager.cpp" line="277"/>
         <source>The shortcut %1 is invalid, </source>
-        <translation>Kortkommandot %1 är ogiltigt, </translation>
+        <translation>Snabbtangenten %1 är ogiltig, </translation>
     </message>
     <message>
         <location filename="../src/settings/shortcutmanager.cpp" line="284"/>
         <location filename="../src/settings/shortcutmanager.cpp" line="291"/>
         <location filename="../src/settings/shortcutmanager.cpp" line="297"/>
         <source>The shortcut %1 was already in use, </source>
-        <translation>Kortkommandot %1 används redan, </translation>
+        <translation>Snabbtangenten %1 används redan, </translation>
     </message>
 </context>
 <context>
