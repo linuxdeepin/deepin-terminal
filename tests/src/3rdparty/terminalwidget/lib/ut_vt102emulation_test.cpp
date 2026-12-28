@@ -171,6 +171,91 @@ TEST_F(UT_Vt102Emulation_Test, TestReportXTVersion_ProductName)
 }
 
 /*
+ * Unsupported control strings must not be displayed. The cursor position report
+ * (CSI 6 n) tells how many characters were written to the screen.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestControlString_ContentNotDisplayed)
+{
+    const QList<QByteArray> strings = {
+        "\033P+q4D73\033\\",         // DCS: XTGETTCAP, sent by Neovim on startup
+        "\033P$qm\033\\",            // DCS: DECRQSS
+        "\033Xtext\033\\",           // SOS
+        "\033^text\033\\",           // PM
+        "\033_Ga=q;AAAA\r\n\033\\",  // APC, control characters are skipped too
+        "\033P" + QByteArray(1000, 'x') + "\033\\",
+    };
+
+    for (const QByteArray &string : strings) {
+        Konsole::Vt102Emulation emu;
+        const QByteArray input = string + "abc\033[6n";
+
+        FEED_AND_CAPTURE(emu, input.constData())
+
+        EXPECT_EQ(captured, QByteArray("\033[1;4R")) << string.constData();
+    }
+}
+
+/*
+ * An unterminated control string is aborted by the next escape sequence,
+ * which is processed normally.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestControlString_AbortedByEscapeSequence)
+{
+    Konsole::Vt102Emulation emu;
+
+    FEED_AND_CAPTURE(emu, "\033P+q4D73\033[5Cabc\033[6n")
+
+    EXPECT_EQ(captured, QByteArray("\033[1;9R"));
+}
+
+/*
+ * The 8-bit form of ST ends a control string, the following text is displayed.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestControlString_EndedByC1StringTerminator)
+{
+    Konsole::Vt102Emulation emu;
+
+    for (const char *p = "\033P+q4D73"; *p != '\0'; ++p)
+        emu.receiveChar(static_cast<wchar_t>(*p));
+    emu.receiveChar(0x9C);
+    FEED_AND_CAPTURE(emu, "abc\033[6n")
+
+    EXPECT_EQ(captured, QByteArray("\033[1;4R"));
+}
+
+/*
+ * The 8-bit form of CSI aborts a control string and is processed normally.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestControlString_AbortedByC1Csi)
+{
+    Konsole::Vt102Emulation emu;
+
+    for (const char *p = "\033P+q4D73"; *p != '\0'; ++p)
+        emu.receiveChar(static_cast<wchar_t>(*p));
+    emu.receiveChar(0x9B);
+    FEED_AND_CAPTURE(emu, "5Cabc\033[6n")
+
+    EXPECT_EQ(captured, QByteArray("\033[1;9R"));
+}
+
+/*
+ * A full reset also leaves the control string state.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestControlString_Reset)
+{
+    Konsole::Vt102Emulation emu;
+
+    FEED_AND_CAPTURE(emu, "\033P+q4D73")
+    EXPECT_TRUE(captured.isEmpty());
+
+    emu.reset();
+    {
+        FEED_AND_CAPTURE(emu, "abc\033[6n")
+        EXPECT_EQ(captured, QByteArray("\033[1;4R"));
+    }
+}
+
+/*
  * CSI > q request should dispatch to reportXTVersion(), not reportDecodingError().
  */
 TEST_F(UT_Vt102Emulation_Test, TestProcessToken_CSIGreaterQ_Dispatches)

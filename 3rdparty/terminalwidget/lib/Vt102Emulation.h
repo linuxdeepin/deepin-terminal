@@ -146,6 +146,8 @@ private:
   int argc;
   void initTokenizer();
   int prevCC;
+  // true while skipping the content of a DCS, SOS, PM or APC control string
+  bool _skipControlString = false;
 
   // Set of flags for each of the ASCII characters which indicates
   // what category they fall into (printable character, control, digit etc.)
