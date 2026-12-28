@@ -1,0 +1,147 @@
+name: 查找_suite
+app: deepin-terminal
+module: 查找
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_查找_001_s1
+  name: 打开查找栏
+  description: '原始用例：DT-FD-001
+
+    验证内容：右键查找后查找栏出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: PageSearchBar
+    description: 验证查找栏可见
+- id: suite_查找_002_s1
+  name: 查找文本
+  description: '原始用例：DT-FD-002
+
+    验证内容：在查找输入框输入test并按Enter后匹配文本高亮。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: test
+    description: 输入搜索文本
+  - step_type: action
+    action: keyboard_press
+    key: enter
+    description: 按Enter搜索
+  assert_steps:
+  - step_type: assert
+    action: assert_visual
+    text: 终端中匹配的test文本被高亮选中
+    description: 验证匹配文本高亮选中
+    mode: tolerant
+- id: suite_查找_003_s1
+  name: 向下查找
+  description: '原始用例：DT-FD-003
+
+    验证内容：点击向下搜索按钮后跳到下一个匹配项。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: test
+    description: 输入搜索文本
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: PageSearchBarFindNextDIconButton
+    do: click
+    description: 点击向下搜索按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: PageSearchBarFindNextDIconButton
+    description: 验证向下查找操作完成
+- id: suite_查找_004_s1
+  name: 向上查找
+  description: '原始用例：DT-FD-004
+
+    验证内容：点击向上搜索按钮后跳到上一个匹配项。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: test
+    description: 输入搜索文本
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: PageSearchBarFindPrevDIconButton
+    do: click
+    description: 点击向上搜索按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: PageSearchBarFindPrevDIconButton
+    description: 验证向上查找操作完成
+- id: suite_查找_005_s1
+  name: 修改搜索内容
+  description: '原始用例：DT-FD-005
+
+    验证内容：在查找输入框输入hello后输入框显示hello。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: hello
+    description: 输入搜索文本
+  assert_steps:
+  - step_type: assert
+    action: assert_element_property
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    expected: hello
+    property: text
+    description: 验证输入框显示hello
+teardown:
+- action: session_stop

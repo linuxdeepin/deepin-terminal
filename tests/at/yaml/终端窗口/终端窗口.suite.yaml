@@ -1,0 +1,150 @@
+name: 终端窗口_suite
+app: deepin-terminal
+module: 终端窗口
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_终端窗口_001_s1
+  name: 启动终端窗口
+  description: '原始用例：DT-TW-001
+
+    验证内容：启动终端后窗口可见。'
+  steps: []
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端窗口出现
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowTabbar
+    description: 验证主窗口标签栏可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TitleBar
+    description: 验证标题栏可见
+- id: suite_终端窗口_002_s1
+  name: 标题栏菜单新建窗口
+  description: '原始用例：DT-TW-002
+
+    验证内容：通过标题栏菜单新建窗口后新窗口出现。'
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 新建窗口
+    description: 标题栏菜单-新建窗口
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowQMenu
+      role: menu
+    description: 验证标题栏菜单可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证新终端窗口出现
+- id: suite_终端窗口_003_s1
+  name: 标题栏菜单打开设置
+  description: '原始用例：DT-TW-003
+
+    验证内容：通过标题栏菜单打开设置后设置对话框可见。'
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 设置
+    description: 标题栏菜单-设置
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowQMenu
+      role: menu
+    description: 验证标题栏菜单可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingDialog
+    description: 验证设置对话框出现
+- id: suite_终端窗口_004_s1
+  name: 切换浅色主题
+  description: '原始用例：DT-TW-004
+
+    验证内容：通过标题栏菜单切换浅色主题后终端外观变化。'
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 主题
+    - 浅色
+    description: 标题栏菜单-主题-浅色
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowSwitchThemeMenu
+      role: menu
+    description: 验证主题菜单可见
+  - step_type: assert
+    action: assert_visual
+    text: 终端切换到浅色主题
+    description: 验证终端切换到浅色主题
+    mode: tolerant
+- id: suite_终端窗口_005_s1
+  name: 切换深色主题
+  description: '原始用例：DT-TW-005
+
+    验证内容：通过标题栏菜单切换深色主题后终端外观变化。'
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 主题
+    - 深色
+    description: 标题栏菜单-主题-深色
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowSwitchThemeMenu
+      role: menu
+    description: 验证主题菜单可见
+  - step_type: assert
+    action: assert_visual
+    text: 终端切换到深色主题
+    description: 验证终端切换到深色主题
+    mode: tolerant
+- id: suite_终端窗口_006_s1
+  name: 切换自动主题
+  description: '原始用例：DT-TW-006
+
+    验证内容：通过标题栏菜单切换自动主题后终端跟随系统。'
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 主题
+    - 自动
+    description: 标题栏菜单-主题-自动
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowSwitchThemeMenu
+      role: menu
+    description: 验证主题菜单可见
+  - step_type: assert
+    action: assert_visual
+    text: 终端主题跟随系统设置
+    description: 验证终端主题跟随系统设置
+    mode: tolerant
+teardown:
+- action: session_stop

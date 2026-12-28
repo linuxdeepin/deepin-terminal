@@ -1,0 +1,30 @@
+# unreachable.yaml — 人工豁免清单
+# 这些元素为内部/通用控件，不可在 AT 测试中直接定位或交互
+
+app: deepin-terminal
+version: "1.0"
+updated: 2026-12-28
+
+unreachable:
+  - name: FocusFrame
+    reason: 装饰性焦点指示器，非交互控件，AT-SPI 树中不可直接定位
+  - name: IconButton
+    reason: 通用图标按钮基类，在面板内部使用，不作为独立交互目标
+  - name: TermCommandLinkButton
+    reason: 命令链接按钮，在特定 UI 上下文中使用，非直接可定位交互控件
+  - name: CommonPanel
+    reason: 通用面板基类，作为其他面板的父类，不作为独立交互目标
+  - name: RightPanel
+    reason: 右侧面板基类，作为特定面板的父类，不作为独立交互目标
+  - name: ListView
+    reason: 列表视图基类，作为特定列表的父类，不作为独立交互目标
+  - name: ItemWidget
+    reason: 通用列表项控件，在面板列表内部使用，非独立交互目标
+  - name: ItemWidgetCheckBox
+    reason: 列表项复选框，属于 ItemWidget 内部子控件，非独立交互目标
+  - name: ItemWidgetIconButton
+    reason: 列表项图标按钮，属于 ItemWidget 内部子控件，非独立交互目标
+  - name: ItemWidgetDeleteButton
+    reason: 列表项删除按钮，属于 ItemWidget 内部子控件，非独立交互目标
+  - name: ItemWidgetFuncButton
+    reason: 列表项功能按钮，属于 ItemWidget 内部子控件，非独立交互目标

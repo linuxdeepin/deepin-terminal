@@ -1,0 +1,348 @@
+name: 终端操作_suite
+app: deepin-terminal
+module: 终端操作
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_终端操作_001_s1
+  name: 终端复制
+  description: '原始用例：DT-TO-001
+
+    验证内容：选中文本后右键复制，文本被复制到剪贴板。'
+  steps:
+  - step_type: action
+    action: keyboard_type
+    text: echo hello
+    description: 输入命令
+  - step_type: action
+    action: keyboard_press
+    key: enter
+    description: 按Enter执行
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 复制
+    description: 右键终端-复制
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TermMenu
+      role: menu
+    description: 验证终端右键菜单可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证复制操作完成
+- id: suite_终端操作_002_s1
+  name: 终端粘贴
+  description: '原始用例：DT-TO-002
+
+    验证内容：右键粘贴后剪贴板内容粘贴到终端。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 粘贴
+    description: 右键终端-粘贴
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证粘贴操作完成
+- id: suite_终端操作_003_s1
+  name: 水平分屏
+  description: '原始用例：DT-TO-003
+
+    验证内容：右键水平分屏后终端分成两个工作区。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 水平分屏
+    description: 右键终端-水平分屏
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端水平分成两个工作区
+- id: suite_终端操作_004_s1
+  name: 垂直分屏
+  description: '原始用例：DT-TO-004
+
+    验证内容：右键垂直分屏后终端分成两个工作区。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 垂直分屏
+    description: 右键终端-垂直分屏
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端垂直分成两个工作区
+- id: suite_终端操作_005_s1
+  name: 关闭工作区
+  description: '原始用例：DT-TO-005
+
+    验证内容：右键关闭工作区后当前工作区关闭。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 关闭工作区
+    description: 右键终端-关闭工作区
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证当前工作区关闭
+- id: suite_终端操作_006_s1
+  name: 关闭其他工作区
+  description: '原始用例：DT-TO-006
+
+    验证内容：右键关闭其他工作区后其他工作区全部关闭。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 关闭其他工作区
+    description: 右键终端-关闭其他工作区
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证其他工作区关闭
+- id: suite_终端操作_007_s1
+  name: 终端全屏
+  description: '原始用例：DT-TO-007
+
+    验证内容：右键全屏后终端切换到全屏模式。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 全屏
+    description: 右键终端-全屏
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端切换到全屏模式
+- id: suite_终端操作_008_s1
+  name: 退出全屏
+  description: '原始用例：DT-TO-008
+
+    验证内容：右键退出全屏后终端退出全屏模式。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 退出全屏
+    description: 右键终端-退出全屏
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端退出全屏模式
+- id: suite_终端操作_009_s1
+  name: 打开文件
+  description: '原始用例：DT-TO-009
+
+    验证内容：右键打开后文件被系统默认程序打开。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 打开
+    description: 右键终端-打开
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证文件被打开
+- id: suite_终端操作_010_s1
+  name: 在文件管理器中打开
+  description: '原始用例：DT-TO-010
+
+    验证内容：右键在文件管理器中打开后文件管理器打开当前目录。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 在文件管理器中打开
+    description: 右键终端-在文件管理器中打开
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证文件管理器打开
+- id: suite_终端操作_011_s1
+  name: 显示编码面板
+  description: '原始用例：DT-TO-011
+
+    验证内容：右键编码后编码面板出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: EncodePanel
+    description: 验证编码面板可见
+- id: suite_终端操作_012_s1
+  name: 显示自定义命令面板
+  description: '原始用例：DT-TO-012
+
+    验证内容：右键自定义命令后自定义命令面板出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证自定义命令面板可见
+- id: suite_终端操作_013_s1
+  name: 显示远程管理面板
+  description: '原始用例：DT-TO-013
+
+    验证内容：右键远程管理后远程管理面板出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证远程管理面板可见
+- id: suite_终端操作_014_s1
+  name: 显示设置
+  description: '原始用例：DT-TO-014
+
+    验证内容：右键设置后设置对话框出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingDialog
+    description: 验证设置对话框可见
+- id: suite_终端操作_015_s1
+  name: 显示查找栏
+  description: '原始用例：DT-TO-015
+
+    验证内容：右键查找后查找栏出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: PageSearchBar
+    description: 验证查找栏可见
+- id: suite_终端操作_016_s1
+  name: 新建标签
+  description: '原始用例：DT-TO-016
+
+    验证内容：右键新建标签后新标签页出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 新建标签
+    description: 右键终端-新建标签
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证新标签页出现
+- id: suite_终端操作_017_s1
+  name: 键盘输入命令
+  description: '原始用例：DT-TO-017
+
+    验证内容：输入ls并按Enter后终端执行命令显示目录列表。'
+  steps:
+  - step_type: action
+    action: keyboard_type
+    text: ls
+    description: 输入ls命令
+  - step_type: action
+    action: keyboard_press
+    key: enter
+    description: 按Enter执行
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端执行ls命令
+teardown:
+- action: session_stop

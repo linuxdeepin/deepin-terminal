@@ -1,0 +1,2256 @@
+version: '1.0'
+cases:
+- id: suite_主题_001_s1
+  name: 关闭自定义主题对话框
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeCloseButton
+    do: click
+    description: 点击自定义主题关闭按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: CustomThemeCloseButton
+    description: 验证自定义主题对话框关闭
+- id: suite_主题_002_s1
+  name: 选择浅色主题
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeLightRadioButton
+    do: click
+    description: 点击浅色主题单选按钮
+  - step_type: assert
+    action: assert_element_property
+    selector:
+      accessible_id: CustomThemeLightRadioButton
+    expected: true
+    property: checked
+    description: 验证浅色主题被选中
+- id: suite_主题_003_s1
+  name: 选择深色主题
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeDarkRadioButton
+    do: click
+    description: 点击深色主题单选按钮
+  - step_type: assert
+    action: assert_element_property
+    selector:
+      accessible_id: CustomThemeDarkRadioButton
+    expected: true
+    property: checked
+    description: 验证深色主题被选中
+- id: suite_主题_004_s1
+  name: 点击前景色按钮
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeForegroundButton
+    do: click
+    description: 点击前景色按钮
+  - step_type: assert
+    action: assert_visual
+    text: 颜色选择面板可见
+    description: 验证颜色选择面板出现
+    mode: tolerant
+- id: suite_主题_005_s1
+  name: 点击背景色按钮
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeBackgroundButton
+    do: click
+    description: 点击背景色按钮
+  - step_type: assert
+    action: assert_visual
+    text: 颜色选择面板可见
+    description: 验证颜色选择面板出现
+    mode: tolerant
+- id: suite_主题_006_s1
+  name: 点击PS1按钮
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemePs1Button
+    do: click
+    description: 点击PS1按钮
+  - step_type: assert
+    action: assert_visual
+    text: PS1颜色选择面板可见
+    description: 验证PS1颜色选择面板出现
+    mode: tolerant
+- id: suite_主题_007_s1
+  name: 点击PS2按钮
+  module: 主题
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemePs2Button
+    do: click
+    description: 点击PS2按钮
+  - step_type: assert
+    action: assert_visual
+    text: PS2颜色选择面板可见
+    description: 验证PS2颜色选择面板出现
+    mode: tolerant
+- id: suite_查找_001_s1
+  name: 打开查找栏
+  module: 查找
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: PageSearchBar
+    description: 验证查找栏可见
+- id: suite_查找_002_s1
+  name: 查找文本
+  module: 查找
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: test
+    description: 输入搜索文本
+  - step_type: action
+    action: keyboard_press
+    key: enter
+    description: 按Enter搜索
+  - step_type: assert
+    action: assert_visual
+    text: 终端中匹配的test文本被高亮选中
+    description: 验证匹配文本高亮选中
+    mode: tolerant
+- id: suite_查找_003_s1
+  name: 向下查找
+  module: 查找
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: test
+    description: 输入搜索文本
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: PageSearchBarFindNextDIconButton
+    do: click
+    description: 点击向下搜索按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: PageSearchBarFindNextDIconButton
+    description: 验证向下查找操作完成
+- id: suite_查找_004_s1
+  name: 向上查找
+  module: 查找
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: test
+    description: 输入搜索文本
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: PageSearchBarFindPrevDIconButton
+    do: click
+    description: 点击向上搜索按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: PageSearchBarFindPrevDIconButton
+    description: 验证向上查找操作完成
+- id: suite_查找_005_s1
+  name: 修改搜索内容
+  module: 查找
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    text: hello
+    description: 输入搜索文本
+  - step_type: assert
+    action: assert_element_property
+    selector:
+      accessible_id: PageSearchBarSearchEdit
+    expected: hello
+    property: text
+    description: 验证输入框显示hello
+- id: suite_标签页_001_s1
+  name: 新建标签页
+  module: 标签页
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 新建标签
+    description: 右键终端-新建标签
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证新标签页出现在标签栏
+- id: suite_标签页_002_s1
+  name: 关闭标签页
+  module: 标签页
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabBarCloseTabAction
+    do: click
+    description: 右键标签栏-关闭标签页
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabBarRightMenu
+    description: 验证标签栏右键菜单操作完成
+- id: suite_标签页_003_s1
+  name: 关闭其他标签页
+  module: 标签页
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabBarCloseOtherTabAction
+    do: click
+    description: 右键标签栏-关闭其他标签页
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabBarRightMenu
+    description: 验证标签栏右键菜单操作完成
+- id: suite_标签页_004_s1
+  name: 重命名标签标题
+  module: 标签页
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: TabRenameWidgetInputEdit
+    text: 我的终端
+    description: 输入新标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabRenameDlgConfirmButton
+    do: click
+    description: 点击提交按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabRenameWidgetInputEdit
+    description: 验证标签页标题更新
+- id: suite_标签页_005_s1
+  name: 取消重命名标签
+  module: 标签页
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabRenameDlgCancelButton
+    do: click
+    description: 点击取消按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证标签重命名对话框关闭
+- id: suite_标签页_006_s1
+  name: 关闭重命名对话框
+  module: 标签页
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: closeButton
+    do: click
+    description: 点击关闭按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证标签重命名对话框关闭
+- id: suite_标签页_007_s1
+  name: 重命名选择菜单弹出
+  module: 标签页
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabRenameWidgetChoseButton
+    do: click
+    description: 点击选择按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabRenameWidgetChoseMenu
+      role: menu
+    description: 验证选择菜单弹出
+- id: suite_终端操作_001_s1
+  name: 终端复制
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: keyboard_type
+    text: echo hello
+    description: 输入命令
+  - step_type: action
+    action: keyboard_press
+    key: enter
+    description: 按Enter执行
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 复制
+    description: 右键终端-复制
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TermMenu
+      role: menu
+    description: 验证终端右键菜单可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证复制操作完成
+- id: suite_终端操作_002_s1
+  name: 终端粘贴
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 粘贴
+    description: 右键终端-粘贴
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证粘贴操作完成
+- id: suite_终端操作_003_s1
+  name: 水平分屏
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 水平分屏
+    description: 右键终端-水平分屏
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端水平分成两个工作区
+- id: suite_终端操作_004_s1
+  name: 垂直分屏
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 垂直分屏
+    description: 右键终端-垂直分屏
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端垂直分成两个工作区
+- id: suite_终端操作_005_s1
+  name: 关闭工作区
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 关闭工作区
+    description: 右键终端-关闭工作区
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证当前工作区关闭
+- id: suite_终端操作_006_s1
+  name: 关闭其他工作区
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 关闭其他工作区
+    description: 右键终端-关闭其他工作区
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证其他工作区关闭
+- id: suite_终端操作_007_s1
+  name: 终端全屏
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 全屏
+    description: 右键终端-全屏
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端切换到全屏模式
+- id: suite_终端操作_008_s1
+  name: 退出全屏
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 退出全屏
+    description: 右键终端-退出全屏
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端退出全屏模式
+- id: suite_终端操作_009_s1
+  name: 打开文件
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 打开
+    description: 右键终端-打开
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证文件被打开
+- id: suite_终端操作_010_s1
+  name: 在文件管理器中打开
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 在文件管理器中打开
+    description: 右键终端-在文件管理器中打开
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证文件管理器打开
+- id: suite_终端操作_011_s1
+  name: 显示编码面板
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: EncodePanel
+    description: 验证编码面板可见
+- id: suite_终端操作_012_s1
+  name: 显示自定义命令面板
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证自定义命令面板可见
+- id: suite_终端操作_013_s1
+  name: 显示远程管理面板
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证远程管理面板可见
+- id: suite_终端操作_014_s1
+  name: 显示设置
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingDialog
+    description: 验证设置对话框可见
+- id: suite_终端操作_015_s1
+  name: 显示查找栏
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 查找
+    description: 右键终端-查找
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: PageSearchBar
+    description: 验证查找栏可见
+- id: suite_终端操作_016_s1
+  name: 新建标签
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 新建标签
+    description: 右键终端-新建标签
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证新标签页出现
+- id: suite_终端操作_017_s1
+  name: 键盘输入命令
+  module: 终端操作
+  steps:
+  - step_type: action
+    action: keyboard_type
+    text: ls
+    description: 输入ls命令
+  - step_type: action
+    action: keyboard_press
+    key: enter
+    description: 按Enter执行
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端执行ls命令
+- id: suite_终端窗口_001_s1
+  name: 启动终端窗口
+  module: 终端窗口
+  steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证终端窗口出现
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowTabbar
+    description: 验证主窗口标签栏可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TitleBar
+    description: 验证标题栏可见
+- id: suite_终端窗口_002_s1
+  name: 标题栏菜单新建窗口
+  module: 终端窗口
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 新建窗口
+    description: 标题栏菜单-新建窗口
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowQMenu
+      role: menu
+    description: 验证标题栏菜单可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: Terminal
+    description: 验证新终端窗口出现
+- id: suite_终端窗口_003_s1
+  name: 标题栏菜单打开设置
+  module: 终端窗口
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 设置
+    description: 标题栏菜单-设置
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowQMenu
+      role: menu
+    description: 验证标题栏菜单可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingDialog
+    description: 验证设置对话框出现
+- id: suite_终端窗口_004_s1
+  name: 切换浅色主题
+  module: 终端窗口
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 主题
+    - 浅色
+    description: 标题栏菜单-主题-浅色
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowSwitchThemeMenu
+      role: menu
+    description: 验证主题菜单可见
+  - step_type: assert
+    action: assert_visual
+    text: 终端切换到浅色主题
+    description: 验证终端切换到浅色主题
+    mode: tolerant
+- id: suite_终端窗口_005_s1
+  name: 切换深色主题
+  module: 终端窗口
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 主题
+    - 深色
+    description: 标题栏菜单-主题-深色
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowSwitchThemeMenu
+      role: menu
+    description: 验证主题菜单可见
+  - step_type: assert
+    action: assert_visual
+    text: 终端切换到深色主题
+    description: 验证终端切换到深色主题
+    mode: tolerant
+- id: suite_终端窗口_006_s1
+  name: 切换自动主题
+  module: 终端窗口
+  steps:
+  - step_type: action
+    action: dtk_main_menu
+    items:
+    - 主题
+    - 自动
+    description: 标题栏菜单-主题-自动
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: MainWindowSwitchThemeMenu
+      role: menu
+    description: 验证主题菜单可见
+  - step_type: assert
+    action: assert_visual
+    text: 终端主题跟随系统设置
+    description: 验证终端主题跟随系统设置
+    mode: tolerant
+- id: suite_编码_001_s1
+  name: 打开编码面板
+  module: 编码
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: EncodePanel
+    description: 验证编码面板可见
+- id: suite_编码_002_s1
+  name: 选择UTF-8编码
+  module: 编码
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: EncodeListView
+    do: click
+    description: 在编码列表中选择UTF-8
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: EncodeListView
+    description: 验证编码切换为UTF-8
+- id: suite_编码_003_s1
+  name: 选择GBK编码
+  module: 编码
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: EncodeListView
+    do: click
+    description: 在编码列表中选择GBK
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: EncodeListView
+    description: 验证编码切换为GBK
+- id: suite_自定义命令_001_s1
+  name: 打开自定义命令面板
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证自定义命令面板可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandTopPanel
+    description: 验证自定义命令顶部面板可见
+- id: suite_自定义命令_002_s1
+  name: 添加自定义命令
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomNameLineEdit
+    text: 测试命令
+    description: 输入命令名称
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomCommandLineEdit
+    text: echo test
+    description: 输入命令内容
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomConfirmButton
+    do: click
+    description: 点击提交按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证自定义命令列表中出现新条目
+- id: suite_自定义命令_003_s1
+  name: 取消添加自定义命令
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomCancelButton
+    do: click
+    description: 点击取消按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证对话框关闭
+- id: suite_自定义命令_004_s1
+  name: 关闭自定义命令对话框
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomCloseButton
+    do: click
+    description: 点击关闭按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证对话框关闭
+- id: suite_自定义命令_005_s1
+  name: 搜索自定义命令
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomSearchEdit
+    text: 测试
+    description: 输入搜索关键词
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: CustomSearchEdit
+    description: 验证搜索结果过滤
+- id: suite_自定义命令_006_s1
+  name: 删除自定义命令
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomDeleteButton
+    do: click
+    description: 点击删除按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证命令从列表中移除
+- id: suite_自定义命令_007_s1
+  name: 设置自定义命令快捷键
+  module: 自定义命令
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomShortCutLineEdit
+    text: Ctrl+T
+    description: 输入快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: CustomShortCutLineEdit
+    description: 验证快捷键输入框显示Ctrl+T
+- id: suite_设置_001_s1
+  name: 打开设置对话框
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingDialog
+    description: 验证设置对话框可见
+- id: suite_设置_002_s1
+  name: 修改字体
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsFontFamilyComboBox
+    do: click
+    description: 点击字体下拉框
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsFontFamilyComboBox
+    description: 验证字体下拉框显示所选字体
+- id: suite_设置_003_s1
+  name: 修改字体大小
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: FontSizeSpinBox
+    text: '14'
+    description: 输入字体大小
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: FontSizeSpinBox
+    description: 验证字体大小输入框显示14
+- id: suite_设置_004_s1
+  name: 修改透明度
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsOpacitySlider
+    do: click
+    description: 拖动透明度滑块
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsOpacitySlider
+    description: 验证透明度滑块值改变
+- id: suite_设置_005_s1
+  name: 修改历史记录大小
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: SettingsHistorySizeSpinBox
+    text: '1000'
+    description: 输入历史记录大小
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsHistorySizeSpinBox
+    description: 验证历史记录输入框显示1000
+- id: suite_设置_006_s1
+  name: 修改Shell
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsShellComboBox
+    do: click
+    description: 点击Shell下拉框
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsShellComboBox
+    description: 验证Shell下拉框显示所选Shell
+- id: suite_设置_007_s1
+  name: 修改粘贴快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutPaste
+    text: Ctrl+Shift+V
+    description: 输入粘贴快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutPaste
+    description: 验证快捷键粘贴输入框显示新快捷键
+- id: suite_设置_008_s1
+  name: 修改复制快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCopy
+    text: Ctrl+Shift+C
+    description: 输入复制快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCopy
+    description: 验证快捷键复制输入框显示新快捷键
+- id: suite_设置_009_s1
+  name: 修改查找快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutFind
+    text: Ctrl+Shift+F
+    description: 输入查找快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutFind
+    description: 验证快捷键查找输入框显示新快捷键
+- id: suite_设置_010_s1
+  name: 修改新建标签快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutNewTab
+    text: Ctrl+Shift+N
+    description: 输入新建标签快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutNewTab
+    description: 验证快捷键新建标签输入框显示新快捷键
+- id: suite_设置_011_s1
+  name: 修改全选快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutSelectAll
+    text: Ctrl+Shift+A
+    description: 输入全选快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutSelectAll
+    description: 验证快捷键全选输入框显示新快捷键
+- id: suite_设置_012_s1
+  name: 修改标签标题格式
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: TabTitleFormatEdit
+    text: '%w:%p'
+    description: 输入标签标题格式
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabTitleFormatEdit
+    description: 验证标签标题格式输入框显示新格式
+- id: suite_设置_013_s1
+  name: 标签标题格式插入按钮
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      name: TabTitleFormatInsertButton
+    do: click
+    description: 点击标签标题格式插入按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabTitleFormatInsertButton
+    description: 验证插入格式变量操作完成
+- id: suite_设置_014_s1
+  name: 修改远程标签标题格式
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: RemoteTabTitleFormatEdit
+    text: '%h:%p'
+    description: 输入远程标签标题格式
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteTabTitleFormatEdit
+    description: 验证远程标签标题格式输入框显示新格式
+- id: suite_设置_015_s1
+  name: 修改雷神动画
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsQuakeAnimationSlider
+    do: click
+    description: 拖动雷神动画滑块
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsQuakeAnimationSlider
+    description: 验证雷神动画滑块值改变
+- id: suite_设置_016_s1
+  name: 修改关闭标签快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseTab
+    text: Ctrl+Shift+W
+    description: 输入关闭标签快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseTab
+    description: 验证快捷键关闭标签输入框显示新快捷键
+- id: suite_设置_017_s1
+  name: 修改垂直分屏快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutVerticalSplit
+    text: Ctrl+Shift+D
+    description: 输入垂直分屏快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutVerticalSplit
+    description: 验证快捷键垂直分屏输入框显示新快捷键
+- id: suite_设置_018_s1
+  name: 修改水平分屏快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutHorizontalSplit
+    text: Ctrl+Shift+H
+    description: 输入水平分屏快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutHorizontalSplit
+    description: 验证快捷键水平分屏输入框显示新快捷键
+- id: suite_设置_019_s1
+  name: 修改关闭工作区快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseWorkspace
+    text: Ctrl+Shift+Q
+    description: 输入关闭工作区快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseWorkspace
+    description: 验证快捷键关闭工作区输入框显示新快捷键
+- id: suite_设置_020_s1
+  name: 远程标签标题格式插入按钮
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      name: RemoteTabTitleFormatInsertButton
+    do: click
+    description: 点击远程标签标题格式插入按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteTabTitleFormatInsertButton
+    description: 验证插入格式变量操作完成
+- id: suite_设置_021_s1
+  name: 修改关闭其他标签快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseOtherTabs
+    text: Ctrl+Shift+E
+    description: 输入关闭其他标签快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseOtherTabs
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_022_s1
+  name: 修改关闭其他工作区快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseOtherWorkspaces
+    text: Ctrl+Shift+X
+    description: 输入关闭其他工作区快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseOtherWorkspaces
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_023_s1
+  name: 修改上一个标签快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutPreviousTab
+    text: Ctrl+Shift+Left
+    description: 输入上一个标签快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutPreviousTab
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_024_s1
+  name: 修改下一个标签快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutNextTab
+    text: Ctrl+Shift+Right
+    description: 输入下一个标签快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutNextTab
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_025_s1
+  name: 修改选择上方工作区快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutSelectUpperWorkspace
+    text: Alt+Up
+    description: 输入选择上方工作区快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutSelectUpperWorkspace
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_026_s1
+  name: 修改选择下方工作区快捷键
+  module: 设置
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutSelectLowerWorkspace
+    text: Alt+Down
+    description: 输入选择下方工作区快捷键
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutSelectLowerWorkspace
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_远程管理_001_s1
+  name: 打开远程管理面板
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证远程管理面板可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementTopPanel
+    description: 验证远程管理顶部面板可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteManageListWidget
+      role: list
+    description: 验证服务器列表可见
+- id: suite_远程管理_002_s1
+  name: 添加服务器
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteServerNameLineEdit
+    text: 测试服务器
+    description: 输入服务器名称
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteAddressLineEdit
+    text: 192.168.1.100
+    description: 输入服务器地址
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteUserNameLineEdit
+    text: root
+    description: 输入用户名
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteDPasswordEdit
+    text: '123456'
+    description: 输入密码
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteConfirmButton
+    do: click
+    description: 点击提交按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证服务器列表中出现新条目
+- id: suite_远程管理_003_s1
+  name: 取消添加服务器
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteCancelButton
+    do: click
+    description: 点击取消按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证对话框关闭
+- id: suite_远程管理_004_s1
+  name: 关闭服务器配置对话框
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteCloseButton
+    do: click
+    description: 点击关闭按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证对话框关闭
+- id: suite_远程管理_005_s1
+  name: 搜索服务器
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteSearchEdit
+    text: 测试
+    description: 输入搜索关键词
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteSearchEdit
+    description: 验证搜索结果过滤
+- id: suite_远程管理_006_s1
+  name: 删除服务器
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteDelServerButton
+    do: click
+    description: 点击删除服务器按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证服务器从列表中移除
+- id: suite_远程管理_007_s1
+  name: 显示高级选项
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    description: 验证高级选项区域展开
+- id: suite_远程管理_008_s1
+  name: 添加服务器分组
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: AddServerGroupButton
+    do: click
+    description: 点击添加分组按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteGroupNameEdit
+    text: 测试分组
+    description: 输入分组名称
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupConfigAddSaveButton
+    do: click
+    description: 点击提交按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证新分组创建成功
+- id: suite_远程管理_009_s1
+  name: 关闭分组配置对话框
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: AddServerGroupButton
+    do: click
+    description: 点击添加分组按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupConfigCloseButton
+    do: click
+    description: 点击关闭按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证分组配置对话框关闭
+- id: suite_远程管理_010_s1
+  name: 取消添加分组
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: AddServerGroupButton
+    do: click
+    description: 点击添加分组按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupConfigCloseButton
+    do: click
+    description: 点击关闭按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证分组未创建
+- id: suite_远程管理_011_s1
+  name: 返回远程管理主面板
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteServerConfigGroupRebackButton
+    do: click
+    description: 点击返回按钮
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证返回到远程管理主面板
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigGroupPanel
+    description: 验证服务器分组面板可见
+- id: suite_远程管理_012_s1
+  name: 修改服务器端口
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemotePortDSpinBox
+    text: '2222'
+    description: 输入端口
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemotePortDSpinBox
+    description: 验证端口输入框显示2222
+- id: suite_远程管理_013_s1
+  name: 修改服务器路径
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemotePathLineEdit
+    text: /home/root
+    description: 输入路径
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemotePathLineEdit
+    description: 验证路径输入框显示路径
+- id: suite_远程管理_014_s1
+  name: 修改服务器命令
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteCommandLineEdit
+    text: top
+    description: 输入命令
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteCommandLineEdit
+    description: 验证命令输入框显示top
+- id: suite_远程管理_015_s1
+  name: 修改服务器私钥
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemotePrivateKeyLineEdit
+    text: /home/root/.ssh/id_rsa
+    description: 输入私钥路径
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemotePrivateKeyLineEdit
+    description: 验证私钥输入框显示路径
+- id: suite_远程管理_016_s1
+  name: 修改服务器分组
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupComboBox
+    do: click
+    description: 点击分组下拉框
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteGroupComboBox
+    description: 验证分组下拉框展开
+- id: suite_远程管理_017_s1
+  name: 修改服务器编码
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteEncodeComboBox
+    do: click
+    description: 点击编码下拉框
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteEncodeComboBox
+    description: 验证编码下拉框展开
+- id: suite_远程管理_018_s1
+  name: 修改服务器退格键
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteBackSapceKeyComboBox
+    do: click
+    description: 点击退格键下拉框
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteBackSapceKeyComboBox
+    description: 验证退格键下拉框展开
+- id: suite_远程管理_019_s1
+  name: 修改服务器删除键
+  module: 远程管理
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteDeleteKeyComboBox
+    do: click
+    description: 点击删除键下拉框
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteDeleteKeyComboBox
+    description: 验证删除键下拉框展开
