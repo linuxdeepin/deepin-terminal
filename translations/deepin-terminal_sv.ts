@@ -268,7 +268,7 @@
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1752"/>
         <source>Type path to download file</source>
-        <translation>Ange sökvägen där filen ska sparas</translation>
+        <translation>Ange sökvägen där filen ska hämtas till</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="2049"/>
@@ -1070,7 +1070,7 @@
         <location filename="../src/main/service.cpp" line="412"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -1261,7 +1261,7 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="538"/>
         <source>Download file</source>
-        <translation>Ladda ner fil</translation>
+        <translation>Hämta fil</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="543"/>
