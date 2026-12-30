@@ -51,7 +51,7 @@
 #define MODE_BracketedPaste  (MODES_SCREEN+13)  // Xterm-style bracketed paste mode
 #define MODE_total           (MODES_SCREEN+14)
 
-static const size_t MAX_OSC52_BUFFER = 64 * 1024 * 1024;  // 64MB
+static const size_t MAX_OSC52_BUFFER = static_cast<size_t>(1.4 * 1024 * 1024);  // ~1.4 MiB (1 MiB decoded * 4/3 Base64 expansion + margin)
 
 namespace Konsole
 {

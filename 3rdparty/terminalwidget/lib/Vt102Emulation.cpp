@@ -292,22 +292,50 @@ void Vt102Emulation::receiveChar(wchar_t cc)
   if (cc == DEL)
     return; //VT100: ignore.
 
-  // ==========  OSC52: Direct path for subsequent chunks ==========
-  // If OSC52 is in progress and past first chunk, directly accumulate
-  if (_osc52InProgress && cc != BEL) {
+  // ==========  OSC52: Direct path with ESC stashing for ST detection ==========
+  // When OSC52 is in progress, handle data chars, BEL terminator, and
+  // ST terminator (ESC \) via the ESC stashing strategy:
+  // - ESC is never written to tokenBuffer (only stashed in prevCC)
+  // - Next char: if '\' (0x5C) → ST terminator; otherwise ESC is released as data
+  if (_osc52InProgress) {
+      // BEL terminator
+      if (cc == BEL) {
+          handleOSC52End(cc);
+          resetTokenizer();
+          return;
+      }
+      // ST terminator: prevCC == ESC && cc == 0x5C
+      if (prevCC == ESC && cc == 0x5C) {
+          handleOSC52End(cc);
+          resetTokenizer();
+          return;
+      }
+      // ESC: stash it, don't write to buffer
+      if (cc == ESC) {
+          prevCC = ESC;
+          return;
+      }
+      // Previous char was ESC but current is not backslash:
+      // The OSC52 sequence is incomplete/abandoned. Reset state and re-inject
+      // ESC + current char through the normal tokenizer so the new escape
+      // sequence is processed correctly (AC-T-01-13, AC-T-01-14).
+      if (prevCC == ESC) {
+          qWarning() << "OSC52: Incomplete sequence (ESC not followed by backslash), resetting";
+          _osc52DataBuffer.clear();
+          _osc52InProgress = false;
+          _osc52IsFirstChunk = false;
+          resetTokenizer();
+          // Re-inject ESC and current char through the normal tokenizer
+          // (_osc52InProgress is false, so no recursion into direct path)
+          receiveChar(ESC);
+          receiveChar(cc);
+          return;
+      }
+      // Normal data char: accumulate and update prevCC
+      prevCC = cc;
       addToCurrentToken(cc);
-      // Chunk boundary check is handled inside addToCurrentToken()
       return;
   }
-  // ========== OSC52: Check for BEL end ==========
-  // CRITICAL: Remove Xpe check - BEL alone should end OSC52 sequence
-  if (cc == BEL && _osc52InProgress) {
-      handleOSC52End(cc);
-      resetTokenizer();
-      return;
-  }
-  // =======================================================
-
   if (ces(CTL))
   {
     // ignore control characters in the text part of Xpe (aka OSC) "ESC]"
@@ -1067,6 +1095,13 @@ QString Vt102Emulation::extractOSC52Data() const
 
 void Vt102Emulation::startOSC52()
 {
+    // If a previous OSC52 sequence was in progress without proper termination,
+    // reset its state before starting a new one (AC-T-01-13/AC-T-01-06)
+    if (_osc52InProgress) {
+        qWarning() << "OSC52: Previous sequence incomplete, resetting before new start";
+        _osc52DataBuffer.clear();
+        _osc52IsFirstChunk = false;
+    }
     _osc52InProgress = true;
     _osc52Target = extractOSC52Target();
     _osc52DataBuffer.clear();
@@ -1077,8 +1112,7 @@ void Vt102Emulation::startOSC52()
 
 void Vt102Emulation::handleOSC52End(wchar_t cc)
 {
-    // cc should be BEL (7)
-    Q_ASSERT(cc == BEL);
+    // Accept both BEL (0x07) and ST terminator backslash (0x5C)
     Q_UNUSED(cc);
 
     // Extract base64 data from current tokenBuffer

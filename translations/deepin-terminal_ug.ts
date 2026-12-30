@@ -407,7 +407,7 @@
         <translation>باشقا بەتكۈچلەرنى تاقاش</translation>
     </message>
     <message>
-        <location filename="../src/settings/settings_translation.cpp" line="20"/>
+        <location filename="../src/settings/settings_translation.cpp" line="21"/>
         <source>Copy on select</source>
         <translation>تېكىست تاللانغاندا چاپلاش تاختىسىغا ئاپتوماتىك كۆچۈرۈلىدۇ</translation>
     </message>
@@ -512,6 +512,11 @@
         <location filename="../src/settings/settings_translation.cpp" line="50"/>
         <source>Cursor</source>
         <translation>نۇر بەلگە</translation>
+    </message>
+    <message>
+        <location filename="../src/settings/settings_translation.cpp" line="52"/>
+        <source>Clipboard</source>
+        <translation>چاپلاش تاختىسى</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="52"/>

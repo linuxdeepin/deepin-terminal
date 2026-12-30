@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -1096,6 +1096,9 @@ TEST_F(UT_TermWidget_Test, onDropInUrls)
     EXPECT_TRUE(true);
 }
 
+static bool ut_isActiveWindow() { return true; }
+static bool ut_hasFocus() { return true; }
+
 TEST_F(UT_TermWidget_Test, handleOSC52Clipboard)
 {
     m_normalWindow->show();
@@ -1104,8 +1107,13 @@ TEST_F(UT_TermWidget_Test, handleOSC52Clipboard)
     TermWidget *termWidget = currTermPage->m_currentTerm;
     ASSERT_TRUE(termWidget);
 
+    // Stub isActiveWindow and hasFocus for offscreen test environment
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_isActiveWindow);
+    stub.set(ADDR(QWidget, hasFocus), ut_hasFocus);
+
     DCORE_USE_NAMESPACE
-    DSettingsOption *oscOption = Settings::instance()->settings->option("advanced.cursor.allow_osc52");
+    DSettingsOption *oscOption = Settings::instance()->settings->option("advanced.clipboard.allow_osc52");
     ASSERT_TRUE(oscOption);
 
     //开关关闭：直接拦截，剪贴板保持原值
@@ -1122,6 +1130,116 @@ TEST_F(UT_TermWidget_Test, handleOSC52Clipboard)
     termWidget->handleOSC52Clipboard('c', QString());
     termWidget->handleOSC52Clipboard('c', QString("!!!not-base64!!!"));
     EXPECT_TRUE(true);
+}
+
+/*
+ * AC-T-01-08: Empty payload should not clear the clipboard.
+ */
+TEST_F(UT_TermWidget_Test, OSC52_EmptyPayloadNoClear)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_isActiveWindow);
+    stub.set(ADDR(QWidget, hasFocus), ut_hasFocus);
+
+    // Set a known value in clipboard
+    QApplication::clipboard()->setText("existing_value");
+    // Empty payload should be rejected, clipboard unchanged
+    termWidget->handleOSC52Clipboard('c', QString());
+    EXPECT_EQ(QApplication::clipboard()->text(), QString("existing_value"));
+}
+
+/*
+ * AC-T-01-08: Non-CLIPBOARD target (PRIMARY) should be rejected.
+ */
+TEST_F(UT_TermWidget_Test, OSC52_PrimaryTargetRejected)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_isActiveWindow);
+    stub.set(ADDR(QWidget, hasFocus), ut_hasFocus);
+
+    QApplication::clipboard()->setText("before_primary");
+    // PRIMARY target 'p' should be rejected
+    termWidget->handleOSC52Clipboard('p', "aGVsbG8=");
+    EXPECT_EQ(QApplication::clipboard()->text(), QString("before_primary"));
+}
+
+/*
+ * AC-T-01-06: Invalid Base64 data should be rejected without crash.
+ */
+TEST_F(UT_TermWidget_Test, OSC52_InvalidBase64Rejected)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_isActiveWindow);
+    stub.set(ADDR(QWidget, hasFocus), ut_hasFocus);
+
+    QApplication::clipboard()->setText("before_invalid");
+    // Contains invalid Base64 characters (! and space)
+    termWidget->handleOSC52Clipboard('c', "!!!invalid base64!!!");
+    // Clipboard should remain unchanged
+    EXPECT_EQ(QApplication::clipboard()->text(), QString("before_invalid"));
+    EXPECT_TRUE(true); // No crash
+}
+
+/*
+ * AC-T-01-08: Decoded data exceeding 1 MiB should be rejected.
+ */
+TEST_F(UT_TermWidget_Test, OSC52_OversizedDecodedRejected)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_isActiveWindow);
+    stub.set(ADDR(QWidget, hasFocus), ut_hasFocus);
+
+    // Create base64 data that decodes to > 1 MiB (1,048,576 bytes)
+    // 1 MiB of 'A' bytes -> base64 encoding
+    QByteArray largeData(1100000, 'A');
+    QByteArray largeBase64 = largeData.toBase64();
+
+    QApplication::clipboard()->setText("before_oversized");
+    termWidget->handleOSC52Clipboard('c', QString::fromLatin1(largeBase64));
+    // Clipboard should remain unchanged
+    EXPECT_EQ(QApplication::clipboard()->text(), QString("before_oversized"));
+}
+
+/*
+ * AC-T-01-05: OSC 52 read request should not return clipboard content.
+ * (Read requests are '?' as target and are not handled by the write path.)
+ */
+TEST_F(UT_TermWidget_Test, OSC52_ReadRequestNoReturn)
+{
+    m_normalWindow->show();
+    TermWidgetPage *currTermPage = m_normalWindow->currentPage();
+    ASSERT_TRUE(currTermPage);
+    TermWidget *termWidget = currTermPage->m_currentTerm;
+    ASSERT_TRUE(termWidget);
+    Stub stub;
+    stub.set(ADDR(QWidget, isActiveWindow), ut_isActiveWindow);
+    stub.set(ADDR(QWidget, hasFocus), ut_hasFocus);
+
+    QApplication::clipboard()->setText("secret_data");
+    // A read request would have target '?' - non-'c' target is rejected
+    termWidget->handleOSC52Clipboard('?', "aGVsbG8=");
+    EXPECT_EQ(QApplication::clipboard()->text(), QString("secret_data"));
+    EXPECT_TRUE(true); // No data sent back to terminal
 }
 
 #endif

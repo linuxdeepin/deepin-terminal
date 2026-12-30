@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -250,6 +250,12 @@ public:
      * @return
      */
     bool allowOSC52() const;
+
+    /**
+     * @brief 迁移剪贴板配置键（allow_osc52 / auto_copy_selection 从 advanced.cursor 迁移至 advanced.clipboard）
+     *        使用 config_schema_version 标志确保只迁移一次；用 QSettings::contains() 判断旧键是否显式设置
+     */
+    void migrateClipboardSettings();
 
     /**
      * @brief 历史记录行数

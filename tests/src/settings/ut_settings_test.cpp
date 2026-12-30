@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -308,7 +308,7 @@ TEST_F(UT_Settings_Test, initConnectionValueChangeLambdas)
     if (backgroundBlur)
         backgroundBlur->setValue(!backgroundBlur->value().toBool());
 
-    DSettingsOption *allowOsc52 = settings->settings->option("advanced.cursor.allow_osc52");
+    DSettingsOption *allowOsc52 = settings->settings->option("advanced.clipboard.allow_osc52");
     if (allowOsc52)
         allowOsc52->setValue(!allowOsc52->value().toBool());
 
@@ -330,6 +330,39 @@ TEST_F(UT_Settings_Test, miscGettersAndMigration)
     //旧主题模式迁移：DConfig 不可用时走默认分支，不崩溃
     EXPECT_NO_FATAL_FAILURE(settings->migrateLegacyThemeMode());
     EXPECT_TRUE(settings->legacyThemeModeMigrated());
+}
+
+/*
+ * AC-T-01-01 / AC-T-01-09: Clipboard settings migration and new default values.
+ */
+TEST_F(UT_Settings_Test, clipboardSettingsMigration)
+{
+    Settings *settings = Settings::instance();
+
+    // New config path should exist (AC-T-01-01: new path advanced.clipboard.allow_osc52)
+    DSettingsOption *oscOption = settings->settings->option("advanced.clipboard.allow_osc52");
+    ASSERT_TRUE(oscOption);
+
+    // auto_copy_selection should also be at new path
+    DSettingsOption *autoCopyOption = settings->settings->option("advanced.clipboard.auto_copy_selection");
+    ASSERT_TRUE(autoCopyOption);
+
+    // config_schema_version should exist
+    DSettingsOption *schemaVersion = settings->settings->option("advanced.clipboard.config_schema_version");
+    ASSERT_TRUE(schemaVersion);
+
+    // Migration should be idempotent - running again should not crash
+    EXPECT_NO_FATAL_FAILURE(settings->migrateClipboardSettings());
+
+    // allowOSC52() should read from new path without crash
+    EXPECT_NO_FATAL_FAILURE(settings->allowOSC52());
+    // IsPasteSelection() should read from new path without crash
+    EXPECT_NO_FATAL_FAILURE(settings->IsPasteSelection());
+
+    // Verify old path no longer has these keys in the schema
+    // (they were moved to advanced.clipboard)
+    DSettingsOption *oldOscOption = settings->settings->option("advanced.cursor.allow_osc52");
+    EXPECT_TRUE(oldOscOption == nullptr || !oldOscOption);
 }
 
 
