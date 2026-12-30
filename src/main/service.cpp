@@ -220,7 +220,7 @@ void Service::applySettingAccessibleNames()
         // 该选项在中文界面仍显示英文，故只登记英文文本。
         {"debuginfod URLs", "SettingsDebuginfodUrlsEdit"},
         {"在双击选择中包含特殊字符", "SettingsSpecialCharsEdit"},
-        {"Include special character(s) in double click selections", "SettingsSpecialCharsEdit"},
+        {"Include special characters in double click selections", "SettingsSpecialCharsEdit"},
         {"标签标题格式", "TabTitleFormatEdit"},
         {"Tab title format", "TabTitleFormatEdit"},
         {"远程标签标题格式", "RemoteTabTitleFormatEdit"},

@@ -332,7 +332,7 @@
                         },
                         {
                             "key": "include_special_characters_in_double_click_selections",
-                            "name": "Include special character(s) in double click selections",
+                            "name": "Include special characters in double click selections",
                             "type": "lineedit",
                             "default": ":@-./_~"
                         },
