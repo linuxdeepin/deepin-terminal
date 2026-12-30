@@ -233,7 +233,9 @@ void Vt102Emulation::initTokenizer()
     charClass[i] |= CTL;
   for(i = 32;i < 256; ++i)
     charClass[i] |= CHR;
-  for(s = "@ABCDGHILMPSTXZbcdfry"; *s; ++s)
+  // E (CNL) and F (CPL) are CSI Pn final bytes as well; without them in the
+  // CPN class the tokenizer never dispatches CSI E/F to processToken().
+  for(s = "@ABCDEF" "GHILMPSTXZbcdfry"; *s; ++s)
     charClass[static_cast<int>(*s)] |= CPN;
   // resize = \e[8;<row>;<col>t
   for(s = "t"; *s; ++s)
@@ -717,8 +719,8 @@ void Vt102Emulation::processToken(int token, wchar_t p, int q)
     case TY_CSI_PN('B'      ) : _currentScreen->cursorDown           (p         ); break; //VT100
     case TY_CSI_PN('C'      ) : _currentScreen->cursorRight          (p         ); break; //VT100
     case TY_CSI_PN('D'      ) : _currentScreen->cursorLeft           (p         ); break; //VT100
-    case TY_CSI_PN('E'      ) : /* Not implemented: cursor next p lines */         break; //VT100
-    case TY_CSI_PN('F'      ) : /* Not implemented: cursor preceding p lines */    break; //VT100
+    case TY_CSI_PN('E'      ) : _currentScreen->cursorDown           (p         ); _currentScreen->toStartOfLine(); break; //VT100 CNL
+    case TY_CSI_PN('F'      ) : _currentScreen->cursorUp             (p         ); _currentScreen->toStartOfLine(); break; //VT100 CPL
     case TY_CSI_PN('G'      ) : _currentScreen->setCursorX           (p         ); break; //LINUX
     case TY_CSI_PN('H'      ) : _currentScreen->setCursorYX          (p,      q); break; //VT100
     case TY_CSI_PN('I'      ) : _currentScreen->tab                  (p         ); break;

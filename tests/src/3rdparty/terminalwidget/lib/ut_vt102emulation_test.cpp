@@ -6,6 +6,8 @@
 #include "ut_vt102emulation_test.h"
 
 #include "Vt102Emulation.h"
+#include "ScreenWindow.h"
+#include "Screen.h"
 
 #include <QObject>
 #include <QString>
@@ -194,6 +196,75 @@ TEST_F(UT_Vt102Emulation_Test, TestProcessToken_CSIGreater0Q_Dispatches)
 
     EXPECT_FALSE(captured.isEmpty());
     EXPECT_NE(captured.indexOf("deepin-terminal"), -1);
+}
+
+/*
+ * Regression tests for the "brew upgrade" display-jump bug.
+ *
+ * Homebrew redraws a multi-line progress block in place and terminates each
+ * refresh with CSI 3 F (CPL, cursor-preceding-line) to return to the block
+ * top. If CPL is not implemented, every refresh is emitted one block further
+ * down and the screen fills with repeated, jumping rows.
+ *
+ * The sequence is fed through receiveChar() so the tests cover both levels of
+ * the fix: the tokenizer must classify 'E'/'F' as CSI Pn final bytes, and
+ * processToken() must perform the cursor move and column reset.
+ */
+
+/* Feed a raw byte sequence (including escape sequences) one char at a time,
+ * the same way the PTY delivers it to the emulation. */
+static void feedRaw(Konsole::Vt102Emulation &emu, const char *seq)
+{
+    for (const char *p = seq; *p != '\0'; ++p)
+        emu.receiveChar(static_cast<wchar_t>(static_cast<unsigned char>(*p)));
+}
+
+/*
+ * CPL (CSI n F) and CNL (CSI n E) must move the cursor up/down n lines and
+ * reset the column to 0. An omitted parameter defaults to 1. The function
+ * name is kept for continuity with the original CPL-only test; CNL cases are
+ * folded in as additional table entries.
+ */
+TEST_F(UT_Vt102Emulation_Test, TestCPLMovesCursorUpAndResetsColumn)
+{
+    struct CursorLineCase {
+        const char *name;
+        const char *setup;      // moves the cursor to (setupY, setupX)
+        const char *sequence;   // CSI E/F under test
+        int setupY;
+        int setupX;
+        int expectedY;
+        int expectedX;
+    };
+
+    const CursorLineCase cases[] = {
+        {"CPL with explicit parameter: CSI 3 F",
+         "\n\n\n\rhello", "\033[3F", 3, 5, 0, 0},
+        {"CPL with default parameter: CSI F",
+         "\n\rhello", "\033[F", 1, 5, 0, 0},
+        {"CNL with explicit parameter: CSI 2 E",
+         "\rxyz", "\033[2E", 0, 3, 2, 0},
+        {"CNL with default parameter: CSI E",
+         "\rxyz", "\033[E", 0, 3, 1, 0},
+    };
+
+    for (const CursorLineCase &testCase : cases) {
+        SCOPED_TRACE(testCase.name);
+
+        Konsole::Vt102Emulation emu;
+        Konsole::ScreenWindow *win = emu.createWindow();
+        Konsole::Screen *screen = win->screen();
+
+        feedRaw(emu, testCase.setup);
+        ASSERT_EQ(screen->getCursorY(), testCase.setupY);
+        ASSERT_EQ(screen->getCursorX(), testCase.setupX);
+
+        feedRaw(emu, testCase.sequence);
+        EXPECT_EQ(screen->getCursorY(), testCase.expectedY)
+            << testCase.sequence << " moved the cursor to the wrong row";
+        EXPECT_EQ(screen->getCursorX(), testCase.expectedX)
+            << testCase.sequence << " must reset the cursor to column 0";
+    }
 }
 
 #endif // UT_VT102EMULATION_TEST
