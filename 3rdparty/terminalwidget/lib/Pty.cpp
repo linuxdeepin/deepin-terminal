@@ -175,6 +175,12 @@ int Pty::start(const QString &program,
     setEnv(QLatin1String("WINDOWID"), QString::number(winid));
     setEnv(QLatin1String("COLORTERM"), QLatin1String("truecolor"));
 
+    // Force-set terminal identity so child processes (including AI CLI tools
+    // such as opencode) can reliably identify deepin-terminal.
+    // overwrite=true replaces any inherited value from the parent process.
+    setEnv(QLatin1String("TERM_PROGRAM"), QLatin1String("deepin-terminal"), true);
+    setEnv(QLatin1String("TERM_PROGRAM_VERSION"), QLatin1String(DEEPIN_TERMINAL_VERSION_STRING), true);
+
     // unless the LANGUAGE environment variable has been set explicitly
     // set it to a null string
     // this fixes the problem where KCatalog sets the LANGUAGE environment
