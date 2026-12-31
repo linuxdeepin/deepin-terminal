@@ -1,3 +1,9 @@
+deepin-terminal (5.9.51) unstable; urgency=medium
+
+  * fix(terminalwidget): allow terminal apps to handle Shift+Tab (#567)
+
+ -- majiuping <majiuping@uniontech.com>  Thu, 31 Dec 2026 17:39:22 +0800
+
 deepin-terminal (5.9.50) unstable; urgency=medium
 
   * New version 5.9.50.
