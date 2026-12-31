@@ -7,7 +7,6 @@
 
 #include "Vt102Emulation.h"
 #include "ScreenWindow.h"
-#include "Screen.h"
 
 #include <QObject>
 #include <QString>
@@ -205,14 +204,8 @@ TEST_F(UT_Vt102Emulation_Test, TestProcessToken_CSIGreater0Q_Dispatches)
  * refresh with CSI 3 F (CPL, cursor-preceding-line) to return to the block
  * top. If CPL is not implemented, every refresh is emitted one block further
  * down and the screen fills with repeated, jumping rows.
- *
- * The sequence is fed through receiveChar() so the tests cover both levels of
- * the fix: the tokenizer must classify 'E'/'F' as CSI Pn final bytes, and
- * processToken() must perform the cursor move and column reset.
  */
 
-/* Feed a raw byte sequence (including escape sequences) one char at a time,
- * the same way the PTY delivers it to the emulation. */
 static void feedRaw(Konsole::Vt102Emulation &emu, const char *seq)
 {
     for (const char *p = seq; *p != '\0'; ++p)

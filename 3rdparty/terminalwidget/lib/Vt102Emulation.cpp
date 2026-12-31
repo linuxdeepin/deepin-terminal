@@ -233,9 +233,7 @@ void Vt102Emulation::initTokenizer()
     charClass[i] |= CTL;
   for(i = 32;i < 256; ++i)
     charClass[i] |= CHR;
-  // E (CNL) and F (CPL) are CSI Pn final bytes as well; without them in the
-  // CPN class the tokenizer never dispatches CSI E/F to processToken().
-  for(s = "@ABCDEF" "GHILMPSTXZbcdfry"; *s; ++s)
+  for(s = "@ABCDEFGHILMPSTXZbcdfry"; *s; ++s)
     charClass[static_cast<int>(*s)] |= CPN;
   // resize = \e[8;<row>;<col>t
   for(s = "t"; *s; ++s)
