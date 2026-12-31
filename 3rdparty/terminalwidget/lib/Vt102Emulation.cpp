@@ -82,6 +82,7 @@ void Vt102Emulation::clearEntireScreen()
 
 void Vt102Emulation::reset()
 {
+  _skipControlString = false;
   resetTokenizer();
   resetModes();
   resetCharset(0);
@@ -285,6 +286,7 @@ void Vt102Emulation::initTokenizer()
 #define ESC 27
 #define DEL 127
 #define BEL 7
+#define ST8 0x9C // 8-bit form of ST (String Terminator)
 
 // process an incoming unicode character
 void Vt102Emulation::receiveChar(wchar_t cc)
@@ -307,6 +309,17 @@ void Vt102Emulation::receiveChar(wchar_t cc)
       return;
   }
   // =======================================================
+
+  // Skip the content of unsupported control strings. They end with ST (ESC \ or
+  // its 8-bit form), and are also aborted by CAN, SUB or any other escape sequence.
+  if (_skipControlString)
+  {
+    if (cc != ESC && cc != ESC+128 && cc != ST8 && cc != CNTL('X') && cc != CNTL('Z'))
+        return;
+    _skipControlString = false;
+    if (cc == ST8)
+        return;
+  }
 
   if (ces(CTL))
   {
@@ -366,6 +379,8 @@ void Vt102Emulation::receiveChar(wchar_t cc)
     if (lec(3,2,'<')) { return; }
     if (lec(3,2,'=')) { return; }
     if (lun(       )) { processToken( TY_CHR(), applyCharset(cc), 0);   resetTokenizer(); return; }
+    // DCS (ESC P), SOS (ESC X), PM (ESC ^) and APC (ESC _) introduce a control string
+    if (lec(2,0,ESC) && (cc == 'P' || cc == 'X' || cc == '^' || cc == '_')) { _skipControlString = true; resetTokenizer(); return; }
     if (lec(2,0,ESC)) { processToken( TY_ESC(s[1]), 0, 0);              resetTokenizer(); return; }
     if (les(3,1,SCS)) { processToken( TY_ESC_CS(s[1],s[2]), 0, 0);      resetTokenizer(); return; }
     if (lec(3,1,'#')) { processToken( TY_ESC_DE(s[2]), 0, 0);           resetTokenizer(); return; }
@@ -552,6 +567,7 @@ void Vt102Emulation::processToken(int token, wchar_t p, int q)
     case TY_ESC('M'      ) : _currentScreen->reverseIndex         (          ); break; //VT100
     case TY_ESC('Z'      ) :      reportTerminalType   (          ); break;
     case TY_ESC('c'      ) :      reset                (          ); break;
+    case TY_ESC('\\'     ) : /* ST: end of control string         */ break;
 
     case TY_ESC('n'      ) :      useCharset           (         2); break;
     case TY_ESC('o'      ) :      useCharset           (         3); break;
