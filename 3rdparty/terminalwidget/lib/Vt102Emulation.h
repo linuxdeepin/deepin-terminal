@@ -197,10 +197,14 @@ private:
   void startOSC52();
 
   /**
-   * @brief Handle OSC52 end (BEL character received)
-   * @param cc The BEL character (should be 7)
+   * @brief Drop an unterminated OSC52 sequence and reset the tokenizer
    */
-  void handleOSC52End(wchar_t cc);
+  void cancelOSC52();
+
+  /**
+   * @brief Handle OSC52 end (BEL or ST received)
+   */
+  void handleOSC52End();
 
   /**
    * @brief Handle OSC52 chunk when tokenBuffer is full
