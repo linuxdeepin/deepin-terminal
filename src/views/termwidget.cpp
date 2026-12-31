@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -33,6 +33,8 @@
 #include <QTime>
 #include <QApplication>
 #include <QClipboard>
+#include <QDateTime>
+#include <QList>
 #include <QFileInfo>
 #include <QProcess>
 
@@ -1283,7 +1285,7 @@ void TermWidget::onSettingValueChanged(const QString &keyName)
         return;
     }
     // 这里只是立即生效一次，真正生效起作用的地方在初始的connect中
-    if ("advanced.cursor.auto_copy_selection" == keyName) {
+    if ("advanced.clipboard.auto_copy_selection" == keyName) {
         qCDebug(views) << "Enter TermWidget::onSettingValueChanged: advanced.cursor.auto_copy_selection";
         if (Settings::instance()->IsPasteSelection())
             copyClipboard();
@@ -1396,32 +1398,65 @@ void TermWidget::handleOSC52Clipboard(char target, const QString &base64Data)
         return;
     }
 
-    // ========== Security Check 2: Data Size Limit ==========
-    const int MAX_CLIPBOARD_SIZE = 64 * 1024 * 1024;  // 64MB Base64编码后的内容
-
-    if (base64Data.size() > MAX_CLIPBOARD_SIZE) {
-        qWarning().nospace() << "OSC52: Rejected - data too large ("
-                             << base64Data.size()
-                             << " bytes, max=" << MAX_CLIPBOARD_SIZE << ")";
+    // ========== Security Check 2: Active Window ==========
+    // Only the active terminal pane can write to the clipboard (AC-T-01-07)
+    if (!isActiveWindow() || !hasFocus()) {
+        qWarning() << "OSC52: Rejected - terminal pane is not active/focused";
         return;
     }
 
-    // ========== Base64 Decode ==========
-    QByteArray decoded;
+    // ========== Security Check 3: CLIPBOARD-only Target ==========
+    // Only 'c' (CLIPBOARD) target is accepted; reject PRIMARY/SECONDARY/ALL (AC-T-01-08)
+    if (target != 'c') {
+        qWarning() << "OSC52: Rejected - non-CLIPBOARD target:" << target;
+        return;
+    }
 
+    // ========== Security Check 4: Empty Payload Rejection ==========
+    // Empty payload is rejected without clearing clipboard (AC-T-01-08)
     if (base64Data.isEmpty()) {
-        // Empty data: clear clipboard
-        decoded = QByteArray();
-    } else {
-        // Normal Base64 decode
-        decoded = QByteArray::fromBase64(base64Data.toLatin1());
+        qWarning() << "OSC52: Rejected - empty payload";
+        return;
+    }
 
-        // Check decode failure
-        if (decoded.isEmpty() && !base64Data.isEmpty()) {
-            qWarning() << "OSC52: Base64 decoding failed for data:"
-                       << base64Data.left(50) << "...";
-            return;
-        }
+    // ========== Security Check 5: Rate Limiting (10 requests/second) ==========
+    static QList<qint64> timestamps;
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    const int MAX_RATE = 10;
+    const int RATE_WINDOW_MS = 1000;
+
+    while (!timestamps.isEmpty() && (now - timestamps.first()) > RATE_WINDOW_MS) {
+        timestamps.removeFirst();
+    }
+    if (timestamps.size() >= MAX_RATE) {
+        qWarning() << "OSC52: Rejected - rate limit exceeded (max" << MAX_RATE << "per second)";
+        return;
+    }
+    timestamps.append(now);
+
+    // ========== Security Check 6: Strict Base64 Decode ==========
+    // Use fromBase64Encoding with AbortOnBase64DecodingErrors for strict validation
+    auto result = QByteArray::fromBase64Encoding(
+        base64Data.toLatin1(),
+        QByteArray::Base64Encoding | QByteArray::AbortOnBase64DecodingErrors);
+
+    if (result.decodingStatus != QByteArray::Base64DecodingStatus::Ok) {
+        qWarning() << "OSC52: Rejected - invalid Base64 data, status:"
+                   << static_cast<int>(result.decodingStatus);
+        return;
+    }
+
+    QByteArray decoded = result.decoded;
+
+    // ========== Security Check 7: Decoded Data Size Limit (1 MiB) ==========
+    // 1 MiB = 1,048,576 bytes (decoded/plaintext data) (AC-T-01-08)
+    const int MAX_DECODED_SIZE = 1024 * 1024;  // 1 MiB
+
+    if (decoded.size() > MAX_DECODED_SIZE) {
+        qWarning().nospace() << "OSC52: Rejected - decoded data too large ("
+                             << decoded.size()
+                             << " bytes, max=" << MAX_DECODED_SIZE << ")";
+        return;
     }
 
     // ========== UTF-8 Decode ==========
@@ -1432,42 +1467,14 @@ void TermWidget::handleOSC52Clipboard(char target, const QString &base64Data)
         return;
     }
 
-    // ========== Write to System Clipboard ==========
+    // ========== Write to CLIPBOARD Only ==========
+    // Only write to CLIPBOARD (system clipboard, Ctrl+C/V) — no PRIMARY/Selection
     QClipboard *clipboard = QApplication::clipboard();
 
     qInfo().nospace() << "OSC52: Writing " << text.size()
-                      << " bytes to clipboard (target: " << target << ")";
+                      << " bytes to CLIPBOARD (target: " << target << ")";
 
-    switch (target) {
-        case 'p':
-            // PRIMARY selection (X11 middle-click paste)
-            clipboard->setText(text, QClipboard::Selection);
-            break;
-
-        case 's':
-            // SECONDARY selection (X11, rarely used)
-            // Qt doesn't directly support SECONDARY, use Selection
-            clipboard->setText(text, QClipboard::Selection);
-            break;
-
-        case '0':
-            // All clipboards
-            clipboard->setText(text, QClipboard::Clipboard);
-            clipboard->setText(text, QClipboard::Selection);
-            break;
-
-        case 'c':
-        default:
-            // CLIPBOARD (system clipboard, Ctrl+C/V)
-            clipboard->setText(text, QClipboard::Clipboard);
-
-            // If "Copy on select" is enabled, also write to PRIMARY
-            // This allows middle-click paste for OSC52 content
-            if (Settings::instance()->IsPasteSelection()) {
-                clipboard->setText(text, QClipboard::Selection);
-            }
-            break;
-    }
+    clipboard->setText(text, QClipboard::Clipboard);
 
     qInfo() << "OSC52: Successfully copied to clipboard";
 }

@@ -407,7 +407,7 @@
         <translation>关闭其他标签页</translation>
     </message>
     <message>
-        <location filename="../src/settings/settings_translation.cpp" line="20"/>
+        <location filename="../src/settings/settings_translation.cpp" line="21"/>
         <source>Copy on select</source>
         <translation>选中文字时自动复制到剪切板</translation>
     </message>
@@ -495,6 +495,11 @@
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="52"/>
+        <source>Clipboard</source>
+        <translation>剪贴板</translation>
+    </message>
+    <message>
+        <location filename="../src/settings/settings_translation.cpp" line="52"/>
         <source>Scroll</source>
         <translation>滚动</translation>
     </message>
@@ -539,7 +544,7 @@
         <translation>提供调试信息资源的HTTP文件服务器</translation>
     </message>
     <message>
-        <location filename="../src/settings/settings_translation.cpp" line="164"/>
+        <location filename="../src/settings/settings_translation.cpp" line="165"/>
         <source>Allow OSC52 clipboard access</source>
         <translation>允许OSC52剪贴板访问</translation>
     </message>

@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -17,8 +17,8 @@
 void GenerateSettingTranslate()
 {
     qDebug() << "GenerateSettingTranslate start";
-    auto advanced_cursor_auto_copy_selectionText = QObject::tr("Copy on select");
-    Q_UNUSED(advanced_cursor_auto_copy_selectionText);
+    auto advanced_clipboard_auto_copy_selectionText = QObject::tr("Copy on select");
+    Q_UNUSED(advanced_clipboard_auto_copy_selectionText);
     auto advanced_cursor_cursor_blinkText = QObject::tr("Cursor blink");
     Q_UNUSED(advanced_cursor_cursor_blinkText);
     auto advanced_cursor_cursor_shapeName = QObject::tr("Cursor style");
@@ -49,6 +49,8 @@ void GenerateSettingTranslate()
     Q_UNUSED(group_advancedName);
     auto group_advanced_cursorName = QObject::tr("Cursor");
     Q_UNUSED(group_advanced_cursorName);
+    auto group_advanced_clipboardName = QObject::tr("Clipboard");
+    Q_UNUSED(group_advanced_clipboardName);
     auto group_advanced_scrollName = QObject::tr("Scroll");
     Q_UNUSED(group_advanced_scrollName);
     auto group_advanced_windowName = QObject::tr("Window");
@@ -161,6 +163,6 @@ void GenerateSettingTranslate()
     Q_UNUSED(enable_debuginfod);
 
     // OSC52 clipboard
-    auto advanced_cursor_allow_osc52Text = QObject::tr("Allow OSC52 clipboard access");
-    Q_UNUSED(advanced_cursor_allow_osc52Text);
+    auto advanced_clipboard_allow_osc52Text = QObject::tr("Allow OSC52 clipboard access");
+    Q_UNUSED(advanced_clipboard_allow_osc52Text);
 }

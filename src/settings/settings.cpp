@@ -1,4 +1,4 @@
-﻿// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd
+﻿// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -194,6 +194,9 @@ void Settings::init()
     }
 
     applyThemeMode();
+
+    // ========== OSC52 / clipboard config migration ==========
+    migrateClipboardSettings();
     /******** Modify by n014361 wangpeili 2020-01-10:   增加窗口状态选项  ************/
     auto windowState = settings->option("advanced.window.use_on_starting");
     QMap<QString, QVariant> windowStateMap;
@@ -382,7 +385,7 @@ void Settings::initConnection()
     qCDebug(tsettings) << "Initializing connections";
     connect(settings, &Dtk::Core::DSettings::valueChanged, this, [ = ](const QString & key, const QVariant & value) {
         Q_UNUSED(value)
-        if (key.contains("basic.interface.") || key.contains("advanced.cursor.") || key.contains("advanced.scroll.") || key.contains("advanced.shell.")) {
+        if (key.contains("basic.interface.") || key.contains("advanced.cursor.") || key.contains("advanced.clipboard.") || key.contains("advanced.scroll.") || key.contains("advanced.shell.")) {
             qCDebug(tsettings) << "Terminal setting changed:" << key;
             emit terminalSettingChanged(key);
         } else if (key.contains("shortcuts.")) {
@@ -801,7 +804,7 @@ QString Settings::wordCharacters() const
 bool Settings::IsPasteSelection()
 {
     // qCDebug(tsettings) << "Getting paste selection setting";
-    bool paste = settings->option("advanced.cursor.auto_copy_selection")->value().toBool();
+    bool paste = settings->option("advanced.clipboard.auto_copy_selection")->value().toBool();
     // qCDebug(tsettings) << "Paste selection:" << paste;
     return paste;
 }
@@ -882,7 +885,53 @@ QString Settings::debuginfodUrls()
 
 bool Settings::allowOSC52() const
 {
-    return settings->option("advanced.cursor.allow_osc52")->value().toBool();
+    return settings->option("advanced.clipboard.allow_osc52")->value().toBool();
+}
+
+void Settings::migrateClipboardSettings()
+{
+    // Check if migration has already been done
+    int schemaVersion = settings->option("advanced.clipboard.config_schema_version")->value().toInt();
+    if (schemaVersion >= 2) {
+        qCDebug(tsettings) << "Clipboard settings already migrated (schema version" << schemaVersion << ")";
+        return;
+    }
+
+    qCInfo(tsettings) << "Migrating clipboard settings from schema version" << schemaVersion;
+
+    // Use QSettings to check if old keys are explicitly set in the config file
+    QSettings configFile(m_configPath, QSettings::IniFormat);
+
+    // Migrate allow_osc52
+    const QString oldOsc52Key = "advanced.cursor.allow_osc52";
+    const QString newOsc52Key = "advanced.clipboard.allow_osc52";
+    if (configFile.contains(oldOsc52Key)) {
+        // User explicitly set the old key - preserve their value
+        QVariant oldVal = settings->option(oldOsc52Key)->value();
+        settings->option(newOsc52Key)->setValue(oldVal);
+        qCInfo(tsettings) << "Migrated allow_osc52: preserved user value" << oldVal;
+    } else {
+        // User never set it - use new default (true)
+        settings->option(newOsc52Key)->setValue(true);
+        qCInfo(tsettings) << "Migrated allow_osc52: using new default true";
+    }
+
+    // Migrate auto_copy_selection
+    const QString oldAutoCopyKey = "advanced.cursor.auto_copy_selection";
+    const QString newAutoCopyKey = "advanced.clipboard.auto_copy_selection";
+    if (configFile.contains(oldAutoCopyKey)) {
+        QVariant oldVal = settings->option(oldAutoCopyKey)->value();
+        settings->option(newAutoCopyKey)->setValue(oldVal);
+        qCInfo(tsettings) << "Migrated auto_copy_selection: preserved user value" << oldVal;
+    } else {
+        // Use new default (same as old default: true)
+        settings->option(newAutoCopyKey)->setValue(true);
+        qCInfo(tsettings) << "Migrated auto_copy_selection: using default true";
+    }
+
+    // Mark migration as complete
+    settings->option("advanced.clipboard.config_schema_version")->setValue(2);
+    qCInfo(tsettings) << "Clipboard settings migration complete (schema version 2)";
 }
 
 /******** Add by ut001000 renfeixiang 2020-06-15:增加 每次显示设置界面时，更新设置的等宽字体 End***************/

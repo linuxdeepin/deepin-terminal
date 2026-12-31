@@ -407,7 +407,7 @@
         <translation>གདོང་འཛར་ཤོག་ངོས་གཞན་དག་ཁ་རྒྱོབ།</translation>
     </message>
     <message>
-        <location filename="../src/settings/settings_translation.cpp" line="20"/>
+        <location filename="../src/settings/settings_translation.cpp" line="21"/>
         <source>Copy on select</source>
         <translation>ཡི་གེ་འདེམས་སྐབས་རང་འགུལ་ངང་གཏུབ་པང་ལ་པར་སློག་བྱེད།</translation>
     </message>
@@ -512,6 +512,11 @@
         <location filename="../src/settings/settings_translation.cpp" line="50"/>
         <source>Cursor</source>
         <translation>འོད་རྟགས།</translation>
+    </message>
+    <message>
+        <location filename="../src/settings/settings_translation.cpp" line="52"/>
+        <source>Clipboard</source>
+        <translation>སྦྱར་པང་།</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="52"/>
