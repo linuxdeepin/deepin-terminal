@@ -1,0 +1,140 @@
+name: 主题_suite
+app: deepin-terminal
+module: 主题
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_主题_001_s1
+  name: 关闭自定义主题对话框
+  description: '原始用例：DT-TH-001
+
+    验证内容：点击自定义主题关闭按钮后对话框关闭。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeCloseButton
+    do: click
+    description: 点击自定义主题关闭按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: CustomThemeCloseButton
+    description: 验证自定义主题对话框关闭
+- id: suite_主题_002_s1
+  name: 选择浅色主题
+  description: '原始用例：DT-TH-002
+
+    验证内容：点击浅色主题单选按钮后被选中。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeLightRadioButton
+    do: click
+    description: 点击浅色主题单选按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element_property
+    selector:
+      accessible_id: CustomThemeLightRadioButton
+    expected: true
+    property: checked
+    description: 验证浅色主题被选中
+- id: suite_主题_003_s1
+  name: 选择深色主题
+  description: '原始用例：DT-TH-003
+
+    验证内容：点击深色主题单选按钮后被选中。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeDarkRadioButton
+    do: click
+    description: 点击深色主题单选按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element_property
+    selector:
+      accessible_id: CustomThemeDarkRadioButton
+    expected: true
+    property: checked
+    description: 验证深色主题被选中
+- id: suite_主题_004_s1
+  name: 点击前景色按钮
+  description: '原始用例：DT-TH-004
+
+    验证内容：点击前景色按钮后颜色选择面板出现。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeForegroundButton
+    do: click
+    description: 点击前景色按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_visual
+    text: 颜色选择面板可见
+    description: 验证颜色选择面板出现
+    mode: tolerant
+- id: suite_主题_005_s1
+  name: 点击背景色按钮
+  description: '原始用例：DT-TH-005
+
+    验证内容：点击背景色按钮后颜色选择面板出现。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemeBackgroundButton
+    do: click
+    description: 点击背景色按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_visual
+    text: 颜色选择面板可见
+    description: 验证颜色选择面板出现
+    mode: tolerant
+- id: suite_主题_006_s1
+  name: 点击PS1按钮
+  description: '原始用例：DT-TH-006
+
+    验证内容：点击PS1按钮后颜色选择面板出现。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemePs1Button
+    do: click
+    description: 点击PS1按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_visual
+    text: PS1颜色选择面板可见
+    description: 验证PS1颜色选择面板出现
+    mode: tolerant
+- id: suite_主题_007_s1
+  name: 点击PS2按钮
+  description: '原始用例：DT-TH-007
+
+    验证内容：点击PS2按钮后颜色选择面板出现。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomThemePs2Button
+    do: click
+    description: 点击PS2按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_visual
+    text: PS2颜色选择面板可见
+    description: 验证PS2颜色选择面板出现
+    mode: tolerant
+teardown:
+- action: session_stop

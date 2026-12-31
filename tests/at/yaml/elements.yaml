@@ -1,0 +1,234 @@
+elements:
+  CustomThemeCloseButton:
+    accessible_id: CustomThemeCloseButton
+  CustomThemeLightRadioButton:
+    accessible_id: CustomThemeLightRadioButton
+  CustomThemeDarkRadioButton:
+    accessible_id: CustomThemeDarkRadioButton
+  CustomThemeForegroundButton:
+    accessible_id: CustomThemeForegroundButton
+  CustomThemeBackgroundButton:
+    accessible_id: CustomThemeBackgroundButton
+  CustomThemePs1Button:
+    accessible_id: CustomThemePs1Button
+  CustomThemePs2Button:
+    accessible_id: CustomThemePs2Button
+  Terminal:
+    name: Terminal
+  PageSearchBar:
+    name: PageSearchBar
+  PageSearchBarSearchEdit:
+    accessible_id: PageSearchBarSearchEdit
+  PageSearchBarFindNextDIconButton:
+    accessible_id: PageSearchBarFindNextDIconButton
+  PageSearchBarFindPrevDIconButton:
+    accessible_id: PageSearchBarFindPrevDIconButton
+  TabBar:
+    name: TabBar
+  TabBarCloseTabAction:
+    accessible_id: TabBarCloseTabAction
+  TabBarRightMenu:
+    accessible_id: TabBarRightMenu
+  TabBarCloseOtherTabAction:
+    accessible_id: TabBarCloseOtherTabAction
+  TabTitleRenameAction:
+    accessible_id: TabTitleRenameAction
+  TabRenameWidgetInputEdit:
+    accessible_id: TabRenameWidgetInputEdit
+  TabRenameDlgConfirmButton:
+    accessible_id: TabRenameDlgConfirmButton
+  TabRenameDlgCancelButton:
+    accessible_id: TabRenameDlgCancelButton
+  closeButton:
+    accessible_id: closeButton
+  TabRenameWidgetChoseButton:
+    accessible_id: TabRenameWidgetChoseButton
+  TabRenameWidgetChoseMenu:
+    accessible_id: TabRenameWidgetChoseMenu
+  TermMenu:
+    accessible_id: TermMenu
+  EncodePanel:
+    name: EncodePanel
+  CustomCommandPanel:
+    name: CustomCommandPanel
+  RemoteManagementPanel:
+    name: RemoteManagementPanel
+  SettingDialog:
+    accessible_id: SettingDialog
+  MainWindowTabbar:
+    accessible_id: MainWindowTabbar
+  TitleBar:
+    name: TitleBar
+  MainWindowQMenu:
+    accessible_id: MainWindowQMenu
+  MainWindowSwitchThemeMenu:
+    accessible_id: MainWindowSwitchThemeMenu
+  EncodeListView:
+    accessible_id: EncodeListView
+  CustomCommandTopPanel:
+    name: CustomCommandTopPanel
+  CustomAddCommandButton:
+    accessible_id: CustomAddCommandButton
+  CustomCommandOptDlg:
+    name: CustomCommandOptDlg
+    role: dialog
+  CustomNameLineEdit:
+    accessible_id: CustomNameLineEdit
+  CustomCommandLineEdit:
+    accessible_id: CustomCommandLineEdit
+  CustomConfirmButton:
+    accessible_id: CustomConfirmButton
+  CustomCancelButton:
+    accessible_id: CustomCancelButton
+  CustomCloseButton:
+    accessible_id: CustomCloseButton
+  CustomSearchEdit:
+    accessible_id: CustomSearchEdit
+  CustomDeleteButton:
+    accessible_id: CustomDeleteButton
+  CustomShortCutLineEdit:
+    accessible_id: CustomShortCutLineEdit
+  SettingsFontFamilyComboBox:
+    accessible_id: SettingsFontFamilyComboBox
+  FontSizeSpinBox:
+    accessible_id: FontSizeSpinBox
+  SettingsOpacitySlider:
+    accessible_id: SettingsOpacitySlider
+  SettingsHistorySizeSpinBox:
+    accessible_id: SettingsHistorySizeSpinBox
+  SettingsShellComboBox:
+    accessible_id: SettingsShellComboBox
+  ShortcutPaste:
+    name: ShortcutPaste
+  ShortcutCopy:
+    name: ShortcutCopy
+  ShortcutFind:
+    name: ShortcutFind
+  ShortcutNewTab:
+    name: ShortcutNewTab
+  ShortcutSelectAll:
+    name: ShortcutSelectAll
+  TabTitleFormatEdit:
+    name: TabTitleFormatEdit
+  TabTitleFormatInsertButton:
+    name: TabTitleFormatInsertButton
+  RemoteTabTitleFormatEdit:
+    name: RemoteTabTitleFormatEdit
+  SettingsQuakeAnimationSlider:
+    accessible_id: SettingsQuakeAnimationSlider
+  ShortcutCloseTab:
+    name: ShortcutCloseTab
+  ShortcutVerticalSplit:
+    name: ShortcutVerticalSplit
+  ShortcutHorizontalSplit:
+    name: ShortcutHorizontalSplit
+  ShortcutCloseWorkspace:
+    name: ShortcutCloseWorkspace
+  RemoteTabTitleFormatInsertButton:
+    name: RemoteTabTitleFormatInsertButton
+  ShortcutCloseOtherTabs:
+    name: ShortcutCloseOtherTabs
+  ShortcutCloseOtherWorkspaces:
+    name: ShortcutCloseOtherWorkspaces
+  ShortcutPreviousTab:
+    name: ShortcutPreviousTab
+  ShortcutNextTab:
+    name: ShortcutNextTab
+  ShortcutSelectUpperWorkspace:
+    name: ShortcutSelectUpperWorkspace
+  ShortcutSelectLowerWorkspace:
+    name: ShortcutSelectLowerWorkspace
+  RemoteManagementTopPanel:
+    name: RemoteManagementTopPanel
+  RemoteManageListWidget:
+    accessible_id: RemoteManageListWidget
+  RemoteAddPushButton:
+    accessible_id: RemoteAddPushButton
+  ServerConfigOptDlg:
+    name: ServerConfigOptDlg
+    role: dialog
+  RemoteServerNameLineEdit:
+    accessible_id: RemoteServerNameLineEdit
+  RemoteAddressLineEdit:
+    accessible_id: RemoteAddressLineEdit
+  RemoteUserNameLineEdit:
+    accessible_id: RemoteUserNameLineEdit
+  RemoteDPasswordEdit:
+    accessible_id: RemoteDPasswordEdit
+  RemoteConfirmButton:
+    accessible_id: RemoteConfirmButton
+  RemoteCancelButton:
+    accessible_id: RemoteCancelButton
+  RemoteCloseButton:
+    accessible_id: RemoteCloseButton
+  RemoteSearchEdit:
+    accessible_id: RemoteSearchEdit
+  RemoteDelServerButton:
+    accessible_id: RemoteDelServerButton
+  RemoteAdvancedOptionsButton:
+    accessible_id: RemoteAdvancedOptionsButton
+  AddServerGroupButton:
+    accessible_id: AddServerGroupButton
+  RemoteGroupNameEdit:
+    accessible_id: RemoteGroupNameEdit
+  RemoteGroupConfigAddSaveButton:
+    accessible_id: RemoteGroupConfigAddSaveButton
+  RemoteGroupConfigCloseButton:
+    accessible_id: RemoteGroupConfigCloseButton
+  RemoteServerConfigGroupRebackButton:
+    accessible_id: RemoteServerConfigGroupRebackButton
+  ServerConfigGroupPanel:
+    name: ServerConfigGroupPanel
+  RemotePortDSpinBox:
+    accessible_id: RemotePortDSpinBox
+  RemotePathLineEdit:
+    accessible_id: RemotePathLineEdit
+  RemoteCommandLineEdit:
+    accessible_id: RemoteCommandLineEdit
+  RemotePrivateKeyLineEdit:
+    accessible_id: RemotePrivateKeyLineEdit
+  RemoteGroupComboBox:
+    accessible_id: RemoteGroupComboBox
+  RemoteEncodeComboBox:
+    accessible_id: RemoteEncodeComboBox
+  RemoteBackSapceKeyComboBox:
+    accessible_id: RemoteBackSapceKeyComboBox
+  RemoteDeleteKeyComboBox:
+    accessible_id: RemoteDeleteKeyComboBox
+  RightPanel:
+    name: RightPanel
+    role: ''
+  CommonPanel:
+    name: CommonPanel
+    role: ''
+  ListView:
+    name: ListView
+    role: list
+  ItemWidget:
+    name: ItemWidget
+    role: ''
+  ItemWidgetCheckBox:
+    name: ItemWidgetCheckBox
+    role: check box
+    accessible_id: ItemWidgetCheckBox
+  ItemWidgetIconButton:
+    name: ItemWidgetIconButton
+    role: push button
+    accessible_id: ItemWidgetIconButton
+  ItemWidgetDeleteButton:
+    name: ItemWidgetDeleteButton
+    role: push button
+    accessible_id: ItemWidgetDeleteButton
+  ItemWidgetFuncButton:
+    name: ItemWidgetFuncButton
+    role: push button
+    accessible_id: ItemWidgetFuncButton
+  FocusFrame:
+    name: FocusFrame
+    role: ''
+  IconButton:
+    name: IconButton
+    role: push button
+  TermCommandLinkButton:
+    name: TermCommandLinkButton
+    role: push button

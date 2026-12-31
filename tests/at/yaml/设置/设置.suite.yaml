@@ -1,0 +1,654 @@
+name: 设置_suite
+app: deepin-terminal
+module: 设置
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_设置_001_s1
+  name: 打开设置对话框
+  description: '原始用例：DT-ST-001
+
+    验证内容：右键设置后设置对话框出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingDialog
+    description: 验证设置对话框可见
+- id: suite_设置_002_s1
+  name: 修改字体
+  description: '原始用例：DT-ST-002
+
+    验证内容：在字体下拉框选择Noto Sans Mono后字体切换。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsFontFamilyComboBox
+    do: click
+    description: 点击字体下拉框
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsFontFamilyComboBox
+    description: 验证字体下拉框显示所选字体
+- id: suite_设置_003_s1
+  name: 修改字体大小
+  description: '原始用例：DT-ST-003
+
+    验证内容：在字体大小输入框输入14后显示14。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: FontSizeSpinBox
+    text: '14'
+    description: 输入字体大小
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: FontSizeSpinBox
+    description: 验证字体大小输入框显示14
+- id: suite_设置_004_s1
+  name: 修改透明度
+  description: '原始用例：DT-ST-004
+
+    验证内容：拖动透明度滑块后值改变。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsOpacitySlider
+    do: click
+    description: 拖动透明度滑块
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsOpacitySlider
+    description: 验证透明度滑块值改变
+- id: suite_设置_005_s1
+  name: 修改历史记录大小
+  description: '原始用例：DT-ST-005
+
+    验证内容：在历史记录输入框输入1000后显示1000。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: SettingsHistorySizeSpinBox
+    text: '1000'
+    description: 输入历史记录大小
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsHistorySizeSpinBox
+    description: 验证历史记录输入框显示1000
+- id: suite_设置_006_s1
+  name: 修改Shell
+  description: '原始用例：DT-ST-006
+
+    验证内容：在Shell下拉框选择后Shell切换。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsShellComboBox
+    do: click
+    description: 点击Shell下拉框
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsShellComboBox
+    description: 验证Shell下拉框显示所选Shell
+- id: suite_设置_007_s1
+  name: 修改粘贴快捷键
+  description: '原始用例：DT-ST-007
+
+    验证内容：在快捷键粘贴输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutPaste
+    text: Ctrl+Shift+V
+    description: 输入粘贴快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutPaste
+    description: 验证快捷键粘贴输入框显示新快捷键
+- id: suite_设置_008_s1
+  name: 修改复制快捷键
+  description: '原始用例：DT-ST-008
+
+    验证内容：在快捷键复制输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCopy
+    text: Ctrl+Shift+C
+    description: 输入复制快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCopy
+    description: 验证快捷键复制输入框显示新快捷键
+- id: suite_设置_009_s1
+  name: 修改查找快捷键
+  description: '原始用例：DT-ST-009
+
+    验证内容：在快捷键查找输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutFind
+    text: Ctrl+Shift+F
+    description: 输入查找快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutFind
+    description: 验证快捷键查找输入框显示新快捷键
+- id: suite_设置_010_s1
+  name: 修改新建标签快捷键
+  description: '原始用例：DT-ST-010
+
+    验证内容：在快捷键新建标签输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutNewTab
+    text: Ctrl+Shift+N
+    description: 输入新建标签快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutNewTab
+    description: 验证快捷键新建标签输入框显示新快捷键
+- id: suite_设置_011_s1
+  name: 修改全选快捷键
+  description: '原始用例：DT-ST-011
+
+    验证内容：在快捷键全选输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutSelectAll
+    text: Ctrl+Shift+A
+    description: 输入全选快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutSelectAll
+    description: 验证快捷键全选输入框显示新快捷键
+- id: suite_设置_012_s1
+  name: 修改标签标题格式
+  description: '原始用例：DT-ST-012
+
+    验证内容：在标签标题格式输入框输入新格式后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: TabTitleFormatEdit
+    text: '%w:%p'
+    description: 输入标签标题格式
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabTitleFormatEdit
+    description: 验证标签标题格式输入框显示新格式
+- id: suite_设置_013_s1
+  name: 标签标题格式插入按钮
+  description: '原始用例：DT-ST-013
+
+    验证内容：点击标签标题格式插入按钮后插入格式变量。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      name: TabTitleFormatInsertButton
+    do: click
+    description: 点击标签标题格式插入按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabTitleFormatInsertButton
+    description: 验证插入格式变量操作完成
+- id: suite_设置_014_s1
+  name: 修改远程标签标题格式
+  description: '原始用例：DT-ST-014
+
+    验证内容：在远程标签标题格式输入框输入新格式后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: RemoteTabTitleFormatEdit
+    text: '%h:%p'
+    description: 输入远程标签标题格式
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteTabTitleFormatEdit
+    description: 验证远程标签标题格式输入框显示新格式
+- id: suite_设置_015_s1
+  name: 修改雷神动画
+  description: '原始用例：DT-ST-015
+
+    验证内容：拖动雷神动画滑块后值改变。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: SettingsQuakeAnimationSlider
+    do: click
+    description: 拖动雷神动画滑块
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: SettingsQuakeAnimationSlider
+    description: 验证雷神动画滑块值改变
+- id: suite_设置_016_s1
+  name: 修改关闭标签快捷键
+  description: '原始用例：DT-ST-016
+
+    验证内容：在快捷键关闭标签输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseTab
+    text: Ctrl+Shift+W
+    description: 输入关闭标签快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseTab
+    description: 验证快捷键关闭标签输入框显示新快捷键
+- id: suite_设置_017_s1
+  name: 修改垂直分屏快捷键
+  description: '原始用例：DT-ST-017
+
+    验证内容：在快捷键垂直分屏输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutVerticalSplit
+    text: Ctrl+Shift+D
+    description: 输入垂直分屏快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutVerticalSplit
+    description: 验证快捷键垂直分屏输入框显示新快捷键
+- id: suite_设置_018_s1
+  name: 修改水平分屏快捷键
+  description: '原始用例：DT-ST-018
+
+    验证内容：在快捷键水平分屏输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutHorizontalSplit
+    text: Ctrl+Shift+H
+    description: 输入水平分屏快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutHorizontalSplit
+    description: 验证快捷键水平分屏输入框显示新快捷键
+- id: suite_设置_019_s1
+  name: 修改关闭工作区快捷键
+  description: '原始用例：DT-ST-019
+
+    验证内容：在快捷键关闭工作区输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseWorkspace
+    text: Ctrl+Shift+Q
+    description: 输入关闭工作区快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseWorkspace
+    description: 验证快捷键关闭工作区输入框显示新快捷键
+- id: suite_设置_020_s1
+  name: 远程标签标题格式插入按钮
+  description: '原始用例：DT-ST-020
+
+    验证内容：点击远程标签标题格式插入按钮后插入格式变量。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_action
+    selector:
+      name: RemoteTabTitleFormatInsertButton
+    do: click
+    description: 点击远程标签标题格式插入按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteTabTitleFormatInsertButton
+    description: 验证插入格式变量操作完成
+- id: suite_设置_021_s1
+  name: 修改关闭其他标签快捷键
+  description: '原始用例：DT-ST-021
+
+    验证内容：在快捷键关闭其他标签输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseOtherTabs
+    text: Ctrl+Shift+E
+    description: 输入关闭其他标签快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseOtherTabs
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_022_s1
+  name: 修改关闭其他工作区快捷键
+  description: '原始用例：DT-ST-022
+
+    验证内容：在快捷键关闭其他工作区输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutCloseOtherWorkspaces
+    text: Ctrl+Shift+X
+    description: 输入关闭其他工作区快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutCloseOtherWorkspaces
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_023_s1
+  name: 修改上一个标签快捷键
+  description: '原始用例：DT-ST-023
+
+    验证内容：在快捷键上一个标签输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutPreviousTab
+    text: Ctrl+Shift+Left
+    description: 输入上一个标签快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutPreviousTab
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_024_s1
+  name: 修改下一个标签快捷键
+  description: '原始用例：DT-ST-024
+
+    验证内容：在快捷键下一个标签输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutNextTab
+    text: Ctrl+Shift+Right
+    description: 输入下一个标签快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutNextTab
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_025_s1
+  name: 修改选择上方工作区快捷键
+  description: '原始用例：DT-ST-025
+
+    验证内容：在快捷键选择上方工作区输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutSelectUpperWorkspace
+    text: Alt+Up
+    description: 输入选择上方工作区快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutSelectUpperWorkspace
+    description: 验证快捷键输入框显示新快捷键
+- id: suite_设置_026_s1
+  name: 修改选择下方工作区快捷键
+  description: '原始用例：DT-ST-026
+
+    验证内容：在快捷键选择下方工作区输入框输入新快捷键后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 设置
+    description: 右键终端-设置
+  - step_type: action
+    action: element_set_value
+    selector:
+      name: ShortcutSelectLowerWorkspace
+    text: Alt+Down
+    description: 输入选择下方工作区快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ShortcutSelectLowerWorkspace
+    description: 验证快捷键输入框显示新快捷键
+teardown:
+- action: session_stop

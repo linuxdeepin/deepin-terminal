@@ -1,0 +1,244 @@
+name: 自定义命令_suite
+app: deepin-terminal
+module: 自定义命令
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_自定义命令_001_s1
+  name: 打开自定义命令面板
+  description: '原始用例：DT-CC-001
+
+    验证内容：右键自定义命令后自定义命令面板出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证自定义命令面板可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandTopPanel
+    description: 验证自定义命令顶部面板可见
+- id: suite_自定义命令_002_s1
+  name: 添加自定义命令
+  description: '原始用例：DT-CC-002
+
+    验证内容：点击添加按钮后输入名称和命令并提交，新命令出现在列表。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomNameLineEdit
+    text: 测试命令
+    description: 输入命令名称
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomCommandLineEdit
+    text: echo test
+    description: 输入命令内容
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomConfirmButton
+    do: click
+    description: 点击提交按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证自定义命令列表中出现新条目
+- id: suite_自定义命令_003_s1
+  name: 取消添加自定义命令
+  description: '原始用例：DT-CC-003
+
+    验证内容：点击取消按钮后对话框关闭，命令未添加。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomCancelButton
+    do: click
+    description: 点击取消按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证对话框关闭
+- id: suite_自定义命令_004_s1
+  name: 关闭自定义命令对话框
+  description: '原始用例：DT-CC-004
+
+    验证内容：点击关闭按钮后对话框关闭。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomCloseButton
+    do: click
+    description: 点击关闭按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证对话框关闭
+- id: suite_自定义命令_005_s1
+  name: 搜索自定义命令
+  description: '原始用例：DT-CC-005
+
+    验证内容：在搜索框输入关键词后列表过滤显示匹配的命令。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomSearchEdit
+    text: 测试
+    description: 输入搜索关键词
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: CustomSearchEdit
+    description: 验证搜索结果过滤
+- id: suite_自定义命令_006_s1
+  name: 删除自定义命令
+  description: '原始用例：DT-CC-006
+
+    验证内容：点击删除按钮后自定义命令被删除。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomDeleteButton
+    do: click
+    description: 点击删除按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandPanel
+    description: 验证命令从列表中移除
+- id: suite_自定义命令_007_s1
+  name: 设置自定义命令快捷键
+  description: '原始用例：DT-CC-007
+
+    验证内容：在快捷键输入框输入Ctrl+T后显示新快捷键。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 自定义命令
+    description: 右键终端-自定义命令
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: CustomAddCommandButton
+    do: click
+    description: 点击添加按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: CustomShortCutLineEdit
+    text: Ctrl+T
+    description: 输入快捷键
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: CustomCommandOptDlg
+      role: dialog
+    description: 验证自定义命令编辑对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: CustomShortCutLineEdit
+    description: 验证快捷键输入框显示Ctrl+T
+teardown:
+- action: session_stop

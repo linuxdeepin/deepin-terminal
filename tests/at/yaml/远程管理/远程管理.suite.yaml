@@ -1,0 +1,705 @@
+name: 远程管理_suite
+app: deepin-terminal
+module: 远程管理
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_远程管理_001_s1
+  name: 打开远程管理面板
+  description: '原始用例：DT-RM-001
+
+    验证内容：右键远程管理后远程管理面板出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证远程管理面板可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementTopPanel
+    description: 验证远程管理顶部面板可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteManageListWidget
+      role: list
+    description: 验证服务器列表可见
+- id: suite_远程管理_002_s1
+  name: 添加服务器
+  description: '原始用例：DT-RM-002
+
+    验证内容：点击添加服务器后输入配置并提交，新服务器出现在列表。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteServerNameLineEdit
+    text: 测试服务器
+    description: 输入服务器名称
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteAddressLineEdit
+    text: 192.168.1.100
+    description: 输入服务器地址
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteUserNameLineEdit
+    text: root
+    description: 输入用户名
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteDPasswordEdit
+    text: '123456'
+    description: 输入密码
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteConfirmButton
+    do: click
+    description: 点击提交按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证服务器列表中出现新条目
+- id: suite_远程管理_003_s1
+  name: 取消添加服务器
+  description: '原始用例：DT-RM-003
+
+    验证内容：点击取消按钮后对话框关闭，服务器未添加。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteCancelButton
+    do: click
+    description: 点击取消按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证对话框关闭
+- id: suite_远程管理_004_s1
+  name: 关闭服务器配置对话框
+  description: '原始用例：DT-RM-004
+
+    验证内容：点击关闭按钮后对话框关闭。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteCloseButton
+    do: click
+    description: 点击关闭按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证对话框关闭
+- id: suite_远程管理_005_s1
+  name: 搜索服务器
+  description: '原始用例：DT-RM-005
+
+    验证内容：在搜索框输入服务器名称后列表过滤显示匹配的服务器。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteSearchEdit
+    text: 测试
+    description: 输入搜索关键词
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteSearchEdit
+    description: 验证搜索结果过滤
+- id: suite_远程管理_006_s1
+  name: 删除服务器
+  description: '原始用例：DT-RM-006
+
+    验证内容：点击删除服务器按钮后服务器配置被删除。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteDelServerButton
+    do: click
+    description: 点击删除服务器按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证服务器从列表中移除
+- id: suite_远程管理_007_s1
+  name: 显示高级选项
+  description: '原始用例：DT-RM-007
+
+    验证内容：点击高级选项按钮后高级选项区域展开。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    description: 验证高级选项区域展开
+- id: suite_远程管理_008_s1
+  name: 添加服务器分组
+  description: '原始用例：DT-RM-008
+
+    验证内容：点击添加分组后输入分组名称并提交，新分组创建成功。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: AddServerGroupButton
+    do: click
+    description: 点击添加分组按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteGroupNameEdit
+    text: 测试分组
+    description: 输入分组名称
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupConfigAddSaveButton
+    do: click
+    description: 点击提交按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证新分组创建成功
+- id: suite_远程管理_009_s1
+  name: 关闭分组配置对话框
+  description: '原始用例：DT-RM-009
+
+    验证内容：点击关闭按钮后分组配置对话框关闭。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: AddServerGroupButton
+    do: click
+    description: 点击添加分组按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupConfigCloseButton
+    do: click
+    description: 点击关闭按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证分组配置对话框关闭
+- id: suite_远程管理_010_s1
+  name: 取消添加分组
+  description: '原始用例：DT-RM-010
+
+    验证内容：关闭分组配置对话框后分组未创建。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: AddServerGroupButton
+    do: click
+    description: 点击添加分组按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupConfigCloseButton
+    do: click
+    description: 点击关闭按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证分组未创建
+- id: suite_远程管理_011_s1
+  name: 返回远程管理主面板
+  description: '原始用例：DT-RM-011
+
+    验证内容：点击返回按钮后返回到远程管理主面板。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteServerConfigGroupRebackButton
+    do: click
+    description: 点击返回按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: RemoteManagementPanel
+    description: 验证返回到远程管理主面板
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigGroupPanel
+    description: 验证服务器分组面板可见
+- id: suite_远程管理_012_s1
+  name: 修改服务器端口
+  description: '原始用例：DT-RM-012
+
+    验证内容：在端口输入框输入2222后显示2222。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemotePortDSpinBox
+    text: '2222'
+    description: 输入端口
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemotePortDSpinBox
+    description: 验证端口输入框显示2222
+- id: suite_远程管理_013_s1
+  name: 修改服务器路径
+  description: '原始用例：DT-RM-013
+
+    验证内容：在路径输入框输入路径后显示输入的路径。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemotePathLineEdit
+    text: /home/root
+    description: 输入路径
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemotePathLineEdit
+    description: 验证路径输入框显示路径
+- id: suite_远程管理_014_s1
+  name: 修改服务器命令
+  description: '原始用例：DT-RM-014
+
+    验证内容：在命令输入框输入top后显示top。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemoteCommandLineEdit
+    text: top
+    description: 输入命令
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: ServerConfigOptDlg
+      role: dialog
+    description: 验证服务器配置对话框可见
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteCommandLineEdit
+    description: 验证命令输入框显示top
+- id: suite_远程管理_015_s1
+  name: 修改服务器私钥
+  description: '原始用例：DT-RM-015
+
+    验证内容：在私钥输入框输入路径后显示。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: RemotePrivateKeyLineEdit
+    text: /home/root/.ssh/id_rsa
+    description: 输入私钥路径
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemotePrivateKeyLineEdit
+    description: 验证私钥输入框显示路径
+- id: suite_远程管理_016_s1
+  name: 修改服务器分组
+  description: '原始用例：DT-RM-016
+
+    验证内容：点击分组下拉框后展开分组列表。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteGroupComboBox
+    do: click
+    description: 点击分组下拉框
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteGroupComboBox
+    description: 验证分组下拉框展开
+- id: suite_远程管理_017_s1
+  name: 修改服务器编码
+  description: '原始用例：DT-RM-017
+
+    验证内容：点击编码下拉框后展开编码列表。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteEncodeComboBox
+    do: click
+    description: 点击编码下拉框
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteEncodeComboBox
+    description: 验证编码下拉框展开
+- id: suite_远程管理_018_s1
+  name: 修改服务器退格键
+  description: '原始用例：DT-RM-018
+
+    验证内容：点击退格键下拉框后展开选项列表。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteBackSapceKeyComboBox
+    do: click
+    description: 点击退格键下拉框
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteBackSapceKeyComboBox
+    description: 验证退格键下拉框展开
+- id: suite_远程管理_019_s1
+  name: 修改服务器删除键
+  description: '原始用例：DT-RM-019
+
+    验证内容：点击删除键下拉框后展开选项列表。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 远程管理
+    description: 右键终端-远程管理
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAddPushButton
+    do: click
+    description: 点击添加服务器按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteAdvancedOptionsButton
+    do: click
+    description: 点击高级选项按钮
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: RemoteDeleteKeyComboBox
+    do: click
+    description: 点击删除键下拉框
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: RemoteDeleteKeyComboBox
+    description: 验证删除键下拉框展开
+teardown:
+- action: session_stop

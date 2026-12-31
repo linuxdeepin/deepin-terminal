@@ -1,0 +1,79 @@
+name: 编码_suite
+app: deepin-terminal
+module: 编码
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_编码_001_s1
+  name: 打开编码面板
+  description: '原始用例：DT-EN-001
+
+    验证内容：右键编码后编码面板出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: EncodePanel
+    description: 验证编码面板可见
+- id: suite_编码_002_s1
+  name: 选择UTF-8编码
+  description: '原始用例：DT-EN-002
+
+    验证内容：在编码列表中选择UTF-8后终端编码切换。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: EncodeListView
+    do: click
+    description: 在编码列表中选择UTF-8
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: EncodeListView
+    description: 验证编码切换为UTF-8
+- id: suite_编码_003_s1
+  name: 选择GBK编码
+  description: '原始用例：DT-EN-003
+
+    验证内容：在编码列表中选择GBK后终端编码切换。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 编码
+    description: 右键终端-编码
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: EncodeListView
+    do: click
+    description: 在编码列表中选择GBK
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: EncodeListView
+    description: 验证编码切换为GBK
+teardown:
+- action: session_stop

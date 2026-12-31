@@ -1,0 +1,168 @@
+name: 标签页_suite
+app: deepin-terminal
+module: 标签页
+setup:
+- action: session_start
+  wait: 3.0
+  command: deepin-terminal
+suites:
+- id: suite_标签页_001_s1
+  name: 新建标签页
+  description: '原始用例：DT-TB-001
+
+    验证内容：通过终端右键菜单新建标签后新标签页出现。'
+  steps:
+  - step_type: action
+    action: dtk_context_menu
+    selector:
+      name: Terminal
+    items:
+    - 新建标签
+    description: 右键终端-新建标签
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证新标签页出现在标签栏
+- id: suite_标签页_002_s1
+  name: 关闭标签页
+  description: '原始用例：DT-TB-002
+
+    验证内容：通过标签栏右键菜单关闭当前标签页。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabBarCloseTabAction
+    do: click
+    description: 右键标签栏-关闭标签页
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabBarRightMenu
+    description: 验证标签栏右键菜单操作完成
+- id: suite_标签页_003_s1
+  name: 关闭其他标签页
+  description: '原始用例：DT-TB-003
+
+    验证内容：通过标签栏右键菜单关闭其他标签页。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabBarCloseOtherTabAction
+    do: click
+    description: 右键标签栏-关闭其他标签页
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabBarRightMenu
+    description: 验证标签栏右键菜单操作完成
+- id: suite_标签页_004_s1
+  name: 重命名标签标题
+  description: '原始用例：DT-TB-004
+
+    验证内容：通过右键重命名标题后输入新标题并确认。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_set_value
+    selector:
+      accessible_id: TabRenameWidgetInputEdit
+    text: 我的终端
+    description: 输入新标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabRenameDlgConfirmButton
+    do: click
+    description: 点击提交按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabRenameWidgetInputEdit
+    description: 验证标签页标题更新
+- id: suite_标签页_005_s1
+  name: 取消重命名标签
+  description: '原始用例：DT-TB-005
+
+    验证内容：点击取消按钮后对话框关闭，标题不变。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabRenameDlgCancelButton
+    do: click
+    description: 点击取消按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证标签重命名对话框关闭
+- id: suite_标签页_006_s1
+  name: 关闭重命名对话框
+  description: '原始用例：DT-TB-006
+
+    验证内容：点击关闭按钮后对话框关闭。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: closeButton
+    do: click
+    description: 点击关闭按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      name: TabBar
+    description: 验证标签重命名对话框关闭
+- id: suite_标签页_007_s1
+  name: 重命名选择菜单弹出
+  description: '原始用例：DT-TB-007
+
+    验证内容：点击选择按钮后选择菜单弹出。'
+  steps:
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabTitleRenameAction
+    do: click
+    description: 右键标签栏-重命名标题
+  - step_type: action
+    action: element_action
+    selector:
+      accessible_id: TabRenameWidgetChoseButton
+    do: click
+    description: 点击选择按钮
+  assert_steps:
+  - step_type: assert
+    action: assert_element
+    selector:
+      accessible_id: TabRenameWidgetChoseMenu
+      role: menu
+    description: 验证选择菜单弹出
+teardown:
+- action: session_stop

@@ -1,0 +1,546 @@
+version: '1.0'
+source: at-case-authoring:element-map.yaml
+scan_total: 108
+elements:
+  MainWindowQMenu:
+    role: menu
+    ui_name: 标题栏菜单
+    desc: 主窗口标题栏菜单（含新建窗口、设置、主题子菜单）
+    locator: accessible_id
+  MainWindowSwitchThemeMenu:
+    role: menu
+    ui_name: 主题菜单
+    desc: 主题切换子菜单（浅色、深色、自动）
+    locator: accessible_id
+  MainWindowTabbar:
+    role: ''
+    ui_name: 主窗口标签栏
+    desc: 主窗口标签栏
+    locator: accessible_id
+  TitleBar:
+    role: ''
+    ui_name: 标题栏
+    desc: 标题栏
+    locator: name
+  TabBar:
+    role: ''
+    ui_name: 标签栏
+    desc: 标签栏
+    locator: name
+  TabBarRightMenu:
+    role: menu
+    ui_name: 标签栏右键菜单
+    desc: 标签栏右键菜单
+    locator: accessible_id
+  TabBarCloseTabAction:
+    role: menu item
+    ui_name: 关闭标签页
+    desc: 标签栏右键菜单-关闭标签页
+    locator: accessible_id
+  TabBarCloseOtherTabAction:
+    role: menu item
+    ui_name: 关闭其他标签页
+    desc: 标签栏右键菜单-关闭其他标签页
+    locator: accessible_id
+  TabTitleRenameAction:
+    role: menu item
+    ui_name: 重命名标题
+    desc: 标签栏右键菜单-重命名标题
+    locator: accessible_id
+  Terminal:
+    role: terminal
+    ui_name: 终端
+    desc: 终端控件
+    locator: name
+  TermMenu:
+    role: menu
+    ui_name: 终端右键菜单
+    desc: 终端右键菜单
+    locator: accessible_id
+  PageSearchBar:
+    role: ''
+    ui_name: 查找栏
+    desc: 页面查找栏
+    locator: name
+  PageSearchBarSearchEdit:
+    role: text
+    ui_name: 查找输入框
+    desc: 查找输入框
+    locator: accessible_id
+  PageSearchBarFindPrevDIconButton:
+    role: button
+    ui_name: 向上搜索按钮
+    desc: 向上查找按钮
+    locator: accessible_id
+  PageSearchBarFindNextDIconButton:
+    role: button
+    ui_name: 向下搜索按钮
+    desc: 向下查找按钮
+    locator: accessible_id
+  closeButton:
+    role: button
+    ui_name: 标签重命名关闭按钮
+    desc: 标签重命名对话框关闭按钮
+    locator: accessible_id
+  TabRenameDlgCancelButton:
+    role: push button
+    ui_name: 标签重命名取消按钮
+    desc: 标签重命名对话框取消按钮
+    locator: accessible_id
+  TabRenameDlgConfirmButton:
+    role: ''
+    ui_name: 标签重命名提交按钮
+    desc: 标签重命名对话框确认按钮
+    locator: accessible_id
+  TabRenameWidgetInputEdit:
+    role: text
+    ui_name: 标签重命名输入框
+    desc: 标签重命名输入框
+    locator: accessible_id
+  TabRenameWidgetChoseButton:
+    role: push button
+    ui_name: 标签重命名选择按钮
+    desc: 标签重命名选择按钮
+    locator: accessible_id
+  TabRenameWidgetChoseMenu:
+    role: menu
+    ui_name: 标签重命名选择菜单
+    desc: 标签重命名选择菜单
+    locator: accessible_id
+  CustomCommandPanel:
+    role: ''
+    ui_name: 自定义命令面板
+    desc: 自定义命令面板
+    locator: name
+  CustomCommandTopPanel:
+    role: ''
+    ui_name: 自定义命令顶部面板
+    desc: 自定义命令顶部面板
+    locator: name
+  CustomSearchEdit:
+    role: text
+    ui_name: 自定义命令搜索框
+    desc: 自定义命令搜索框
+    locator: accessible_id
+  CustomAddCommandButton:
+    role: push button
+    ui_name: 自定义命令添加按钮
+    desc: 自定义命令添加按钮
+    locator: accessible_id
+  CustomCommandOptDlg:
+    role: dialog
+    ui_name: 自定义命令编辑对话框
+    desc: 自定义命令编辑对话框
+    locator: name
+  CustomNameLineEdit:
+    role: text
+    ui_name: 自定义命令名称输入框
+    desc: 自定义命令名称输入框
+    locator: accessible_id
+  CustomCommandLineEdit:
+    role: text
+    ui_name: 自定义命令内容输入框
+    desc: 自定义命令内容输入框
+    locator: accessible_id
+  CustomShortCutLineEdit:
+    role: text
+    ui_name: 自定义命令快捷键输入框
+    desc: 自定义命令快捷键输入框
+    locator: accessible_id
+  CustomDeleteButton:
+    role: push button
+    ui_name: 自定义命令删除按钮
+    desc: 自定义命令删除按钮
+    locator: accessible_id
+  CustomCloseButton:
+    role: ''
+    ui_name: 自定义命令关闭按钮
+    desc: 自定义命令对话框关闭按钮
+    locator: accessible_id
+  CustomCancelButton:
+    role: push button
+    ui_name: 自定义命令取消按钮
+    desc: 自定义命令对话框取消按钮
+    locator: accessible_id
+  CustomConfirmButton:
+    role: ''
+    ui_name: 自定义命令提交按钮
+    desc: 自定义命令对话框确认按钮
+    locator: accessible_id
+  RemoteManagementPanel:
+    role: ''
+    ui_name: 远程管理面板
+    desc: 远程管理面板
+    locator: name
+  RemoteManagementTopPanel:
+    role: ''
+    ui_name: 远程管理顶部面板
+    desc: 远程管理顶部面板
+    locator: name
+  RemoteSearchEdit:
+    role: text
+    ui_name: 远程管理搜索框
+    desc: 远程管理搜索框
+    locator: accessible_id
+  RemoteManageListWidget:
+    role: list
+    ui_name: 服务器列表
+    desc: 远程管理服务器列表
+    locator: accessible_id
+  AddServerGroupButton:
+    role: push button
+    ui_name: 添加分组按钮
+    desc: 远程管理添加分组按钮
+    locator: accessible_id
+  RemoteAddPushButton:
+    role: push button
+    ui_name: 添加服务器按钮
+    desc: 远程管理添加服务器按钮
+    locator: accessible_id
+  ServerConfigOptDlg:
+    role: dialog
+    ui_name: 服务器配置对话框
+    desc: 服务器配置对话框
+    locator: name
+  RemoteCloseButton:
+    role: ''
+    ui_name: 服务器配置关闭按钮
+    desc: 服务器配置关闭按钮
+    locator: accessible_id
+  RemoteServerNameLineEdit:
+    role: text
+    ui_name: 服务器名称输入框
+    desc: 服务器名称输入框
+    locator: accessible_id
+  RemoteAddressLineEdit:
+    role: text
+    ui_name: 服务器地址输入框
+    desc: 服务器地址输入框
+    locator: accessible_id
+  RemotePortDSpinBox:
+    role: text
+    ui_name: 服务器端口输入框
+    desc: 服务器端口输入框
+    locator: accessible_id
+  RemoteUserNameLineEdit:
+    role: text
+    ui_name: 用户名输入框
+    desc: 用户名输入框
+    locator: accessible_id
+  RemoteDPasswordEdit:
+    role: text
+    ui_name: 密码输入框
+    desc: 密码输入框
+    locator: accessible_id
+  RemotePrivateKeyLineEdit:
+    role: text
+    ui_name: 私钥输入框
+    desc: 私钥输入框
+    locator: accessible_id
+  RemoteGroupComboBox:
+    role: combo box
+    ui_name: 分组下拉框
+    desc: 分组下拉框
+    locator: accessible_id
+  RemotePathLineEdit:
+    role: text
+    ui_name: 路径输入框
+    desc: 路径输入框
+    locator: accessible_id
+  RemoteCommandLineEdit:
+    role: text
+    ui_name: 命令输入框
+    desc: 命令输入框
+    locator: accessible_id
+  RemoteEncodeComboBox:
+    role: combo box
+    ui_name: 编码下拉框
+    desc: 编码下拉框
+    locator: accessible_id
+  RemoteBackSapceKeyComboBox:
+    role: combo box
+    ui_name: 退格键下拉框
+    desc: 退格键下拉框
+    locator: accessible_id
+  RemoteDeleteKeyComboBox:
+    role: combo box
+    ui_name: 删除键下拉框
+    desc: 删除键下拉框
+    locator: accessible_id
+  RemoteAdvancedOptionsButton:
+    role: push button
+    ui_name: 高级选项按钮
+    desc: 高级选项按钮
+    locator: accessible_id
+  RemoteDelServerButton:
+    role: push button
+    ui_name: 删除服务器按钮
+    desc: 删除服务器按钮
+    locator: accessible_id
+  RemoteCancelButton:
+    role: push button
+    ui_name: 服务器配置取消按钮
+    desc: 服务器配置取消按钮
+    locator: accessible_id
+  RemoteConfirmButton:
+    role: ''
+    ui_name: 服务器配置提交按钮
+    desc: 服务器配置提交按钮
+    locator: accessible_id
+  ServerConfigGroupPanel:
+    role: ''
+    ui_name: 服务器分组面板
+    desc: 服务器分组面板
+    locator: name
+  RemoteServerConfigGroupRebackButton:
+    role: push button
+    ui_name: 服务器分组返回按钮
+    desc: 服务器分组返回按钮
+    locator: accessible_id
+  RemoteGroupNameEdit:
+    role: text
+    ui_name: 分组名称输入框
+    desc: 分组名称输入框
+    locator: accessible_id
+  RemoteGroupConfigCloseButton:
+    role: ''
+    ui_name: 分组配置关闭按钮
+    desc: 分组配置关闭按钮
+    locator: accessible_id
+  RemoteGroupConfigAddSaveButton:
+    role: ''
+    ui_name: 分组配置提交按钮
+    desc: 分组配置提交按钮
+    locator: accessible_id
+  EncodePanel:
+    role: ''
+    ui_name: 编码面板
+    desc: 编码面板
+    locator: name
+  EncodeListView:
+    role: list
+    ui_name: 编码列表
+    desc: 编码列表视图
+    locator: accessible_id
+  SettingDialog:
+    role: dialog
+    ui_name: 设置对话框
+    desc: 设置对话框
+    locator: accessible_id
+  SettingsFontFamilyComboBox:
+    role: combo box
+    ui_name: 字体下拉框
+    desc: 字体下拉框
+    locator: accessible_id
+  SettingsOpacitySlider:
+    role: slider
+    ui_name: 透明度滑块
+    desc: 透明度滑块
+    locator: accessible_id
+  SettingsQuakeAnimationSlider:
+    role: slider
+    ui_name: 雷神动画滑块
+    desc: 雷神动画滑块
+    locator: accessible_id
+  SettingsHistorySizeSpinBox:
+    role: text
+    ui_name: 历史记录输入框
+    desc: 历史记录大小输入框
+    locator: accessible_id
+  FontSizeSpinBox:
+    role: text
+    ui_name: 字体大小输入框
+    desc: 字体大小输入框
+    locator: accessible_id
+  ShortcutPaste:
+    role: text
+    ui_name: 快捷键粘贴
+    desc: 快捷键粘贴
+    locator: name
+  ShortcutCopy:
+    role: text
+    ui_name: 快捷键复制
+    desc: 快捷键复制
+    locator: name
+  ShortcutFind:
+    role: text
+    ui_name: 快捷键查找
+    desc: 快捷键查找
+    locator: name
+  ShortcutSelectAll:
+    role: text
+    ui_name: 快捷键全选
+    desc: 快捷键全选
+    locator: name
+  ShortcutNewTab:
+    role: text
+    ui_name: 快捷键新建标签
+    desc: 快捷键新建标签
+    locator: name
+  ShortcutCloseTab:
+    role: text
+    ui_name: 快捷键关闭标签
+    desc: 快捷键关闭标签
+    locator: name
+  ShortcutCloseOtherTabs:
+    role: text
+    ui_name: 快捷键关闭其他标签
+    desc: 快捷键关闭其他标签
+    locator: name
+  ShortcutPreviousTab:
+    role: text
+    ui_name: 快捷键上一个标签
+    desc: 快捷键上一个标签
+    locator: name
+  ShortcutNextTab:
+    role: text
+    ui_name: 快捷键下一个标签
+    desc: 快捷键下一个标签
+    locator: name
+  ShortcutVerticalSplit:
+    role: text
+    ui_name: 快捷键垂直分屏
+    desc: 快捷键垂直分屏
+    locator: name
+  ShortcutHorizontalSplit:
+    role: text
+    ui_name: 快捷键水平分屏
+    desc: 快捷键水平分屏
+    locator: name
+  ShortcutSelectUpperWorkspace:
+    role: text
+    ui_name: 快捷键选择上方工作区
+    desc: 快捷键选择上方工作区
+    locator: name
+  ShortcutSelectLowerWorkspace:
+    role: text
+    ui_name: 快捷键选择下方工作区
+    desc: 快捷键选择下方工作区
+    locator: name
+  ShortcutCloseWorkspace:
+    role: text
+    ui_name: 快捷键关闭工作区
+    desc: 快捷键关闭工作区
+    locator: name
+  ShortcutCloseOtherWorkspaces:
+    role: text
+    ui_name: 快捷键关闭其他工作区
+    desc: 快捷键关闭其他工作区
+    locator: name
+  SettingsShellComboBox:
+    role: combo box
+    ui_name: Shell下拉框
+    desc: Shell 下拉框
+    locator: accessible_id
+  TabTitleFormatEdit:
+    role: text
+    ui_name: 标签标题格式输入框
+    desc: 标签标题格式输入框
+    locator: name
+  TabTitleFormatInsertButton:
+    role: push button
+    ui_name: 标签标题格式插入按钮
+    desc: 标签标题格式插入按钮
+    locator: name
+  RemoteTabTitleFormatEdit:
+    role: text
+    ui_name: 远程标签标题格式输入框
+    desc: 远程标签标题格式输入框
+    locator: name
+  RemoteTabTitleFormatInsertButton:
+    role: push button
+    ui_name: 远程标签标题格式插入按钮
+    desc: 远程标签标题格式插入按钮
+    locator: name
+  CustomThemeCloseButton:
+    role: ''
+    ui_name: 自定义主题关闭按钮
+    desc: 自定义主题关闭按钮
+    locator: accessible_id
+  CustomThemeLightRadioButton:
+    role: check box
+    ui_name: 浅色主题
+    desc: 浅色主题单选按钮
+    locator: accessible_id
+  CustomThemeDarkRadioButton:
+    role: check box
+    ui_name: 深色主题
+    desc: 深色主题单选按钮
+    locator: accessible_id
+  CustomThemeForegroundButton:
+    role: push button
+    ui_name: 前景色按钮
+    desc: 前景色按钮
+    locator: accessible_id
+  CustomThemeBackgroundButton:
+    role: push button
+    ui_name: 背景色按钮
+    desc: 背景色按钮
+    locator: accessible_id
+  CustomThemePs1Button:
+    role: push button
+    ui_name: PS1按钮
+    desc: PS1按钮
+    locator: accessible_id
+  CustomThemePs2Button:
+    role: push button
+    ui_name: PS2按钮
+    desc: PS2按钮
+    locator: accessible_id
+  RightPanel:
+    role: ''
+    ui_name: 右侧面板
+    desc: 右侧面板
+    locator: name
+  CommonPanel:
+    role: ''
+    ui_name: 通用面板
+    desc: 通用面板
+    locator: name
+  ListView:
+    role: list
+    ui_name: 列表视图
+    desc: 列表视图
+    locator: name
+  ItemWidget:
+    role: ''
+    ui_name: 列表项
+    desc: 列表项
+    locator: name
+  ItemWidgetCheckBox:
+    role: check box
+    ui_name: 列表项复选框
+    desc: 列表项复选框
+    locator: accessible_id
+  ItemWidgetIconButton:
+    role: push button
+    ui_name: 列表项图标按钮
+    desc: 列表项图标按钮
+    locator: accessible_id
+  ItemWidgetDeleteButton:
+    role: push button
+    ui_name: 列表项删除按钮
+    desc: 列表项删除按钮
+    locator: accessible_id
+  ItemWidgetFuncButton:
+    role: push button
+    ui_name: 列表项功能按钮
+    desc: 列表项功能按钮
+    locator: accessible_id
+  FocusFrame:
+    role: ''
+    ui_name: 焦点框
+    desc: 焦点框
+    locator: name
+  IconButton:
+    role: push button
+    ui_name: 图标按钮
+    desc: 图标按钮
+    locator: name
+  TermCommandLinkButton:
+    role: push button
+    ui_name: 命令链接按钮
+    desc: 命令链接按钮
+    locator: name
+transient_items: []
+unresolved: []
