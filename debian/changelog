@@ -1,3 +1,9 @@
+deepin-terminal (6.5.44) unstable; urgency=medium
+
+  * feat(terminal): modernize terminal identity response with DA1/DA2/XTVERSION (#622)
+
+ -- majiuping <majiuping@uniontech.com>  Thu, 31 Dec 2026 17:41:47 +0800
+
 deepin-terminal (6.5.43) unstable; urgency=medium
 
   * fix: prevent apps launched in terminal from changing its theme
