@@ -685,7 +685,7 @@
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="627"/>
         <location filename="../src/main/service.cpp" line="416"/>
         <source>please set another one.</source>
-        <translation>ustaw inną.</translation>
+        <translation>ustaw inny.</translation>
     </message>
     <message>
         <location filename="../src/main/terminalapplication.cpp" line="28"/>
