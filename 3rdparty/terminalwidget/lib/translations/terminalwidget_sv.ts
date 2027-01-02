@@ -92,7 +92,7 @@
     <message>
         <location filename="../SearchBar.ui" line="14"/>
         <source>SearchBar</source>
-        <translation>Sökfält</translation>
+        <translation>Sökrad</translation>
     </message>
     <message>
         <location filename="../SearchBar.ui" line="20"/>
