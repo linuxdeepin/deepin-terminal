@@ -577,7 +577,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1623"/>
         <location filename="../src/settings/settings_translation.cpp" line="75"/>
         <source>Default size</source>
-        <translation>Förvald storlek</translation>
+        <translation>Standardstorlek</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1623"/>
