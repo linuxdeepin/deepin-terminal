@@ -61,7 +61,7 @@
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="624"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="380"/>
@@ -208,7 +208,7 @@
     <message>
         <location filename="../src/remotemanage/groupconfigoptdlg.cpp" line="69"/>
         <source>The name should be no more than 30 characters</source>
-        <translation>Namnet får högst innehålla 30 tecken</translation>
+        <translation>Namnet får innehålla högst 30 tecken</translation>
     </message>
 </context>
 <context>
@@ -268,7 +268,7 @@
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1752"/>
         <source>Type path to download file</source>
-        <translation>Ange sökvägen där filen ska hämtas</translation>
+        <translation>Ange sökvägen där filen ska hämtas till</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="2049"/>
@@ -286,7 +286,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="19"/>
         <source>Cursor blink</source>
-        <translation>Markörblinkning</translation>
+        <translation>Blinkande markör</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="21"/>
@@ -348,7 +348,7 @@
         <location filename="../src/main/service.cpp" line="176"/>
         <location filename="../src/settings/settings_translation.cpp" line="41"/>
         <source>Opacity</source>
-        <translation>Opacitet</translation>
+        <translation>Ogenomskinlighet</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="43"/>
@@ -363,7 +363,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="47"/>
         <source>Scroll</source>
-        <translation>Skrolla</translation>
+        <translation>Rulla</translation>
     </message>
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="49"/>
@@ -383,7 +383,7 @@
     <message>
         <location filename="../src/settings/settings_translation.cpp" line="55"/>
         <source>Shortcuts</source>
-        <translation>Kortkommandon</translation>
+        <translation>Snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1594"/>
@@ -414,7 +414,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
         <location filename="../src/settings/settings_translation.cpp" line="65"/>
         <source>Display shortcuts</source>
-        <translation>Visa kortkommandon</translation>
+        <translation>Visa snabbtangenter</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
@@ -565,7 +565,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1658"/>
         <location filename="../src/settings/settings_translation.cpp" line="71"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1623"/>
@@ -577,7 +577,7 @@
         <location filename="../src/main/mainwindow.cpp" line="1623"/>
         <location filename="../src/settings/settings_translation.cpp" line="75"/>
         <source>Default size</source>
-        <translation>Förvald storlek</translation>
+        <translation>Standardstorlek</translation>
     </message>
     <message>
         <location filename="../src/main/mainwindow.cpp" line="1623"/>
@@ -638,12 +638,12 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="1253"/>
         <source>Could not open &quot;%1&quot;, unable to run it</source>
-        <translation>Kunde inte öppna &quot;%1&quot;; det kan inte köras</translation>
+        <translation>Det gick inte att öppna ”%1” och köra det</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1255"/>
         <source>Could not find &quot;%1&quot;, unable to run it</source>
-        <translation>Kunde inte hitta &quot;%1&quot;; det kan inte köras</translation>
+        <translation>Det gick inte att hitta ”%1” och köra det</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="1298"/>
@@ -752,7 +752,7 @@
         <location filename="../src/common/utils.cpp" line="192"/>
         <location filename="../src/common/utils.cpp" line="212"/>
         <source>Close this window?</source>
-        <translation>Stäng det här fönstret?</translation>
+        <translation>Vill du stänga det här fönstret?</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="193"/>
@@ -797,7 +797,7 @@
         <location filename="../src/common/utils.cpp" line="298"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="338"/>
@@ -833,7 +833,7 @@
         <location filename="../src/customcommand/customcommandoptdlg.cpp" line="387"/>
         <location filename="../src/remotemanage/serverconfigoptdlg.cpp" line="476"/>
         <source>The name should be no more than 32 characters</source>
-        <translation>Namnet får högst innehålla 32 tecken</translation>
+        <translation>Namnet får innehålla högst 32 tecken</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="142"/>
@@ -869,7 +869,7 @@
         <location filename="../src/views/listview.cpp" line="894"/>
         <source>Delete</source>
         <comment>button</comment>
-        <translation>Radera</translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../src/views/listview.cpp" line="500"/>
@@ -1070,7 +1070,7 @@
         <location filename="../src/main/service.cpp" line="412"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -1083,7 +1083,7 @@
     <message>
         <location filename="../src/settings/settings.cpp" line="130"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/settings/settings.cpp" line="130"/>
@@ -1112,14 +1112,14 @@
         <location filename="../src/settings/shortcutmanager.cpp" line="268"/>
         <location filename="../src/settings/shortcutmanager.cpp" line="277"/>
         <source>The shortcut %1 is invalid, </source>
-        <translation>Kortkommandot %1 är ogiltigt, </translation>
+        <translation>Snabbtangenten %1 är ogiltig, </translation>
     </message>
     <message>
         <location filename="../src/settings/shortcutmanager.cpp" line="284"/>
         <location filename="../src/settings/shortcutmanager.cpp" line="291"/>
         <location filename="../src/settings/shortcutmanager.cpp" line="297"/>
         <source>The shortcut %1 was already in use, </source>
-        <translation>Kortkommandot %1 används redan, </translation>
+        <translation>Snabbtangenten %1 används redan, </translation>
     </message>
 </context>
 <context>
@@ -1226,7 +1226,7 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="512"/>
         <source>Fullscreen</source>
-        <translation>Fullskärm</translation>
+        <translation>Helskärm</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="515"/>
@@ -1261,7 +1261,7 @@
     <message>
         <location filename="../src/views/termwidget.cpp" line="538"/>
         <source>Download file</source>
-        <translation>Ladda ner fil</translation>
+        <translation>Hämta fil</translation>
     </message>
     <message>
         <location filename="../src/views/termwidget.cpp" line="543"/>
@@ -1294,7 +1294,7 @@
         <location filename="../src/common/utils.cpp" line="265"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Okej</translation>
+        <translation>OK</translation>
     </message>
 </context>
 </TS>
